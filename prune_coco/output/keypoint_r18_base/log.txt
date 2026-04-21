@@ -1,0 +1,1110 @@
+[04/21 09:14:28] detectron2 INFO: Rank of current process: 0. World size: 1
+[04/21 09:14:29] detectron2 INFO: Environment info:
+----------------------  -------------------------------------------------------------------------------------------------
+sys.platform            linux
+Python                  3.7.12 | packaged by conda-forge | (default, Oct 26 2021, 06:08:21) [GCC 9.4.0]
+numpy                   1.21.5
+detectron2              0.2.1 @/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2
+Compiler                GCC 11.4
+CUDA compiler           not available
+detectron2 arch flags   /mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/_C.cpython-37m-x86_64-linux-gnu.so
+DETECTRON2_ENV_MODULE   <not set>
+PyTorch                 1.10.1 @/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torch
+PyTorch debug build     False
+GPU available           True
+GPU 0,1                 NVIDIA GeForce RTX 3060 (arch=8.6)
+CUDA_HOME               None
+Pillow                  9.4.0
+torchvision             0.11.2 @/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torchvision
+torchvision arch flags  /home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torchvision/_C.so
+fvcore                  0.1.5.post20221221
+cv2                     4.13.0
+----------------------  -------------------------------------------------------------------------------------------------
+PyTorch built with:
+  - GCC 7.3
+  - C++ Version: 201402
+  - Intel(R) oneAPI Math Kernel Library Version 2021.4-Product Build 20210904 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v2.2.3 (Git Hash 7336ca9f055cf1bfa13efb658fe15dc9b41f0740)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.3
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 8.2
+  - Magma 2.5.2
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.3, CUDNN_VERSION=8.2.0, CXX_COMPILER=/opt/rh/devtoolset-7/root/usr/bin/c++, CXX_FLAGS= -Wno-deprecated -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DEDGE_PROFILER_USE_KINETO -O2 -fPIC -Wno-narrowing -Wall -Wextra -Werror=return-type -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-sign-compare -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-result -Wno-unused-local-typedefs -Wno-strict-overflow -Wno-strict-aliasing -Wno-error=deprecated-declarations -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=redundant-decls -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=1.10.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, 
+
+[04/21 09:14:29] detectron2 INFO: Command line arguments: Namespace(config_file='configs/COCO-Keypoints/keypoint_rcnn_r18_FPN_1x.yaml', dist_url='tcp://127.0.0.1:53909', eval_only=False, machine_rank=0, num_gpus=1, num_machines=1, opts=['SOLVER.BASE_LR', '0.015', 'SOLVER.WARMUP_ITERS', '2000', 'SOLVER.WARMUP_FACTOR', '5e-4', 'OUTPUT_DIR', 'output/keypoint_r18_base'], resume=False)
+[04/21 09:14:29] detectron2 INFO: Contents of args.config_file=configs/COCO-Keypoints/keypoint_rcnn_r18_FPN_1x.yaml:
+_BASE_: "Base-Keypoint-RCNN-FPN.yaml"
+MODEL:
+  WEIGHTS: "https://download.pytorch.org/models/resnet18-5c106cde.pth"
+  RESNETS:
+    DEPTH: 18
+    RES2_OUT_CHANNELS: 64
+SOLVER:
+  CHECKPOINT_PERIOD: 3535
+
+[04/21 09:14:29] detectron2 INFO: Running with full config:
+CUDNN_BENCHMARK: False
+DATALOADER:
+  ASPECT_RATIO_GROUPING: True
+  FILTER_EMPTY_ANNOTATIONS: True
+  NUM_WORKERS: 4
+  REPEAT_THRESHOLD: 0.0
+  SAMPLER_TRAIN: TrainingSampler
+DATASETS:
+  PRECOMPUTED_PROPOSAL_TOPK_TEST: 1000
+  PRECOMPUTED_PROPOSAL_TOPK_TRAIN: 2000
+  PROPOSAL_FILES_TEST: ()
+  PROPOSAL_FILES_TRAIN: ()
+  TEST: ('keypoints_coco_2017_val',)
+  TRAIN: ('keypoints_coco_2017_train',)
+GLOBAL:
+  HACK: 1.0
+IMAGENET_TICKET: 
+IMAGENET_TICKET_TYPE: 
+INPUT:
+  CROP:
+    ENABLED: False
+    SIZE: [0.9, 0.9]
+    TYPE: relative_range
+  FORMAT: BGR
+  MASK_FORMAT: polygon
+  MAX_SIZE_TEST: 1333
+  MAX_SIZE_TRAIN: 1333
+  MIN_SIZE_TEST: 800
+  MIN_SIZE_TRAIN: (640, 672, 704, 736, 768, 800)
+  MIN_SIZE_TRAIN_SAMPLING: choice
+  RANDOM_FLIP: horizontal
+LATE_RESET_CKPT: 
+LOTTERY_KEEP_PERCENTAGE: 0.0
+MODE: 
+MODEL:
+  ANCHOR_GENERATOR:
+    ANGLES: [[-90, 0, 90]]
+    ASPECT_RATIOS: [[0.5, 1.0, 2.0]]
+    NAME: DefaultAnchorGenerator
+    OFFSET: 0.0
+    SIZES: [[32], [64], [128], [256], [512]]
+  BACKBONE:
+    FREEZE_AT: 2
+    NAME: build_resnet_fpn_backbone
+  DEVICE: cuda
+  FPN:
+    FUSE_TYPE: sum
+    IN_FEATURES: ['res2', 'res3', 'res4', 'res5']
+    NORM: 
+    OUT_CHANNELS: 256
+  KEYPOINT_ON: True
+  LOAD_PROPOSALS: False
+  MASK_ON: False
+  META_ARCHITECTURE: GeneralizedRCNN
+  PANOPTIC_FPN:
+    COMBINE:
+      ENABLED: True
+      INSTANCES_CONFIDENCE_THRESH: 0.5
+      OVERLAP_THRESH: 0.5
+      STUFF_AREA_LIMIT: 4096
+    INSTANCE_LOSS_WEIGHT: 1.0
+  PIXEL_MEAN: [103.53, 116.28, 123.675]
+  PIXEL_STD: [1.0, 1.0, 1.0]
+  PROPOSAL_GENERATOR:
+    MIN_SIZE: 0
+    NAME: RPN
+  RESNETS:
+    DEFORM_MODULATED: False
+    DEFORM_NUM_GROUPS: 1
+    DEFORM_ON_PER_STAGE: [False, False, False, False]
+    DEPTH: 18
+    NORM: FrozenBN
+    NUM_GROUPS: 1
+    OUT_FEATURES: ['res2', 'res3', 'res4', 'res5']
+    RES2_OUT_CHANNELS: 64
+    RES5_DILATION: 1
+    STEM_OUT_CHANNELS: 64
+    STRIDE_IN_1X1: True
+    WIDTH_PER_GROUP: 64
+  RETINANET:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_WEIGHTS: (1.0, 1.0, 1.0, 1.0)
+    FOCAL_LOSS_ALPHA: 0.25
+    FOCAL_LOSS_GAMMA: 2.0
+    IN_FEATURES: ['p3', 'p4', 'p5', 'p6', 'p7']
+    IOU_LABELS: [0, -1, 1]
+    IOU_THRESHOLDS: [0.4, 0.5]
+    NMS_THRESH_TEST: 0.5
+    NORM: 
+    NUM_CLASSES: 80
+    NUM_CONVS: 4
+    PRIOR_PROB: 0.01
+    SCORE_THRESH_TEST: 0.05
+    SMOOTH_L1_LOSS_BETA: 0.1
+    TOPK_CANDIDATES_TEST: 1000
+  ROI_BOX_CASCADE_HEAD:
+    BBOX_REG_WEIGHTS: ((10.0, 10.0, 5.0, 5.0), (20.0, 20.0, 10.0, 10.0), (30.0, 30.0, 15.0, 15.0))
+    IOUS: (0.5, 0.6, 0.7)
+  ROI_BOX_HEAD:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: (10.0, 10.0, 5.0, 5.0)
+    CLS_AGNOSTIC_BBOX_REG: False
+    CONV_DIM: 256
+    FC_DIM: 1024
+    NAME: FastRCNNConvFCHead
+    NORM: 
+    NUM_CONV: 0
+    NUM_FC: 2
+    POOLER_RESOLUTION: 7
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+    SMOOTH_L1_BETA: 0.5
+    TRAIN_ON_PRED_BOXES: False
+  ROI_HEADS:
+    BATCH_SIZE_PER_IMAGE: 512
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5']
+    IOU_LABELS: [0, 1]
+    IOU_THRESHOLDS: [0.5]
+    NAME: StandardROIHeads
+    NMS_THRESH_TEST: 0.5
+    NUM_CLASSES: 1
+    POSITIVE_FRACTION: 0.25
+    PROPOSAL_APPEND_GT: True
+    SCORE_THRESH_TEST: 0.05
+  ROI_KEYPOINT_HEAD:
+    CONV_DIMS: (512, 512, 512, 512, 512, 512, 512, 512)
+    LOSS_WEIGHT: 1.0
+    MIN_KEYPOINTS_PER_IMAGE: 1
+    NAME: KRCNNConvDeconvUpsampleHead
+    NORMALIZE_LOSS_BY_VISIBLE_KEYPOINTS: True
+    NUM_KEYPOINTS: 17
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  ROI_MASK_HEAD:
+    CLS_AGNOSTIC_MASK: False
+    CONV_DIM: 256
+    NAME: MaskRCNNConvUpsampleHead
+    NORM: 
+    NUM_CONV: 4
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  RPN:
+    BATCH_SIZE_PER_IMAGE: 256
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: (1.0, 1.0, 1.0, 1.0)
+    BOUNDARY_THRESH: -1
+    HEAD_NAME: StandardRPNHead
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5', 'p6']
+    IOU_LABELS: [0, -1, 1]
+    IOU_THRESHOLDS: [0.3, 0.7]
+    LOSS_WEIGHT: 1.0
+    NMS_THRESH: 0.7
+    POSITIVE_FRACTION: 0.5
+    POST_NMS_TOPK_TEST: 1000
+    POST_NMS_TOPK_TRAIN: 1500
+    PRE_NMS_TOPK_TEST: 1000
+    PRE_NMS_TOPK_TRAIN: 2000
+    SMOOTH_L1_BETA: 0.0
+  SEM_SEG_HEAD:
+    COMMON_STRIDE: 4
+    CONVS_DIM: 128
+    IGNORE_VALUE: 255
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5']
+    LOSS_WEIGHT: 1.0
+    NAME: SemSegFPNHead
+    NORM: GN
+    NUM_CLASSES: 54
+  WEIGHTS: https://download.pytorch.org/models/resnet18-5c106cde.pth
+NUM_ROUNDS: 2
+OUTPUT_DIR: output/keypoint_r18_base
+PRUNE_RESUME: True
+SEED: -1
+SOLVER:
+  BASE_LR: 0.015
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 3535
+  CLIP_GRADIENTS:
+    CLIP_TYPE: value
+    CLIP_VALUE: 1.0
+    ENABLED: False
+    NORM_TYPE: 2.0
+  GAMMA: 0.1
+  IMS_PER_BATCH: 16
+  LR_SCHEDULER_NAME: WarmupMultiStepLR
+  MAX_ITER: 90000
+  MOMENTUM: 0.9
+  NESTEROV: False
+  REFERENCE_WORLD_SIZE: 0
+  STEPS: (60000, 80000)
+  WARMUP_FACTOR: 0.0005
+  WARMUP_ITERS: 2000
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0001
+  WEIGHT_DECAY_NORM: 0.0
+SOURCE_MODEL: 
+SOURCE_TASK: 
+TEST:
+  AUG:
+    ENABLED: False
+    FLIP: True
+    MAX_SIZE: 4000
+    MIN_SIZES: (400, 500, 600, 700, 800, 900, 1000, 1100, 1200)
+  COMPUTE_FLOPS: False
+  DETECTIONS_PER_IMAGE: 100
+  EVAL_PERIOD: 0
+  EXPECTED_RESULTS: []
+  KEYPOINT_OKS_SIGMAS: []
+  PRECISE_BN:
+    ENABLED: False
+    NUM_ITER: 200
+VERSION: 2
+VIS_PERIOD: 0
+[04/21 09:14:29] detectron2 INFO: Full config saved to output/keypoint_r18_base/config.yaml
+[04/21 09:14:29] d2.utils.env INFO: Using a generated random seed 29263929
+[04/21 09:14:32] d2.engine.defaults INFO: Model:
+GeneralizedRCNN(
+  (backbone): FPN(
+    (fpn_lateral2): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral3): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral4): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output4): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral5): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output5): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (top_block): LastLevelMaxPool()
+    (bottom_up): ResNet(
+      (stem): BasicStem(
+        (conv1): Conv2d(
+          3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+      )
+      (res2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+        )
+      )
+      (res3): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+        )
+      )
+      (res4): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+      )
+      (res5): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+      )
+    )
+  )
+  (proposal_generator): RPN(
+    (rpn_head): StandardRPNHead(
+      (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (objectness_logits): Conv2d(256, 3, kernel_size=(1, 1), stride=(1, 1))
+      (anchor_deltas): Conv2d(256, 12, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (anchor_generator): DefaultAnchorGenerator(
+      (cell_anchors): BufferList()
+    )
+  )
+  (roi_heads): StandardROIHeads(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(7, 7), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(7, 7), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(7, 7), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(7, 7), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): FastRCNNConvFCHead(
+      (flatten): Flatten(start_dim=1, end_dim=-1)
+      (fc1): Linear(in_features=12544, out_features=1024, bias=True)
+      (fc_relu1): ReLU()
+      (fc2): Linear(in_features=1024, out_features=1024, bias=True)
+      (fc_relu2): ReLU()
+    )
+    (box_predictor): FastRCNNOutputLayers(
+      (cls_score): Linear(in_features=1024, out_features=2, bias=True)
+      (bbox_pred): Linear(in_features=1024, out_features=4, bias=True)
+    )
+    (keypoint_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(14, 14), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(14, 14), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(14, 14), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(14, 14), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (keypoint_head): KRCNNConvDeconvUpsampleHead(
+      (conv_fcn1): Conv2d(256, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu1): ReLU()
+      (conv_fcn2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu2): ReLU()
+      (conv_fcn3): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu3): ReLU()
+      (conv_fcn4): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu4): ReLU()
+      (conv_fcn5): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu5): ReLU()
+      (conv_fcn6): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu6): ReLU()
+      (conv_fcn7): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu7): ReLU()
+      (conv_fcn8): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu8): ReLU()
+      (score_lowres): ConvTranspose2d(512, 17, kernel_size=(4, 4), stride=(2, 2), padding=(1, 1))
+    )
+  )
+)
+[04/21 09:14:36] d2.data.datasets.coco INFO: Loading datasets/coco/annotations/person_keypoints_train2017.json takes 4.86 seconds.
+[04/21 09:14:37] d2.data.datasets.coco INFO: Loaded 118287 images in COCO format from datasets/coco/annotations/person_keypoints_train2017.json
+[04/21 09:14:40] d2.data.build INFO: Removed 54172 images with no usable annotations. 64115 images left.
+[04/21 09:14:41] d2.data.build INFO: Removed 7516 images with fewer than 1 keypoints.
+[04/21 09:14:42] d2.data.build INFO: Distribution of instances among all 1 categories:
+[36m|  category  | #instances   |
+|:----------:|:-------------|
+|   person   | 224840       |
+|            |              |[0m
+[04/21 09:14:42] d2.data.common INFO: Serializing 56599 elements to byte tensors and concatenating them all ...
+[04/21 09:14:43] d2.data.common INFO: Serialized dataset takes 239.58 MiB
+[04/21 09:14:43] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [ResizeShortestEdge(short_edge_length=(640, 672, 704, 736, 768, 800), max_size=1333, sample_style='choice'), RandomFlip()]
+[04/21 09:14:43] d2.data.build INFO: Using training sampler TrainingSampler
+[04/21 09:14:44] fvcore.common.checkpoint INFO: [Checkpointer] Loading from https://download.pytorch.org/models/resnet18-5c106cde.pth ...
+[04/21 09:14:44] fvcore.common.checkpoint WARNING: Some model parameters or buffers are not found in the checkpoint:
+[34mbackbone.fpn_lateral2.{bias, weight}[0m
+[34mbackbone.fpn_lateral3.{bias, weight}[0m
+[34mbackbone.fpn_lateral4.{bias, weight}[0m
+[34mbackbone.fpn_lateral5.{bias, weight}[0m
+[34mbackbone.fpn_output2.{bias, weight}[0m
+[34mbackbone.fpn_output3.{bias, weight}[0m
+[34mbackbone.fpn_output4.{bias, weight}[0m
+[34mbackbone.fpn_output5.{bias, weight}[0m
+[34mproposal_generator.anchor_generator.cell_anchors.{0, 1, 2, 3, 4}[0m
+[34mproposal_generator.rpn_head.anchor_deltas.{bias, weight}[0m
+[34mproposal_generator.rpn_head.conv.{bias, weight}[0m
+[34mproposal_generator.rpn_head.objectness_logits.{bias, weight}[0m
+[34mroi_heads.box_head.fc1.{bias, weight}[0m
+[34mroi_heads.box_head.fc2.{bias, weight}[0m
+[34mroi_heads.box_predictor.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.cls_score.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn1.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn2.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn3.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn4.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn5.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn6.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn7.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn8.{bias, weight}[0m
+[34mroi_heads.keypoint_head.score_lowres.{bias, weight}[0m
+[04/21 09:14:44] fvcore.common.checkpoint WARNING: The checkpoint state_dict contains keys that are not used by the model:
+  [35mbackbone.bottom_up.fc.{bias, weight}[0m
+[04/21 09:45:35] detectron2 INFO: Rank of current process: 0. World size: 2
+[04/21 09:45:35] detectron2 INFO: Environment info:
+----------------------  -------------------------------------------------------------------------------------------------
+sys.platform            linux
+Python                  3.7.12 | packaged by conda-forge | (default, Oct 26 2021, 06:08:21) [GCC 9.4.0]
+numpy                   1.21.5
+detectron2              0.2.1 @/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2
+Compiler                GCC 11.4
+CUDA compiler           not available
+detectron2 arch flags   /mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/_C.cpython-37m-x86_64-linux-gnu.so
+DETECTRON2_ENV_MODULE   <not set>
+PyTorch                 1.10.1 @/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torch
+PyTorch debug build     False
+GPU available           True
+GPU 0,1                 NVIDIA GeForce RTX 3060 (arch=8.6)
+CUDA_HOME               None
+Pillow                  9.4.0
+torchvision             0.11.2 @/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torchvision
+torchvision arch flags  /home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torchvision/_C.so
+fvcore                  0.1.5.post20221221
+cv2                     4.13.0
+----------------------  -------------------------------------------------------------------------------------------------
+PyTorch built with:
+  - GCC 7.3
+  - C++ Version: 201402
+  - Intel(R) oneAPI Math Kernel Library Version 2021.4-Product Build 20210904 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v2.2.3 (Git Hash 7336ca9f055cf1bfa13efb658fe15dc9b41f0740)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.3
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 8.2
+  - Magma 2.5.2
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.3, CUDNN_VERSION=8.2.0, CXX_COMPILER=/opt/rh/devtoolset-7/root/usr/bin/c++, CXX_FLAGS= -Wno-deprecated -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DEDGE_PROFILER_USE_KINETO -O2 -fPIC -Wno-narrowing -Wall -Wextra -Werror=return-type -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-sign-compare -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-result -Wno-unused-local-typedefs -Wno-strict-overflow -Wno-strict-aliasing -Wno-error=deprecated-declarations -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=redundant-decls -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=1.10.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, 
+
+[04/21 09:45:35] detectron2 INFO: Command line arguments: Namespace(config_file='configs/COCO-Keypoints/keypoint_rcnn_r18_FPN_1x.yaml', dist_url='tcp://127.0.0.1:53909', eval_only=False, machine_rank=0, num_gpus=2, num_machines=1, opts=['SOLVER.IMS_PER_BATCH', '2', 'SOLVER.BASE_LR', '0.0025', 'DATALOADER.NUM_WORKERS', '2', 'OUTPUT_DIR', 'output/keypoint_r18_base'], resume=False)
+[04/21 09:45:35] detectron2 INFO: Contents of args.config_file=configs/COCO-Keypoints/keypoint_rcnn_r18_FPN_1x.yaml:
+_BASE_: "Base-Keypoint-RCNN-FPN.yaml"
+MODEL:
+  WEIGHTS: "https://download.pytorch.org/models/resnet18-5c106cde.pth"
+  RESNETS:
+    DEPTH: 18
+    RES2_OUT_CHANNELS: 64
+SOLVER:
+  CHECKPOINT_PERIOD: 3535
+
+[04/21 09:45:35] detectron2 INFO: Running with full config:
+CUDNN_BENCHMARK: False
+DATALOADER:
+  ASPECT_RATIO_GROUPING: True
+  FILTER_EMPTY_ANNOTATIONS: True
+  NUM_WORKERS: 2
+  REPEAT_THRESHOLD: 0.0
+  SAMPLER_TRAIN: TrainingSampler
+DATASETS:
+  PRECOMPUTED_PROPOSAL_TOPK_TEST: 1000
+  PRECOMPUTED_PROPOSAL_TOPK_TRAIN: 2000
+  PROPOSAL_FILES_TEST: ()
+  PROPOSAL_FILES_TRAIN: ()
+  TEST: ('keypoints_coco_2017_val',)
+  TRAIN: ('keypoints_coco_2017_train',)
+GLOBAL:
+  HACK: 1.0
+IMAGENET_TICKET: 
+IMAGENET_TICKET_TYPE: 
+INPUT:
+  CROP:
+    ENABLED: False
+    SIZE: [0.9, 0.9]
+    TYPE: relative_range
+  FORMAT: BGR
+  MASK_FORMAT: polygon
+  MAX_SIZE_TEST: 1333
+  MAX_SIZE_TRAIN: 1333
+  MIN_SIZE_TEST: 800
+  MIN_SIZE_TRAIN: (640, 672, 704, 736, 768, 800)
+  MIN_SIZE_TRAIN_SAMPLING: choice
+  RANDOM_FLIP: horizontal
+LATE_RESET_CKPT: 
+LOTTERY_KEEP_PERCENTAGE: 0.0
+MODE: 
+MODEL:
+  ANCHOR_GENERATOR:
+    ANGLES: [[-90, 0, 90]]
+    ASPECT_RATIOS: [[0.5, 1.0, 2.0]]
+    NAME: DefaultAnchorGenerator
+    OFFSET: 0.0
+    SIZES: [[32], [64], [128], [256], [512]]
+  BACKBONE:
+    FREEZE_AT: 2
+    NAME: build_resnet_fpn_backbone
+  DEVICE: cuda
+  FPN:
+    FUSE_TYPE: sum
+    IN_FEATURES: ['res2', 'res3', 'res4', 'res5']
+    NORM: 
+    OUT_CHANNELS: 256
+  KEYPOINT_ON: True
+  LOAD_PROPOSALS: False
+  MASK_ON: False
+  META_ARCHITECTURE: GeneralizedRCNN
+  PANOPTIC_FPN:
+    COMBINE:
+      ENABLED: True
+      INSTANCES_CONFIDENCE_THRESH: 0.5
+      OVERLAP_THRESH: 0.5
+      STUFF_AREA_LIMIT: 4096
+    INSTANCE_LOSS_WEIGHT: 1.0
+  PIXEL_MEAN: [103.53, 116.28, 123.675]
+  PIXEL_STD: [1.0, 1.0, 1.0]
+  PROPOSAL_GENERATOR:
+    MIN_SIZE: 0
+    NAME: RPN
+  RESNETS:
+    DEFORM_MODULATED: False
+    DEFORM_NUM_GROUPS: 1
+    DEFORM_ON_PER_STAGE: [False, False, False, False]
+    DEPTH: 18
+    NORM: FrozenBN
+    NUM_GROUPS: 1
+    OUT_FEATURES: ['res2', 'res3', 'res4', 'res5']
+    RES2_OUT_CHANNELS: 64
+    RES5_DILATION: 1
+    STEM_OUT_CHANNELS: 64
+    STRIDE_IN_1X1: True
+    WIDTH_PER_GROUP: 64
+  RETINANET:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_WEIGHTS: (1.0, 1.0, 1.0, 1.0)
+    FOCAL_LOSS_ALPHA: 0.25
+    FOCAL_LOSS_GAMMA: 2.0
+    IN_FEATURES: ['p3', 'p4', 'p5', 'p6', 'p7']
+    IOU_LABELS: [0, -1, 1]
+    IOU_THRESHOLDS: [0.4, 0.5]
+    NMS_THRESH_TEST: 0.5
+    NORM: 
+    NUM_CLASSES: 80
+    NUM_CONVS: 4
+    PRIOR_PROB: 0.01
+    SCORE_THRESH_TEST: 0.05
+    SMOOTH_L1_LOSS_BETA: 0.1
+    TOPK_CANDIDATES_TEST: 1000
+  ROI_BOX_CASCADE_HEAD:
+    BBOX_REG_WEIGHTS: ((10.0, 10.0, 5.0, 5.0), (20.0, 20.0, 10.0, 10.0), (30.0, 30.0, 15.0, 15.0))
+    IOUS: (0.5, 0.6, 0.7)
+  ROI_BOX_HEAD:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: (10.0, 10.0, 5.0, 5.0)
+    CLS_AGNOSTIC_BBOX_REG: False
+    CONV_DIM: 256
+    FC_DIM: 1024
+    NAME: FastRCNNConvFCHead
+    NORM: 
+    NUM_CONV: 0
+    NUM_FC: 2
+    POOLER_RESOLUTION: 7
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+    SMOOTH_L1_BETA: 0.5
+    TRAIN_ON_PRED_BOXES: False
+  ROI_HEADS:
+    BATCH_SIZE_PER_IMAGE: 512
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5']
+    IOU_LABELS: [0, 1]
+    IOU_THRESHOLDS: [0.5]
+    NAME: StandardROIHeads
+    NMS_THRESH_TEST: 0.5
+    NUM_CLASSES: 1
+    POSITIVE_FRACTION: 0.25
+    PROPOSAL_APPEND_GT: True
+    SCORE_THRESH_TEST: 0.05
+  ROI_KEYPOINT_HEAD:
+    CONV_DIMS: (512, 512, 512, 512, 512, 512, 512, 512)
+    LOSS_WEIGHT: 1.0
+    MIN_KEYPOINTS_PER_IMAGE: 1
+    NAME: KRCNNConvDeconvUpsampleHead
+    NORMALIZE_LOSS_BY_VISIBLE_KEYPOINTS: True
+    NUM_KEYPOINTS: 17
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  ROI_MASK_HEAD:
+    CLS_AGNOSTIC_MASK: False
+    CONV_DIM: 256
+    NAME: MaskRCNNConvUpsampleHead
+    NORM: 
+    NUM_CONV: 4
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  RPN:
+    BATCH_SIZE_PER_IMAGE: 256
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: (1.0, 1.0, 1.0, 1.0)
+    BOUNDARY_THRESH: -1
+    HEAD_NAME: StandardRPNHead
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5', 'p6']
+    IOU_LABELS: [0, -1, 1]
+    IOU_THRESHOLDS: [0.3, 0.7]
+    LOSS_WEIGHT: 1.0
+    NMS_THRESH: 0.7
+    POSITIVE_FRACTION: 0.5
+    POST_NMS_TOPK_TEST: 1000
+    POST_NMS_TOPK_TRAIN: 1500
+    PRE_NMS_TOPK_TEST: 1000
+    PRE_NMS_TOPK_TRAIN: 2000
+    SMOOTH_L1_BETA: 0.0
+  SEM_SEG_HEAD:
+    COMMON_STRIDE: 4
+    CONVS_DIM: 128
+    IGNORE_VALUE: 255
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5']
+    LOSS_WEIGHT: 1.0
+    NAME: SemSegFPNHead
+    NORM: GN
+    NUM_CLASSES: 54
+  WEIGHTS: https://download.pytorch.org/models/resnet18-5c106cde.pth
+NUM_ROUNDS: 2
+OUTPUT_DIR: output/keypoint_r18_base
+PRUNE_RESUME: True
+SEED: -1
+SOLVER:
+  BASE_LR: 0.0025
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 3535
+  CLIP_GRADIENTS:
+    CLIP_TYPE: value
+    CLIP_VALUE: 1.0
+    ENABLED: False
+    NORM_TYPE: 2.0
+  GAMMA: 0.1
+  IMS_PER_BATCH: 2
+  LR_SCHEDULER_NAME: WarmupMultiStepLR
+  MAX_ITER: 90000
+  MOMENTUM: 0.9
+  NESTEROV: False
+  REFERENCE_WORLD_SIZE: 0
+  STEPS: (60000, 80000)
+  WARMUP_FACTOR: 0.001
+  WARMUP_ITERS: 1000
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0001
+  WEIGHT_DECAY_NORM: 0.0
+SOURCE_MODEL: 
+SOURCE_TASK: 
+TEST:
+  AUG:
+    ENABLED: False
+    FLIP: True
+    MAX_SIZE: 4000
+    MIN_SIZES: (400, 500, 600, 700, 800, 900, 1000, 1100, 1200)
+  COMPUTE_FLOPS: False
+  DETECTIONS_PER_IMAGE: 100
+  EVAL_PERIOD: 0
+  EXPECTED_RESULTS: []
+  KEYPOINT_OKS_SIGMAS: []
+  PRECISE_BN:
+    ENABLED: False
+    NUM_ITER: 200
+VERSION: 2
+VIS_PERIOD: 0
+[04/21 09:45:35] detectron2 INFO: Full config saved to output/keypoint_r18_base/config.yaml
+[04/21 09:45:35] d2.utils.env INFO: Using a generated random seed 35660823
+[04/21 09:45:36] d2.engine.defaults INFO: Model:
+GeneralizedRCNN(
+  (backbone): FPN(
+    (fpn_lateral2): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral3): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral4): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output4): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral5): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output5): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (top_block): LastLevelMaxPool()
+    (bottom_up): ResNet(
+      (stem): BasicStem(
+        (conv1): Conv2d(
+          3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+      )
+      (res2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+        )
+      )
+      (res3): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+        )
+      )
+      (res4): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+      )
+      (res5): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+      )
+    )
+  )
+  (proposal_generator): RPN(
+    (rpn_head): StandardRPNHead(
+      (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (objectness_logits): Conv2d(256, 3, kernel_size=(1, 1), stride=(1, 1))
+      (anchor_deltas): Conv2d(256, 12, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (anchor_generator): DefaultAnchorGenerator(
+      (cell_anchors): BufferList()
+    )
+  )
+  (roi_heads): StandardROIHeads(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(7, 7), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(7, 7), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(7, 7), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(7, 7), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): FastRCNNConvFCHead(
+      (flatten): Flatten(start_dim=1, end_dim=-1)
+      (fc1): Linear(in_features=12544, out_features=1024, bias=True)
+      (fc_relu1): ReLU()
+      (fc2): Linear(in_features=1024, out_features=1024, bias=True)
+      (fc_relu2): ReLU()
+    )
+    (box_predictor): FastRCNNOutputLayers(
+      (cls_score): Linear(in_features=1024, out_features=2, bias=True)
+      (bbox_pred): Linear(in_features=1024, out_features=4, bias=True)
+    )
+    (keypoint_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(14, 14), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(14, 14), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(14, 14), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(14, 14), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (keypoint_head): KRCNNConvDeconvUpsampleHead(
+      (conv_fcn1): Conv2d(256, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu1): ReLU()
+      (conv_fcn2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu2): ReLU()
+      (conv_fcn3): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu3): ReLU()
+      (conv_fcn4): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu4): ReLU()
+      (conv_fcn5): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu5): ReLU()
+      (conv_fcn6): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu6): ReLU()
+      (conv_fcn7): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu7): ReLU()
+      (conv_fcn8): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu8): ReLU()
+      (score_lowres): ConvTranspose2d(512, 17, kernel_size=(4, 4), stride=(2, 2), padding=(1, 1))
+    )
+  )
+)
+[04/21 09:45:41] d2.data.datasets.coco INFO: Loading datasets/coco/annotations/person_keypoints_train2017.json takes 5.03 seconds.
+[04/21 09:45:41] d2.data.datasets.coco INFO: Loaded 118287 images in COCO format from datasets/coco/annotations/person_keypoints_train2017.json
+[04/21 09:45:44] d2.data.build INFO: Removed 54172 images with no usable annotations. 64115 images left.
+[04/21 09:45:45] d2.data.build INFO: Removed 7516 images with fewer than 1 keypoints.
+[04/21 09:45:46] d2.data.build INFO: Distribution of instances among all 1 categories:
+[36m|  category  | #instances   |
+|:----------:|:-------------|
+|   person   | 224840       |
+|            |              |[0m
+[04/21 09:45:46] d2.data.common INFO: Serializing 56599 elements to byte tensors and concatenating them all ...
+[04/21 09:45:47] d2.data.common INFO: Serialized dataset takes 239.58 MiB
+[04/21 09:45:47] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [ResizeShortestEdge(short_edge_length=(640, 672, 704, 736, 768, 800), max_size=1333, sample_style='choice'), RandomFlip()]
+[04/21 09:45:47] d2.data.build INFO: Using training sampler TrainingSampler
+[04/21 09:45:48] fvcore.common.checkpoint INFO: [Checkpointer] Loading from https://download.pytorch.org/models/resnet18-5c106cde.pth ...
+[04/21 09:45:48] fvcore.common.checkpoint WARNING: Some model parameters or buffers are not found in the checkpoint:
+[34mbackbone.fpn_lateral2.{bias, weight}[0m
+[34mbackbone.fpn_lateral3.{bias, weight}[0m
+[34mbackbone.fpn_lateral4.{bias, weight}[0m
+[34mbackbone.fpn_lateral5.{bias, weight}[0m
+[34mbackbone.fpn_output2.{bias, weight}[0m
+[34mbackbone.fpn_output3.{bias, weight}[0m
+[34mbackbone.fpn_output4.{bias, weight}[0m
+[34mbackbone.fpn_output5.{bias, weight}[0m
+[34mproposal_generator.anchor_generator.cell_anchors.{0, 1, 2, 3, 4}[0m
+[34mproposal_generator.rpn_head.anchor_deltas.{bias, weight}[0m
+[34mproposal_generator.rpn_head.conv.{bias, weight}[0m
+[34mproposal_generator.rpn_head.objectness_logits.{bias, weight}[0m
+[34mroi_heads.box_head.fc1.{bias, weight}[0m
+[34mroi_heads.box_head.fc2.{bias, weight}[0m
+[34mroi_heads.box_predictor.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.cls_score.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn1.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn2.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn3.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn4.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn5.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn6.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn7.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn8.{bias, weight}[0m
+[34mroi_heads.keypoint_head.score_lowres.{bias, weight}[0m
+[04/21 09:45:48] fvcore.common.checkpoint WARNING: The checkpoint state_dict contains keys that are not used by the model:
+  [35mbackbone.bottom_up.fc.{bias, weight}[0m
+[04/21 09:45:49] d2.engine.train_loop INFO: Starting training from iteration 0
+[04/21 09:45:55] d2.utils.events INFO:  eta: 3:28:22  iter: 19  total_loss: 11.11  loss_cls: 0.3016  loss_box_reg: 0.009214  loss_keypoint: 9.573  loss_rpn_cls: 0.4329  loss_rpn_loc: 0.1947  time: 0.1364  data_time: 0.1605  lr: 4.9952e-05  max_mem: 1345M
+[04/21 09:45:58] d2.utils.events INFO:  eta: 3:29:00  iter: 39  total_loss: 8.818  loss_cls: 0.4075  loss_box_reg: 0.03869  loss_keypoint: 8.034  loss_rpn_cls: 0.2236  loss_rpn_loc: 0.07039  time: 0.1401  data_time: 0.0025  lr: 9.9902e-05  max_mem: 1393M
+[04/21 09:46:01] d2.utils.events INFO:  eta: 3:30:44  iter: 59  total_loss: 8.718  loss_cls: 0.41  loss_box_reg: 0.05021  loss_keypoint: 7.953  loss_rpn_cls: 0.2672  loss_rpn_loc: 0.0865  time: 0.1485  data_time: 0.0026  lr: 0.00014985  max_mem: 1393M
+[04/21 09:46:05] d2.utils.events INFO:  eta: 3:33:44  iter: 79  total_loss: 8.466  loss_cls: 0.1617  loss_box_reg: 0.07788  loss_keypoint: 7.933  loss_rpn_cls: 0.1393  loss_rpn_loc: 0.02282  time: 0.1510  data_time: 0.0021  lr: 0.0001998  max_mem: 1393M
+[04/21 09:46:08] d2.utils.events INFO:  eta: 3:31:50  iter: 99  total_loss: 8.485  loss_cls: 0.1662  loss_box_reg: 0.04221  loss_keypoint: 7.848  loss_rpn_cls: 0.3823  loss_rpn_loc: 0.1451  time: 0.1509  data_time: 0.0021  lr: 0.00024975  max_mem: 1393M
+[04/21 09:46:11] d2.utils.events INFO:  eta: 3:33:52  iter: 119  total_loss: 8.317  loss_cls: 0.1047  loss_box_reg: 0.05691  loss_keypoint: 7.847  loss_rpn_cls: 0.2357  loss_rpn_loc: 0.06335  time: 0.1503  data_time: 0.0023  lr: 0.0002997  max_mem: 1393M
+[04/21 09:46:14] d2.utils.events INFO:  eta: 3:35:10  iter: 139  total_loss: 8.538  loss_cls: 0.1792  loss_box_reg: 0.06967  loss_keypoint: 7.742  loss_rpn_cls: 0.2193  loss_rpn_loc: 0.1063  time: 0.1515  data_time: 0.0022  lr: 0.00034965  max_mem: 1393M
+[04/21 09:46:17] d2.utils.events INFO:  eta: 3:37:05  iter: 159  total_loss: 8.427  loss_cls: 0.1595  loss_box_reg: 0.08204  loss_keypoint: 7.704  loss_rpn_cls: 0.1974  loss_rpn_loc: 0.04151  time: 0.1521  data_time: 0.0020  lr: 0.0003996  max_mem: 1393M
+[04/21 09:46:21] d2.utils.events INFO:  eta: 3:39:36  iter: 179  total_loss: 8.471  loss_cls: 0.172  loss_box_reg: 0.1157  loss_keypoint: 7.831  loss_rpn_cls: 0.1908  loss_rpn_loc: 0.05274  time: 0.1553  data_time: 0.0022  lr: 0.00044955  max_mem: 1393M
+[04/21 09:46:24] d2.utils.events INFO:  eta: 3:42:14  iter: 199  total_loss: 8.235  loss_cls: 0.1436  loss_box_reg: 0.09127  loss_keypoint: 7.652  loss_rpn_cls: 0.1576  loss_rpn_loc: 0.03814  time: 0.1569  data_time: 0.0023  lr: 0.0004995  max_mem: 1422M
+[04/21 09:46:27] d2.utils.events INFO:  eta: 3:45:15  iter: 219  total_loss: 8.269  loss_cls: 0.1732  loss_box_reg: 0.07477  loss_keypoint: 7.726  loss_rpn_cls: 0.1515  loss_rpn_loc: 0.03325  time: 0.1578  data_time: 0.0022  lr: 0.00054945  max_mem: 1422M
+[04/21 09:46:30] d2.utils.events INFO:  eta: 3:45:04  iter: 239  total_loss: 8.194  loss_cls: 0.1487  loss_box_reg: 0.08792  loss_keypoint: 7.679  loss_rpn_cls: 0.1195  loss_rpn_loc: 0.03459  time: 0.1577  data_time: 0.0022  lr: 0.0005994  max_mem: 1422M
+[04/21 09:46:34] d2.utils.events INFO:  eta: 3:44:20  iter: 259  total_loss: 7.986  loss_cls: 0.1132  loss_box_reg: 0.06072  loss_keypoint: 7.52  loss_rpn_cls: 0.1512  loss_rpn_loc: 0.05095  time: 0.1573  data_time: 0.0024  lr: 0.00064935  max_mem: 1422M
+[04/21 09:46:37] d2.utils.events INFO:  eta: 3:45:33  iter: 279  total_loss: 8.017  loss_cls: 0.1527  loss_box_reg: 0.1216  loss_keypoint: 7.537  loss_rpn_cls: 0.1068  loss_rpn_loc: 0.03468  time: 0.1583  data_time: 0.0022  lr: 0.0006993  max_mem: 1422M
+[04/21 09:46:40] d2.utils.events INFO:  eta: 3:45:30  iter: 299  total_loss: 8.27  loss_cls: 0.187  loss_box_reg: 0.0864  loss_keypoint: 7.449  loss_rpn_cls: 0.2698  loss_rpn_loc: 0.09831  time: 0.1585  data_time: 0.0021  lr: 0.00074925  max_mem: 1422M
+[04/21 09:46:44] d2.utils.events INFO:  eta: 3:48:11  iter: 319  total_loss: 8.202  loss_cls: 0.155  loss_box_reg: 0.1104  loss_keypoint: 7.622  loss_rpn_cls: 0.1913  loss_rpn_loc: 0.05202  time: 0.1592  data_time: 0.0024  lr: 0.0007992  max_mem: 1422M
+[04/21 09:46:47] d2.utils.events INFO:  eta: 3:48:32  iter: 339  total_loss: 8.239  loss_cls: 0.1483  loss_box_reg: 0.09317  loss_keypoint: 7.701  loss_rpn_cls: 0.1499  loss_rpn_loc: 0.0829  time: 0.1596  data_time: 0.0025  lr: 0.00084915  max_mem: 1422M
+[04/21 09:46:50] d2.utils.events INFO:  eta: 3:48:43  iter: 359  total_loss: 8.145  loss_cls: 0.1706  loss_box_reg: 0.1016  loss_keypoint: 7.637  loss_rpn_cls: 0.1464  loss_rpn_loc: 0.05285  time: 0.1603  data_time: 0.0021  lr: 0.0008991  max_mem: 1422M
+[04/21 09:46:54] d2.utils.events INFO:  eta: 3:49:16  iter: 379  total_loss: 8.155  loss_cls: 0.1786  loss_box_reg: 0.1233  loss_keypoint: 7.61  loss_rpn_cls: 0.1828  loss_rpn_loc: 0.06914  time: 0.1609  data_time: 0.0023  lr: 0.00094905  max_mem: 1422M
+[04/21 09:46:57] d2.utils.events INFO:  eta: 3:49:32  iter: 399  total_loss: 8.28  loss_cls: 0.1997  loss_box_reg: 0.1019  loss_keypoint: 7.622  loss_rpn_cls: 0.2259  loss_rpn_loc: 0.07025  time: 0.1612  data_time: 0.0023  lr: 0.000999  max_mem: 1422M
+[04/21 09:47:01] d2.utils.events INFO:  eta: 3:50:24  iter: 419  total_loss: 8.167  loss_cls: 0.1818  loss_box_reg: 0.1322  loss_keypoint: 7.561  loss_rpn_cls: 0.1704  loss_rpn_loc: 0.04928  time: 0.1617  data_time: 0.0023  lr: 0.001049  max_mem: 1422M
+[04/21 09:47:04] d2.utils.events INFO:  eta: 3:50:33  iter: 439  total_loss: 8.114  loss_cls: 0.1212  loss_box_reg: 0.08382  loss_keypoint: 7.661  loss_rpn_cls: 0.1335  loss_rpn_loc: 0.06688  time: 0.1619  data_time: 0.0022  lr: 0.0010989  max_mem: 1422M
+[04/21 09:47:07] d2.utils.events INFO:  eta: 3:50:30  iter: 459  total_loss: 8.203  loss_cls: 0.1777  loss_box_reg: 0.1044  loss_keypoint: 7.582  loss_rpn_cls: 0.1772  loss_rpn_loc: 0.05808  time: 0.1619  data_time: 0.0023  lr: 0.0011489  max_mem: 1422M
+[04/21 09:47:11] d2.utils.events INFO:  eta: 3:52:00  iter: 479  total_loss: 8.325  loss_cls: 0.1859  loss_box_reg: 0.1501  loss_keypoint: 7.683  loss_rpn_cls: 0.1455  loss_rpn_loc: 0.066  time: 0.1625  data_time: 0.0021  lr: 0.0011988  max_mem: 1422M
+[04/21 09:47:14] d2.utils.events INFO:  eta: 3:51:57  iter: 499  total_loss: 8.339  loss_cls: 0.1432  loss_box_reg: 0.1029  loss_keypoint: 7.799  loss_rpn_cls: 0.1448  loss_rpn_loc: 0.07578  time: 0.1630  data_time: 0.0023  lr: 0.0012488  max_mem: 1452M
+[04/21 09:47:18] d2.utils.events INFO:  eta: 3:52:35  iter: 519  total_loss: 8.325  loss_cls: 0.1659  loss_box_reg: 0.1412  loss_keypoint: 7.655  loss_rpn_cls: 0.1319  loss_rpn_loc: 0.06506  time: 0.1637  data_time: 0.0021  lr: 0.0012987  max_mem: 1452M
+[04/21 09:47:22] d2.utils.events INFO:  eta: 3:52:53  iter: 539  total_loss: 8.143  loss_cls: 0.2054  loss_box_reg: 0.1015  loss_keypoint: 7.52  loss_rpn_cls: 0.1947  loss_rpn_loc: 0.072  time: 0.1644  data_time: 0.0023  lr: 0.0013487  max_mem: 1452M
+[04/21 09:47:25] d2.utils.events INFO:  eta: 3:52:50  iter: 559  total_loss: 8.122  loss_cls: 0.1288  loss_box_reg: 0.1067  loss_keypoint: 7.7  loss_rpn_cls: 0.1009  loss_rpn_loc: 0.04641  time: 0.1648  data_time: 0.0023  lr: 0.0013986  max_mem: 1452M
+[04/21 09:47:29] d2.utils.events INFO:  eta: 3:53:29  iter: 579  total_loss: 8.172  loss_cls: 0.1938  loss_box_reg: 0.1363  loss_keypoint: 7.59  loss_rpn_cls: 0.1303  loss_rpn_loc: 0.02761  time: 0.1655  data_time: 0.0022  lr: 0.0014486  max_mem: 1452M
+[04/21 09:47:32] d2.utils.events INFO:  eta: 3:53:32  iter: 599  total_loss: 8.178  loss_cls: 0.1642  loss_box_reg: 0.1062  loss_keypoint: 7.604  loss_rpn_cls: 0.1881  loss_rpn_loc: 0.04502  time: 0.1659  data_time: 0.0023  lr: 0.0014985  max_mem: 1452M
+[04/21 09:47:36] d2.utils.events INFO:  eta: 3:53:37  iter: 619  total_loss: 8.276  loss_cls: 0.1951  loss_box_reg: 0.1452  loss_keypoint: 7.584  loss_rpn_cls: 0.1452  loss_rpn_loc: 0.05943  time: 0.1665  data_time: 0.0023  lr: 0.0015485  max_mem: 1452M
+[04/21 09:47:39] d2.utils.events INFO:  eta: 3:53:51  iter: 639  total_loss: 7.957  loss_cls: 0.1548  loss_box_reg: 0.1001  loss_keypoint: 7.371  loss_rpn_cls: 0.122  loss_rpn_loc: 0.06173  time: 0.1666  data_time: 0.0027  lr: 0.0015984  max_mem: 1452M
+[04/21 09:47:43] d2.utils.events INFO:  eta: 3:54:12  iter: 659  total_loss: 8.028  loss_cls: 0.177  loss_box_reg: 0.1218  loss_keypoint: 7.431  loss_rpn_cls: 0.2298  loss_rpn_loc: 0.06278  time: 0.1668  data_time: 0.0023  lr: 0.0016484  max_mem: 1452M
+[04/21 09:47:47] d2.utils.events INFO:  eta: 3:54:51  iter: 679  total_loss: 8.056  loss_cls: 0.1352  loss_box_reg: 0.08807  loss_keypoint: 7.461  loss_rpn_cls: 0.1306  loss_rpn_loc: 0.05994  time: 0.1672  data_time: 0.0023  lr: 0.0016983  max_mem: 1452M
+[04/21 09:47:51] d2.utils.events INFO:  eta: 3:56:35  iter: 699  total_loss: 7.84  loss_cls: 0.1498  loss_box_reg: 0.128  loss_keypoint: 7.349  loss_rpn_cls: 0.1191  loss_rpn_loc: 0.07024  time: 0.1681  data_time: 0.0023  lr: 0.0017483  max_mem: 1457M
+[04/21 09:47:54] d2.utils.events INFO:  eta: 3:56:08  iter: 719  total_loss: 8.022  loss_cls: 0.1609  loss_box_reg: 0.0836  loss_keypoint: 7.628  loss_rpn_cls: 0.1712  loss_rpn_loc: 0.03078  time: 0.1676  data_time: 0.0026  lr: 0.0017982  max_mem: 1457M
+[04/21 09:47:57] d2.utils.events INFO:  eta: 3:56:54  iter: 739  total_loss: 8.057  loss_cls: 0.1756  loss_box_reg: 0.117  loss_keypoint: 7.372  loss_rpn_cls: 0.1129  loss_rpn_loc: 0.05778  time: 0.1682  data_time: 0.0022  lr: 0.0018482  max_mem: 1457M
+[04/21 09:48:01] d2.utils.events INFO:  eta: 3:56:56  iter: 759  total_loss: 8.135  loss_cls: 0.1639  loss_box_reg: 0.1186  loss_keypoint: 7.361  loss_rpn_cls: 0.1208  loss_rpn_loc: 0.05397  time: 0.1685  data_time: 0.0023  lr: 0.0018981  max_mem: 1457M
+[04/21 09:48:04] d2.utils.events INFO:  eta: 3:56:53  iter: 779  total_loss: 8.138  loss_cls: 0.1658  loss_box_reg: 0.102  loss_keypoint: 7.359  loss_rpn_cls: 0.175  loss_rpn_loc: 0.05317  time: 0.1686  data_time: 0.0022  lr: 0.0019481  max_mem: 1457M
+[04/21 09:48:08] d2.utils.events INFO:  eta: 3:56:51  iter: 799  total_loss: 8.239  loss_cls: 0.1956  loss_box_reg: 0.118  loss_keypoint: 7.458  loss_rpn_cls: 0.2037  loss_rpn_loc: 0.08947  time: 0.1688  data_time: 0.0022  lr: 0.001998  max_mem: 1457M
+[04/21 09:48:12] d2.utils.events INFO:  eta: 3:57:34  iter: 819  total_loss: 8.243  loss_cls: 0.1827  loss_box_reg: 0.1147  loss_keypoint: 7.683  loss_rpn_cls: 0.1176  loss_rpn_loc: 0.06526  time: 0.1691  data_time: 0.0023  lr: 0.002048  max_mem: 1457M
+[04/21 09:48:15] d2.utils.events INFO:  eta: 3:57:36  iter: 839  total_loss: 8.096  loss_cls: 0.1914  loss_box_reg: 0.1298  loss_keypoint: 7.36  loss_rpn_cls: 0.1456  loss_rpn_loc: 0.09726  time: 0.1693  data_time: 0.0024  lr: 0.0020979  max_mem: 1457M
+[04/21 09:48:18] d2.utils.events INFO:  eta: 3:57:24  iter: 859  total_loss: 7.995  loss_cls: 0.1546  loss_box_reg: 0.08205  loss_keypoint: 7.426  loss_rpn_cls: 0.2419  loss_rpn_loc: 0.05747  time: 0.1691  data_time: 0.0023  lr: 0.0021479  max_mem: 1457M
+[04/21 09:48:22] d2.utils.events INFO:  eta: 3:57:40  iter: 879  total_loss: 7.899  loss_cls: 0.1701  loss_box_reg: 0.1033  loss_keypoint: 7.452  loss_rpn_cls: 0.07608  loss_rpn_loc: 0.03397  time: 0.1695  data_time: 0.0021  lr: 0.0021978  max_mem: 1457M
+[04/21 09:48:25] d2.utils.events INFO:  eta: 3:57:36  iter: 899  total_loss: 7.818  loss_cls: 0.1469  loss_box_reg: 0.09411  loss_keypoint: 7.298  loss_rpn_cls: 0.1695  loss_rpn_loc: 0.02947  time: 0.1694  data_time: 0.0022  lr: 0.0022478  max_mem: 1457M
+[04/21 09:48:29] d2.utils.events INFO:  eta: 3:57:33  iter: 919  total_loss: 8.142  loss_cls: 0.1687  loss_box_reg: 0.09142  loss_keypoint: 7.637  loss_rpn_cls: 0.196  loss_rpn_loc: 0.06825  time: 0.1692  data_time: 0.0024  lr: 0.0022977  max_mem: 1457M
+[04/21 09:48:32] d2.utils.events INFO:  eta: 3:57:36  iter: 939  total_loss: 8.037  loss_cls: 0.1372  loss_box_reg: 0.1134  loss_keypoint: 7.661  loss_rpn_cls: 0.07238  loss_rpn_loc: 0.02598  time: 0.1692  data_time: 0.0022  lr: 0.0023477  max_mem: 1457M
+[04/21 09:48:35] d2.utils.events INFO:  eta: 3:57:33  iter: 959  total_loss: 7.959  loss_cls: 0.1501  loss_box_reg: 0.0955  loss_keypoint: 7.387  loss_rpn_cls: 0.1518  loss_rpn_loc: 0.05208  time: 0.1692  data_time: 0.0022  lr: 0.0023976  max_mem: 1457M
+[04/21 09:48:39] d2.utils.events INFO:  eta: 3:57:33  iter: 979  total_loss: 8.091  loss_cls: 0.1398  loss_box_reg: 0.09105  loss_keypoint: 7.666  loss_rpn_cls: 0.145  loss_rpn_loc: 0.04356  time: 0.1692  data_time: 0.0021  lr: 0.0024476  max_mem: 1457M
+[04/21 09:48:43] d2.utils.events INFO:  eta: 3:58:30  iter: 999  total_loss: 7.862  loss_cls: 0.1714  loss_box_reg: 0.1459  loss_keypoint: 7.308  loss_rpn_cls: 0.151  loss_rpn_loc: 0.05051  time: 0.1697  data_time: 0.0023  lr: 0.0024975  max_mem: 1457M
+[04/21 09:48:46] d2.utils.events INFO:  eta: 3:59:15  iter: 1019  total_loss: 7.786  loss_cls: 0.1485  loss_box_reg: 0.1039  loss_keypoint: 7.298  loss_rpn_cls: 0.1011  loss_rpn_loc: 0.03183  time: 0.1697  data_time: 0.0021  lr: 0.0025  max_mem: 1457M
+[04/21 09:48:50] d2.utils.events INFO:  eta: 3:59:41  iter: 1039  total_loss: 7.892  loss_cls: 0.1319  loss_box_reg: 0.09901  loss_keypoint: 7.485  loss_rpn_cls: 0.1384  loss_rpn_loc: 0.05701  time: 0.1698  data_time: 0.0021  lr: 0.0025  max_mem: 1457M
+[04/21 09:48:53] d2.utils.events INFO:  eta: 4:00:30  iter: 1059  total_loss: 7.851  loss_cls: 0.1945  loss_box_reg: 0.1342  loss_keypoint: 7.268  loss_rpn_cls: 0.1253  loss_rpn_loc: 0.0497  time: 0.1702  data_time: 0.0021  lr: 0.0025  max_mem: 1457M
+[04/21 09:48:57] d2.utils.events INFO:  eta: 4:00:47  iter: 1079  total_loss: 7.686  loss_cls: 0.1762  loss_box_reg: 0.1392  loss_keypoint: 7.142  loss_rpn_cls: 0.1654  loss_rpn_loc: 0.05055  time: 0.1705  data_time: 0.0023  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:01] d2.utils.events INFO:  eta: 4:01:09  iter: 1099  total_loss: 7.762  loss_cls: 0.1698  loss_box_reg: 0.1215  loss_keypoint: 7.052  loss_rpn_cls: 0.08962  loss_rpn_loc: 0.05205  time: 0.1711  data_time: 0.0024  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:05] d2.utils.events INFO:  eta: 4:01:57  iter: 1119  total_loss: 7.948  loss_cls: 0.1634  loss_box_reg: 0.1093  loss_keypoint: 7.311  loss_rpn_cls: 0.214  loss_rpn_loc: 0.08199  time: 0.1712  data_time: 0.0023  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:08] d2.utils.events INFO:  eta: 4:02:57  iter: 1139  total_loss: 7.977  loss_cls: 0.1701  loss_box_reg: 0.1169  loss_keypoint: 7.309  loss_rpn_cls: 0.1194  loss_rpn_loc: 0.04831  time: 0.1714  data_time: 0.0022  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:12] d2.utils.events INFO:  eta: 4:03:31  iter: 1159  total_loss: 7.681  loss_cls: 0.1762  loss_box_reg: 0.1635  loss_keypoint: 7.179  loss_rpn_cls: 0.0875  loss_rpn_loc: 0.03267  time: 0.1717  data_time: 0.0023  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:16] d2.utils.events INFO:  eta: 4:03:05  iter: 1179  total_loss: 7.93  loss_cls: 0.1691  loss_box_reg: 0.1164  loss_keypoint: 7.322  loss_rpn_cls: 0.09719  loss_rpn_loc: 0.03906  time: 0.1719  data_time: 0.0026  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:19] d2.utils.events INFO:  eta: 4:02:57  iter: 1199  total_loss: 7.69  loss_cls: 0.1316  loss_box_reg: 0.08552  loss_keypoint: 7.257  loss_rpn_cls: 0.1279  loss_rpn_loc: 0.03764  time: 0.1718  data_time: 0.0023  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:23] d2.utils.events INFO:  eta: 4:02:54  iter: 1219  total_loss: 8.168  loss_cls: 0.1587  loss_box_reg: 0.1267  loss_keypoint: 7.537  loss_rpn_cls: 0.2547  loss_rpn_loc: 0.06638  time: 0.1719  data_time: 0.0025  lr: 0.0025  max_mem: 1457M
+[04/21 09:49:27] d2.utils.events INFO:  eta: 4:03:35  iter: 1239  total_loss: 7.889  loss_cls: 0.1702  loss_box_reg: 0.1381  loss_keypoint: 7.098  loss_rpn_cls: 0.1934  loss_rpn_loc: 0.07992  time: 0.1722  data_time: 0.0023  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:31] d2.utils.events INFO:  eta: 4:04:33  iter: 1259  total_loss: 8.112  loss_cls: 0.201  loss_box_reg: 0.1673  loss_keypoint: 7.414  loss_rpn_cls: 0.138  loss_rpn_loc: 0.07196  time: 0.1727  data_time: 0.0022  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:34] d2.utils.events INFO:  eta: 4:04:29  iter: 1279  total_loss: 8.289  loss_cls: 0.1978  loss_box_reg: 0.1234  loss_keypoint: 7.656  loss_rpn_cls: 0.1455  loss_rpn_loc: 0.06201  time: 0.1728  data_time: 0.0025  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:37] d2.utils.events INFO:  eta: 4:04:21  iter: 1299  total_loss: 8.296  loss_cls: 0.1142  loss_box_reg: 0.0498  loss_keypoint: 7.673  loss_rpn_cls: 0.4115  loss_rpn_loc: 0.08997  time: 0.1724  data_time: 0.0023  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:41] d2.utils.events INFO:  eta: 4:04:05  iter: 1319  total_loss: 8.392  loss_cls: 0.1478  loss_box_reg: 0.08959  loss_keypoint: 7.691  loss_rpn_cls: 0.2801  loss_rpn_loc: 0.06981  time: 0.1724  data_time: 0.0022  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:44] d2.utils.events INFO:  eta: 4:04:14  iter: 1339  total_loss: 8.13  loss_cls: 0.1499  loss_box_reg: 0.07149  loss_keypoint: 7.526  loss_rpn_cls: 0.1797  loss_rpn_loc: 0.02788  time: 0.1724  data_time: 0.0021  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:47] d2.utils.events INFO:  eta: 4:03:59  iter: 1359  total_loss: 7.892  loss_cls: 0.1656  loss_box_reg: 0.1007  loss_keypoint: 7.248  loss_rpn_cls: 0.2455  loss_rpn_loc: 0.0568  time: 0.1722  data_time: 0.0023  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:51] d2.utils.events INFO:  eta: 4:04:08  iter: 1379  total_loss: 7.628  loss_cls: 0.1392  loss_box_reg: 0.1242  loss_keypoint: 7.218  loss_rpn_cls: 0.1218  loss_rpn_loc: 0.04217  time: 0.1725  data_time: 0.0024  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:55] d2.utils.events INFO:  eta: 4:04:06  iter: 1399  total_loss: 7.888  loss_cls: 0.1202  loss_box_reg: 0.1093  loss_keypoint: 7.389  loss_rpn_cls: 0.1095  loss_rpn_loc: 0.04707  time: 0.1725  data_time: 0.0022  lr: 0.0025  max_mem: 1496M
+[04/21 09:49:58] d2.utils.events INFO:  eta: 4:03:59  iter: 1419  total_loss: 7.72  loss_cls: 0.1401  loss_box_reg: 0.1031  loss_keypoint: 7.221  loss_rpn_cls: 0.102  loss_rpn_loc: 0.03246  time: 0.1724  data_time: 0.0023  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:02] d2.utils.events INFO:  eta: 4:05:14  iter: 1439  total_loss: 7.934  loss_cls: 0.1313  loss_box_reg: 0.09213  loss_keypoint: 7.414  loss_rpn_cls: 0.1209  loss_rpn_loc: 0.04813  time: 0.1725  data_time: 0.0025  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:05] d2.utils.events INFO:  eta: 4:05:56  iter: 1459  total_loss: 7.767  loss_cls: 0.1855  loss_box_reg: 0.1373  loss_keypoint: 7.212  loss_rpn_cls: 0.1093  loss_rpn_loc: 0.03879  time: 0.1726  data_time: 0.0022  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:09] d2.utils.events INFO:  eta: 4:06:33  iter: 1479  total_loss: 7.879  loss_cls: 0.1323  loss_box_reg: 0.1108  loss_keypoint: 7.335  loss_rpn_cls: 0.1261  loss_rpn_loc: 0.04442  time: 0.1726  data_time: 0.0020  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:13] d2.utils.events INFO:  eta: 4:06:47  iter: 1499  total_loss: 7.765  loss_cls: 0.1828  loss_box_reg: 0.1065  loss_keypoint: 7.188  loss_rpn_cls: 0.1329  loss_rpn_loc: 0.05535  time: 0.1728  data_time: 0.0023  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:17] d2.utils.events INFO:  eta: 4:08:10  iter: 1519  total_loss: 7.719  loss_cls: 0.1904  loss_box_reg: 0.1305  loss_keypoint: 7.13  loss_rpn_cls: 0.1608  loss_rpn_loc: 0.04759  time: 0.1734  data_time: 0.0021  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:21] d2.utils.events INFO:  eta: 4:08:59  iter: 1539  total_loss: 7.773  loss_cls: 0.1519  loss_box_reg: 0.1396  loss_keypoint: 7.239  loss_rpn_cls: 0.07303  loss_rpn_loc: 0.03797  time: 0.1739  data_time: 0.0020  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:25] d2.utils.events INFO:  eta: 4:08:55  iter: 1559  total_loss: 7.565  loss_cls: 0.1334  loss_box_reg: 0.07588  loss_keypoint: 7.071  loss_rpn_cls: 0.08293  loss_rpn_loc: 0.02999  time: 0.1739  data_time: 0.0021  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:28] d2.utils.events INFO:  eta: 4:09:04  iter: 1579  total_loss: 7.365  loss_cls: 0.1393  loss_box_reg: 0.1209  loss_keypoint: 6.974  loss_rpn_cls: 0.09327  loss_rpn_loc: 0.03618  time: 0.1742  data_time: 0.0023  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:32] d2.utils.events INFO:  eta: 4:09:30  iter: 1599  total_loss: 7.585  loss_cls: 0.132  loss_box_reg: 0.1018  loss_keypoint: 7.069  loss_rpn_cls: 0.09913  loss_rpn_loc: 0.03411  time: 0.1745  data_time: 0.0020  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:37] d2.utils.events INFO:  eta: 4:09:36  iter: 1619  total_loss: 7.851  loss_cls: 0.1638  loss_box_reg: 0.1153  loss_keypoint: 7.259  loss_rpn_cls: 0.1637  loss_rpn_loc: 0.08896  time: 0.1749  data_time: 0.0021  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:40] d2.utils.events INFO:  eta: 4:09:57  iter: 1639  total_loss: 7.951  loss_cls: 0.1727  loss_box_reg: 0.1152  loss_keypoint: 7.326  loss_rpn_cls: 0.1853  loss_rpn_loc: 0.08131  time: 0.1751  data_time: 0.0023  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:45] d2.utils.events INFO:  eta: 4:10:50  iter: 1659  total_loss: 7.564  loss_cls: 0.1628  loss_box_reg: 0.1275  loss_keypoint: 6.933  loss_rpn_cls: 0.0867  loss_rpn_loc: 0.03152  time: 0.1755  data_time: 0.0024  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:49] d2.utils.events INFO:  eta: 4:11:38  iter: 1679  total_loss: 7.732  loss_cls: 0.1761  loss_box_reg: 0.1639  loss_keypoint: 7.07  loss_rpn_cls: 0.1097  loss_rpn_loc: 0.05105  time: 0.1758  data_time: 0.0022  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:52] d2.utils.events INFO:  eta: 4:10:52  iter: 1699  total_loss: 7.976  loss_cls: 0.1805  loss_box_reg: 0.1269  loss_keypoint: 7.385  loss_rpn_cls: 0.1342  loss_rpn_loc: 0.08353  time: 0.1759  data_time: 0.0021  lr: 0.0025  max_mem: 1496M
+[04/21 09:50:56] d2.utils.events INFO:  eta: 4:11:43  iter: 1719  total_loss: 7.67  loss_cls: 0.1472  loss_box_reg: 0.1257  loss_keypoint: 6.938  loss_rpn_cls: 0.1503  loss_rpn_loc: 0.04963  time: 0.1761  data_time: 0.0020  lr: 0.0025  max_mem: 1496M
+[04/21 09:51:00] d2.utils.events INFO:  eta: 4:11:28  iter: 1739  total_loss: 8.232  loss_cls: 0.1539  loss_box_reg: 0.0834  loss_keypoint: 7.48  loss_rpn_cls: 0.1776  loss_rpn_loc: 0.05894  time: 0.1762  data_time: 0.0021  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:03] d2.utils.events INFO:  eta: 4:10:47  iter: 1759  total_loss: 7.839  loss_cls: 0.1316  loss_box_reg: 0.06991  loss_keypoint: 7.378  loss_rpn_cls: 0.1188  loss_rpn_loc: 0.02995  time: 0.1761  data_time: 0.0020  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:07] d2.utils.events INFO:  eta: 4:11:29  iter: 1779  total_loss: 7.662  loss_cls: 0.1126  loss_box_reg: 0.1054  loss_keypoint: 7.147  loss_rpn_cls: 0.1155  loss_rpn_loc: 0.04101  time: 0.1761  data_time: 0.0022  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:11] d2.utils.events INFO:  eta: 4:11:38  iter: 1799  total_loss: 7.566  loss_cls: 0.1447  loss_box_reg: 0.111  loss_keypoint: 6.955  loss_rpn_cls: 0.07114  loss_rpn_loc: 0.02507  time: 0.1763  data_time: 0.0023  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:15] d2.utils.events INFO:  eta: 4:11:55  iter: 1819  total_loss: 7.608  loss_cls: 0.1498  loss_box_reg: 0.1039  loss_keypoint: 6.964  loss_rpn_cls: 0.1251  loss_rpn_loc: 0.07367  time: 0.1764  data_time: 0.0023  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:18] d2.utils.events INFO:  eta: 4:11:50  iter: 1839  total_loss: 7.308  loss_cls: 0.1324  loss_box_reg: 0.08204  loss_keypoint: 6.845  loss_rpn_cls: 0.08846  loss_rpn_loc: 0.05649  time: 0.1765  data_time: 0.0023  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:22] d2.utils.events INFO:  eta: 4:12:18  iter: 1859  total_loss: 7.612  loss_cls: 0.112  loss_box_reg: 0.08947  loss_keypoint: 7.027  loss_rpn_cls: 0.1009  loss_rpn_loc: 0.05517  time: 0.1766  data_time: 0.0022  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:26] d2.utils.events INFO:  eta: 4:12:55  iter: 1879  total_loss: 7.883  loss_cls: 0.1925  loss_box_reg: 0.1496  loss_keypoint: 7.174  loss_rpn_cls: 0.1379  loss_rpn_loc: 0.06364  time: 0.1771  data_time: 0.0021  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:30] d2.utils.events INFO:  eta: 4:13:31  iter: 1899  total_loss: 7.434  loss_cls: 0.1465  loss_box_reg: 0.1205  loss_keypoint: 6.87  loss_rpn_cls: 0.1381  loss_rpn_loc: 0.03905  time: 0.1772  data_time: 0.0024  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:34] d2.utils.events INFO:  eta: 4:13:35  iter: 1919  total_loss: 7.543  loss_cls: 0.1689  loss_box_reg: 0.127  loss_keypoint: 7.016  loss_rpn_cls: 0.143  loss_rpn_loc: 0.06846  time: 0.1773  data_time: 0.0021  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:37] d2.utils.events INFO:  eta: 4:13:37  iter: 1939  total_loss: 7.474  loss_cls: 0.1722  loss_box_reg: 0.1282  loss_keypoint: 6.684  loss_rpn_cls: 0.1011  loss_rpn_loc: 0.05577  time: 0.1773  data_time: 0.0022  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:41] d2.utils.events INFO:  eta: 4:13:40  iter: 1959  total_loss: 7.314  loss_cls: 0.1356  loss_box_reg: 0.09916  loss_keypoint: 6.805  loss_rpn_cls: 0.1692  loss_rpn_loc: 0.04813  time: 0.1774  data_time: 0.0022  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:45] d2.utils.events INFO:  eta: 4:13:48  iter: 1979  total_loss: 7.727  loss_cls: 0.1345  loss_box_reg: 0.1404  loss_keypoint: 6.802  loss_rpn_cls: 0.1267  loss_rpn_loc: 0.05554  time: 0.1777  data_time: 0.0023  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:49] d2.utils.events INFO:  eta: 4:13:27  iter: 1999  total_loss: 7.574  loss_cls: 0.1173  loss_box_reg: 0.09716  loss_keypoint: 7.047  loss_rpn_cls: 0.1247  loss_rpn_loc: 0.03642  time: 0.1778  data_time: 0.0021  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:53] d2.utils.events INFO:  eta: 4:13:41  iter: 2019  total_loss: 7.844  loss_cls: 0.1504  loss_box_reg: 0.07974  loss_keypoint: 7.074  loss_rpn_cls: 0.2041  loss_rpn_loc: 0.07219  time: 0.1779  data_time: 0.0022  lr: 0.0025  max_mem: 1781M
+[04/21 09:51:57] d2.utils.events INFO:  eta: 4:14:58  iter: 2039  total_loss: 7.841  loss_cls: 0.2432  loss_box_reg: 0.1163  loss_keypoint: 7.067  loss_rpn_cls: 0.2318  loss_rpn_loc: 0.08104  time: 0.1781  data_time: 0.0023  lr: 0.0025  max_mem: 1781M
+[04/21 09:52:00] d2.utils.events INFO:  eta: 4:15:05  iter: 2059  total_loss: 8.474  loss_cls: 0.3535  loss_box_reg: 0.1376  loss_keypoint: 7.354  loss_rpn_cls: 0.4489  loss_rpn_loc: 0.04892  time: 0.1781  data_time: 0.0022  lr: 0.0025  max_mem: 1781M
+[04/21 09:52:01] d2.engine.train_loop ERROR: Exception during training:
+Traceback (most recent call last):
+  File "/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/engine/train_loop.py", line 133, in train
+    self.run_step()
+  File "/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/engine/train_loop.py", line 241, in run_step
+    loss_dict = self.model(data)
+  File "/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torch/nn/parallel/distributed.py", line 886, in forward
+    output = self.module(*inputs[0], **kwargs[0])
+  File "/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/modeling/meta_arch/rcnn.py", line 160, in forward
+    proposals, proposal_losses = self.proposal_generator(images, features, gt_instances)
+  File "/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/modeling/proposal_generator/rpn.py", line 450, in forward
+    anchors, pred_objectness_logits, pred_anchor_deltas, images.image_sizes
+  File "/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/modeling/proposal_generator/rpn.py", line 483, in predict_proposals
+    self.training,
+  File "/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/modeling/proposal_generator/proposal_utils.py", line 92, in find_top_rpn_proposals
+    "Predicted boxes or scores contain Inf/NaN. Training has diverged."
+FloatingPointError: Predicted boxes or scores contain Inf/NaN. Training has diverged.
+[04/21 09:52:01] d2.engine.hooks INFO: Overall training speed: 2063 iterations in 0:06:07 (0.1781 s / it)
+[04/21 09:52:01] d2.engine.hooks INFO: Total training time: 0:06:08 (0:00:01 on hooks)
+[04/21 09:52:01] d2.utils.events INFO:  eta: 4:14:25  iter: 2065  total_loss: 9.262  loss_cls: 0.4868  loss_box_reg: 0.1376  loss_keypoint: 7.692  loss_rpn_cls: 0.4947  loss_rpn_loc: 0.03958  time: 0.1781  data_time: 0.0023  lr: 0.0025  max_mem: 1781M

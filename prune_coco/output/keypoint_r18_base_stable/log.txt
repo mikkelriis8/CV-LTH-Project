@@ -1,0 +1,1095 @@
+[04/21 10:06:41] detectron2 INFO: Rank of current process: 0. World size: 2
+[04/21 10:06:42] detectron2 INFO: Environment info:
+----------------------  -------------------------------------------------------------------------------------------------
+sys.platform            linux
+Python                  3.7.12 | packaged by conda-forge | (default, Oct 26 2021, 06:08:21) [GCC 9.4.0]
+numpy                   1.21.5
+detectron2              0.2.1 @/mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2
+Compiler                GCC 11.4
+CUDA compiler           not available
+detectron2 arch flags   /mnt/data1/cv07f26/LTH-ObjectRecognition/prune_coco/detectron2/_C.cpython-37m-x86_64-linux-gnu.so
+DETECTRON2_ENV_MODULE   <not set>
+PyTorch                 1.10.1 @/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torch
+PyTorch debug build     False
+GPU available           True
+GPU 0,1                 NVIDIA GeForce RTX 3060 (arch=8.6)
+CUDA_HOME               None
+Pillow                  9.4.0
+torchvision             0.11.2 @/home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torchvision
+torchvision arch flags  /home/cv07f26/.conda-2024.02/envs/prune/lib/python3.7/site-packages/torchvision/_C.so
+fvcore                  0.1.5.post20221221
+cv2                     4.13.0
+----------------------  -------------------------------------------------------------------------------------------------
+PyTorch built with:
+  - GCC 7.3
+  - C++ Version: 201402
+  - Intel(R) oneAPI Math Kernel Library Version 2021.4-Product Build 20210904 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v2.2.3 (Git Hash 7336ca9f055cf1bfa13efb658fe15dc9b41f0740)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.3
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 8.2
+  - Magma 2.5.2
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.3, CUDNN_VERSION=8.2.0, CXX_COMPILER=/opt/rh/devtoolset-7/root/usr/bin/c++, CXX_FLAGS= -Wno-deprecated -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DEDGE_PROFILER_USE_KINETO -O2 -fPIC -Wno-narrowing -Wall -Wextra -Werror=return-type -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-sign-compare -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-result -Wno-unused-local-typedefs -Wno-strict-overflow -Wno-strict-aliasing -Wno-error=deprecated-declarations -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=redundant-decls -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=1.10.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, 
+
+[04/21 10:06:42] detectron2 INFO: Command line arguments: Namespace(config_file='configs/COCO-Keypoints/keypoint_rcnn_r18_FPN_1x.yaml', dist_url='tcp://127.0.0.1:53909', eval_only=False, machine_rank=0, num_gpus=2, num_machines=1, opts=['SOLVER.IMS_PER_BATCH', '2', 'SOLVER.BASE_LR', '0.0005', 'SOLVER.CLIP_GRADIENTS.ENABLED', 'True', 'SOLVER.CLIP_GRADIENTS.CLIP_TYPE', 'value', 'SOLVER.CLIP_GRADIENTS.CLIP_VALUE', '1.0', 'DATALOADER.NUM_WORKERS', '4', 'OUTPUT_DIR', 'output/keypoint_r18_base_stable'], resume=False)
+[04/21 10:06:42] detectron2 INFO: Contents of args.config_file=configs/COCO-Keypoints/keypoint_rcnn_r18_FPN_1x.yaml:
+_BASE_: "Base-Keypoint-RCNN-FPN.yaml"
+MODEL:
+  WEIGHTS: "https://download.pytorch.org/models/resnet18-5c106cde.pth"
+  RESNETS:
+    DEPTH: 18
+    RES2_OUT_CHANNELS: 64
+SOLVER:
+  CHECKPOINT_PERIOD: 3535
+
+[04/21 10:06:42] detectron2 INFO: Running with full config:
+CUDNN_BENCHMARK: False
+DATALOADER:
+  ASPECT_RATIO_GROUPING: True
+  FILTER_EMPTY_ANNOTATIONS: True
+  NUM_WORKERS: 4
+  REPEAT_THRESHOLD: 0.0
+  SAMPLER_TRAIN: TrainingSampler
+DATASETS:
+  PRECOMPUTED_PROPOSAL_TOPK_TEST: 1000
+  PRECOMPUTED_PROPOSAL_TOPK_TRAIN: 2000
+  PROPOSAL_FILES_TEST: ()
+  PROPOSAL_FILES_TRAIN: ()
+  TEST: ('keypoints_coco_2017_val',)
+  TRAIN: ('keypoints_coco_2017_train',)
+GLOBAL:
+  HACK: 1.0
+IMAGENET_TICKET: 
+IMAGENET_TICKET_TYPE: 
+INPUT:
+  CROP:
+    ENABLED: False
+    SIZE: [0.9, 0.9]
+    TYPE: relative_range
+  FORMAT: BGR
+  MASK_FORMAT: polygon
+  MAX_SIZE_TEST: 1333
+  MAX_SIZE_TRAIN: 1333
+  MIN_SIZE_TEST: 800
+  MIN_SIZE_TRAIN: (640, 672, 704, 736, 768, 800)
+  MIN_SIZE_TRAIN_SAMPLING: choice
+  RANDOM_FLIP: horizontal
+LATE_RESET_CKPT: 
+LOTTERY_KEEP_PERCENTAGE: 0.0
+MODE: 
+MODEL:
+  ANCHOR_GENERATOR:
+    ANGLES: [[-90, 0, 90]]
+    ASPECT_RATIOS: [[0.5, 1.0, 2.0]]
+    NAME: DefaultAnchorGenerator
+    OFFSET: 0.0
+    SIZES: [[32], [64], [128], [256], [512]]
+  BACKBONE:
+    FREEZE_AT: 2
+    NAME: build_resnet_fpn_backbone
+  DEVICE: cuda
+  FPN:
+    FUSE_TYPE: sum
+    IN_FEATURES: ['res2', 'res3', 'res4', 'res5']
+    NORM: 
+    OUT_CHANNELS: 256
+  KEYPOINT_ON: True
+  LOAD_PROPOSALS: False
+  MASK_ON: False
+  META_ARCHITECTURE: GeneralizedRCNN
+  PANOPTIC_FPN:
+    COMBINE:
+      ENABLED: True
+      INSTANCES_CONFIDENCE_THRESH: 0.5
+      OVERLAP_THRESH: 0.5
+      STUFF_AREA_LIMIT: 4096
+    INSTANCE_LOSS_WEIGHT: 1.0
+  PIXEL_MEAN: [103.53, 116.28, 123.675]
+  PIXEL_STD: [1.0, 1.0, 1.0]
+  PROPOSAL_GENERATOR:
+    MIN_SIZE: 0
+    NAME: RPN
+  RESNETS:
+    DEFORM_MODULATED: False
+    DEFORM_NUM_GROUPS: 1
+    DEFORM_ON_PER_STAGE: [False, False, False, False]
+    DEPTH: 18
+    NORM: FrozenBN
+    NUM_GROUPS: 1
+    OUT_FEATURES: ['res2', 'res3', 'res4', 'res5']
+    RES2_OUT_CHANNELS: 64
+    RES5_DILATION: 1
+    STEM_OUT_CHANNELS: 64
+    STRIDE_IN_1X1: True
+    WIDTH_PER_GROUP: 64
+  RETINANET:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_WEIGHTS: (1.0, 1.0, 1.0, 1.0)
+    FOCAL_LOSS_ALPHA: 0.25
+    FOCAL_LOSS_GAMMA: 2.0
+    IN_FEATURES: ['p3', 'p4', 'p5', 'p6', 'p7']
+    IOU_LABELS: [0, -1, 1]
+    IOU_THRESHOLDS: [0.4, 0.5]
+    NMS_THRESH_TEST: 0.5
+    NORM: 
+    NUM_CLASSES: 80
+    NUM_CONVS: 4
+    PRIOR_PROB: 0.01
+    SCORE_THRESH_TEST: 0.05
+    SMOOTH_L1_LOSS_BETA: 0.1
+    TOPK_CANDIDATES_TEST: 1000
+  ROI_BOX_CASCADE_HEAD:
+    BBOX_REG_WEIGHTS: ((10.0, 10.0, 5.0, 5.0), (20.0, 20.0, 10.0, 10.0), (30.0, 30.0, 15.0, 15.0))
+    IOUS: (0.5, 0.6, 0.7)
+  ROI_BOX_HEAD:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: (10.0, 10.0, 5.0, 5.0)
+    CLS_AGNOSTIC_BBOX_REG: False
+    CONV_DIM: 256
+    FC_DIM: 1024
+    NAME: FastRCNNConvFCHead
+    NORM: 
+    NUM_CONV: 0
+    NUM_FC: 2
+    POOLER_RESOLUTION: 7
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+    SMOOTH_L1_BETA: 0.5
+    TRAIN_ON_PRED_BOXES: False
+  ROI_HEADS:
+    BATCH_SIZE_PER_IMAGE: 512
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5']
+    IOU_LABELS: [0, 1]
+    IOU_THRESHOLDS: [0.5]
+    NAME: StandardROIHeads
+    NMS_THRESH_TEST: 0.5
+    NUM_CLASSES: 1
+    POSITIVE_FRACTION: 0.25
+    PROPOSAL_APPEND_GT: True
+    SCORE_THRESH_TEST: 0.05
+  ROI_KEYPOINT_HEAD:
+    CONV_DIMS: (512, 512, 512, 512, 512, 512, 512, 512)
+    LOSS_WEIGHT: 1.0
+    MIN_KEYPOINTS_PER_IMAGE: 1
+    NAME: KRCNNConvDeconvUpsampleHead
+    NORMALIZE_LOSS_BY_VISIBLE_KEYPOINTS: True
+    NUM_KEYPOINTS: 17
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  ROI_MASK_HEAD:
+    CLS_AGNOSTIC_MASK: False
+    CONV_DIM: 256
+    NAME: MaskRCNNConvUpsampleHead
+    NORM: 
+    NUM_CONV: 4
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  RPN:
+    BATCH_SIZE_PER_IMAGE: 256
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: (1.0, 1.0, 1.0, 1.0)
+    BOUNDARY_THRESH: -1
+    HEAD_NAME: StandardRPNHead
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5', 'p6']
+    IOU_LABELS: [0, -1, 1]
+    IOU_THRESHOLDS: [0.3, 0.7]
+    LOSS_WEIGHT: 1.0
+    NMS_THRESH: 0.7
+    POSITIVE_FRACTION: 0.5
+    POST_NMS_TOPK_TEST: 1000
+    POST_NMS_TOPK_TRAIN: 1500
+    PRE_NMS_TOPK_TEST: 1000
+    PRE_NMS_TOPK_TRAIN: 2000
+    SMOOTH_L1_BETA: 0.0
+  SEM_SEG_HEAD:
+    COMMON_STRIDE: 4
+    CONVS_DIM: 128
+    IGNORE_VALUE: 255
+    IN_FEATURES: ['p2', 'p3', 'p4', 'p5']
+    LOSS_WEIGHT: 1.0
+    NAME: SemSegFPNHead
+    NORM: GN
+    NUM_CLASSES: 54
+  WEIGHTS: https://download.pytorch.org/models/resnet18-5c106cde.pth
+NUM_ROUNDS: 2
+OUTPUT_DIR: output/keypoint_r18_base_stable
+PRUNE_RESUME: True
+SEED: -1
+SOLVER:
+  BASE_LR: 0.0005
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 3535
+  CLIP_GRADIENTS:
+    CLIP_TYPE: value
+    CLIP_VALUE: 1.0
+    ENABLED: True
+    NORM_TYPE: 2.0
+  GAMMA: 0.1
+  IMS_PER_BATCH: 2
+  LR_SCHEDULER_NAME: WarmupMultiStepLR
+  MAX_ITER: 90000
+  MOMENTUM: 0.9
+  NESTEROV: False
+  REFERENCE_WORLD_SIZE: 0
+  STEPS: (60000, 80000)
+  WARMUP_FACTOR: 0.001
+  WARMUP_ITERS: 1000
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0001
+  WEIGHT_DECAY_NORM: 0.0
+SOURCE_MODEL: 
+SOURCE_TASK: 
+TEST:
+  AUG:
+    ENABLED: False
+    FLIP: True
+    MAX_SIZE: 4000
+    MIN_SIZES: (400, 500, 600, 700, 800, 900, 1000, 1100, 1200)
+  COMPUTE_FLOPS: False
+  DETECTIONS_PER_IMAGE: 100
+  EVAL_PERIOD: 0
+  EXPECTED_RESULTS: []
+  KEYPOINT_OKS_SIGMAS: []
+  PRECISE_BN:
+    ENABLED: False
+    NUM_ITER: 200
+VERSION: 2
+VIS_PERIOD: 0
+[04/21 10:06:42] detectron2 INFO: Full config saved to output/keypoint_r18_base_stable/config.yaml
+[04/21 10:06:42] d2.utils.env INFO: Using a generated random seed 42302068
+[04/21 10:06:42] d2.engine.defaults INFO: Model:
+GeneralizedRCNN(
+  (backbone): FPN(
+    (fpn_lateral2): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral3): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral4): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output4): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral5): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output5): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (top_block): LastLevelMaxPool()
+    (bottom_up): ResNet(
+      (stem): BasicStem(
+        (conv1): Conv2d(
+          3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+      )
+      (res2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+        )
+      )
+      (res3): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+        )
+      )
+      (res4): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+      )
+      (res5): Sequential(
+        (0): BasicBlock(
+          (shortcut): Conv2d(
+            256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+      )
+    )
+  )
+  (proposal_generator): RPN(
+    (rpn_head): StandardRPNHead(
+      (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (objectness_logits): Conv2d(256, 3, kernel_size=(1, 1), stride=(1, 1))
+      (anchor_deltas): Conv2d(256, 12, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (anchor_generator): DefaultAnchorGenerator(
+      (cell_anchors): BufferList()
+    )
+  )
+  (roi_heads): StandardROIHeads(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(7, 7), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(7, 7), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(7, 7), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(7, 7), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): FastRCNNConvFCHead(
+      (flatten): Flatten(start_dim=1, end_dim=-1)
+      (fc1): Linear(in_features=12544, out_features=1024, bias=True)
+      (fc_relu1): ReLU()
+      (fc2): Linear(in_features=1024, out_features=1024, bias=True)
+      (fc_relu2): ReLU()
+    )
+    (box_predictor): FastRCNNOutputLayers(
+      (cls_score): Linear(in_features=1024, out_features=2, bias=True)
+      (bbox_pred): Linear(in_features=1024, out_features=4, bias=True)
+    )
+    (keypoint_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(14, 14), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(14, 14), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(14, 14), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(14, 14), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (keypoint_head): KRCNNConvDeconvUpsampleHead(
+      (conv_fcn1): Conv2d(256, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu1): ReLU()
+      (conv_fcn2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu2): ReLU()
+      (conv_fcn3): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu3): ReLU()
+      (conv_fcn4): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu4): ReLU()
+      (conv_fcn5): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu5): ReLU()
+      (conv_fcn6): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu6): ReLU()
+      (conv_fcn7): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu7): ReLU()
+      (conv_fcn8): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (conv_fcn_relu8): ReLU()
+      (score_lowres): ConvTranspose2d(512, 17, kernel_size=(4, 4), stride=(2, 2), padding=(1, 1))
+    )
+  )
+)
+[04/21 10:06:47] d2.data.datasets.coco INFO: Loading datasets/coco/annotations/person_keypoints_train2017.json takes 4.99 seconds.
+[04/21 10:06:48] d2.data.datasets.coco INFO: Loaded 118287 images in COCO format from datasets/coco/annotations/person_keypoints_train2017.json
+[04/21 10:06:51] d2.data.build INFO: Removed 54172 images with no usable annotations. 64115 images left.
+[04/21 10:06:52] d2.data.build INFO: Removed 7516 images with fewer than 1 keypoints.
+[04/21 10:06:53] d2.data.build INFO: Distribution of instances among all 1 categories:
+[36m|  category  | #instances   |
+|:----------:|:-------------|
+|   person   | 224840       |
+|            |              |[0m
+[04/21 10:06:53] d2.data.common INFO: Serializing 56599 elements to byte tensors and concatenating them all ...
+[04/21 10:06:54] d2.data.common INFO: Serialized dataset takes 239.58 MiB
+[04/21 10:06:54] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [ResizeShortestEdge(short_edge_length=(640, 672, 704, 736, 768, 800), max_size=1333, sample_style='choice'), RandomFlip()]
+[04/21 10:06:54] d2.data.build INFO: Using training sampler TrainingSampler
+[04/21 10:06:55] fvcore.common.checkpoint INFO: [Checkpointer] Loading from https://download.pytorch.org/models/resnet18-5c106cde.pth ...
+[04/21 10:06:55] fvcore.common.checkpoint WARNING: Some model parameters or buffers are not found in the checkpoint:
+[34mbackbone.fpn_lateral2.{bias, weight}[0m
+[34mbackbone.fpn_lateral3.{bias, weight}[0m
+[34mbackbone.fpn_lateral4.{bias, weight}[0m
+[34mbackbone.fpn_lateral5.{bias, weight}[0m
+[34mbackbone.fpn_output2.{bias, weight}[0m
+[34mbackbone.fpn_output3.{bias, weight}[0m
+[34mbackbone.fpn_output4.{bias, weight}[0m
+[34mbackbone.fpn_output5.{bias, weight}[0m
+[34mproposal_generator.anchor_generator.cell_anchors.{0, 1, 2, 3, 4}[0m
+[34mproposal_generator.rpn_head.anchor_deltas.{bias, weight}[0m
+[34mproposal_generator.rpn_head.conv.{bias, weight}[0m
+[34mproposal_generator.rpn_head.objectness_logits.{bias, weight}[0m
+[34mroi_heads.box_head.fc1.{bias, weight}[0m
+[34mroi_heads.box_head.fc2.{bias, weight}[0m
+[34mroi_heads.box_predictor.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.cls_score.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn1.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn2.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn3.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn4.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn5.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn6.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn7.{bias, weight}[0m
+[34mroi_heads.keypoint_head.conv_fcn8.{bias, weight}[0m
+[34mroi_heads.keypoint_head.score_lowres.{bias, weight}[0m
+[04/21 10:06:55] fvcore.common.checkpoint WARNING: The checkpoint state_dict contains keys that are not used by the model:
+  [35mbackbone.bottom_up.fc.{bias, weight}[0m
+[04/21 10:06:56] d2.engine.train_loop INFO: Starting training from iteration 0
+[04/21 10:07:06] d2.utils.events INFO:  eta: 3:48:59  iter: 19  total_loss: 13.41  loss_cls: 0.3128  loss_box_reg: 0.03979  loss_keypoint: 11.5  loss_rpn_cls: 0.7587  loss_rpn_loc: 0.1872  time: 0.1567  data_time: 0.3204  lr: 9.9905e-06  max_mem: 1335M
+[04/21 10:07:08] d2.utils.events INFO:  eta: 3:42:45  iter: 39  total_loss: 9.515  loss_cls: 0.09916  loss_box_reg: 0.01958  loss_keypoint: 8.769  loss_rpn_cls: 0.2712  loss_rpn_loc: 0.07749  time: 0.1477  data_time: 0.0021  lr: 1.998e-05  max_mem: 1335M
+[04/21 10:07:12] d2.utils.events INFO:  eta: 3:42:42  iter: 59  total_loss: 8.759  loss_cls: 0.147  loss_box_reg: 0.03646  loss_keypoint: 8.167  loss_rpn_cls: 0.2227  loss_rpn_loc: 0.072  time: 0.1518  data_time: 0.0023  lr: 2.997e-05  max_mem: 1335M
+[04/21 10:07:15] d2.utils.events INFO:  eta: 3:44:39  iter: 79  total_loss: 8.938  loss_cls: 0.1603  loss_box_reg: 0.04516  loss_keypoint: 8.094  loss_rpn_cls: 0.2143  loss_rpn_loc: 0.09183  time: 0.1521  data_time: 0.0021  lr: 3.9961e-05  max_mem: 1343M
+[04/21 10:07:18] d2.utils.events INFO:  eta: 3:44:51  iter: 99  total_loss: 8.682  loss_cls: 0.1454  loss_box_reg: 0.06677  loss_keypoint: 8.085  loss_rpn_cls: 0.2032  loss_rpn_loc: 0.03595  time: 0.1530  data_time: 0.0020  lr: 4.9951e-05  max_mem: 1343M
+[04/21 10:07:21] d2.utils.events INFO:  eta: 3:46:35  iter: 119  total_loss: 8.495  loss_cls: 0.1497  loss_box_reg: 0.06096  loss_keypoint: 8.013  loss_rpn_cls: 0.1919  loss_rpn_loc: 0.04526  time: 0.1552  data_time: 0.0023  lr: 5.994e-05  max_mem: 1343M
+[04/21 10:07:24] d2.utils.events INFO:  eta: 3:46:45  iter: 139  total_loss: 8.417  loss_cls: 0.1505  loss_box_reg: 0.05666  loss_keypoint: 7.933  loss_rpn_cls: 0.203  loss_rpn_loc: 0.06174  time: 0.1565  data_time: 0.0021  lr: 6.9931e-05  max_mem: 1346M
+[04/21 10:07:28] d2.utils.events INFO:  eta: 3:47:38  iter: 159  total_loss: 8.384  loss_cls: 0.1784  loss_box_reg: 0.08242  loss_keypoint: 7.862  loss_rpn_cls: 0.1276  loss_rpn_loc: 0.02911  time: 0.1594  data_time: 0.0023  lr: 7.9921e-05  max_mem: 1362M
+[04/21 10:07:31] d2.utils.events INFO:  eta: 3:47:35  iter: 179  total_loss: 8.446  loss_cls: 0.1694  loss_box_reg: 0.07956  loss_keypoint: 7.877  loss_rpn_cls: 0.2008  loss_rpn_loc: 0.1041  time: 0.1603  data_time: 0.0022  lr: 8.991e-05  max_mem: 1387M
+[04/21 10:07:35] d2.utils.events INFO:  eta: 3:47:53  iter: 199  total_loss: 8.249  loss_cls: 0.1165  loss_box_reg: 0.04322  loss_keypoint: 7.82  loss_rpn_cls: 0.1516  loss_rpn_loc: 0.06022  time: 0.1607  data_time: 0.0021  lr: 9.9901e-05  max_mem: 1387M
+[04/21 10:07:38] d2.utils.events INFO:  eta: 3:48:26  iter: 219  total_loss: 8.493  loss_cls: 0.1597  loss_box_reg: 0.1024  loss_keypoint: 7.887  loss_rpn_cls: 0.1918  loss_rpn_loc: 0.05659  time: 0.1616  data_time: 0.0022  lr: 0.00010989  max_mem: 1387M
+[04/21 10:07:42] d2.utils.events INFO:  eta: 3:49:02  iter: 239  total_loss: 8.412  loss_cls: 0.192  loss_box_reg: 0.1024  loss_keypoint: 7.732  loss_rpn_cls: 0.1921  loss_rpn_loc: 0.07329  time: 0.1632  data_time: 0.0024  lr: 0.00011988  max_mem: 1387M
+[04/21 10:07:45] d2.utils.events INFO:  eta: 3:49:51  iter: 259  total_loss: 8.442  loss_cls: 0.1328  loss_box_reg: 0.08904  loss_keypoint: 7.817  loss_rpn_cls: 0.1609  loss_rpn_loc: 0.07975  time: 0.1636  data_time: 0.0024  lr: 0.00012987  max_mem: 1387M
+[04/21 10:07:48] d2.utils.events INFO:  eta: 3:51:37  iter: 279  total_loss: 8.404  loss_cls: 0.1618  loss_box_reg: 0.07635  loss_keypoint: 7.753  loss_rpn_cls: 0.209  loss_rpn_loc: 0.1051  time: 0.1636  data_time: 0.0024  lr: 0.00013986  max_mem: 1387M
+[04/21 10:07:52] d2.utils.events INFO:  eta: 3:52:15  iter: 299  total_loss: 8.341  loss_cls: 0.1265  loss_box_reg: 0.07924  loss_keypoint: 7.723  loss_rpn_cls: 0.1636  loss_rpn_loc: 0.03997  time: 0.1634  data_time: 0.0023  lr: 0.00014985  max_mem: 1387M
+[04/21 10:07:55] d2.utils.events INFO:  eta: 3:52:24  iter: 319  total_loss: 8.295  loss_cls: 0.1461  loss_box_reg: 0.09044  loss_keypoint: 7.769  loss_rpn_cls: 0.1391  loss_rpn_loc: 0.04205  time: 0.1636  data_time: 0.0022  lr: 0.00015984  max_mem: 1387M
+[04/21 10:07:59] d2.utils.events INFO:  eta: 3:52:33  iter: 339  total_loss: 8.194  loss_cls: 0.165  loss_box_reg: 0.1103  loss_keypoint: 7.602  loss_rpn_cls: 0.2161  loss_rpn_loc: 0.09721  time: 0.1648  data_time: 0.0023  lr: 0.00016983  max_mem: 1387M
+[04/21 10:08:02] d2.utils.events INFO:  eta: 3:52:46  iter: 359  total_loss: 8.307  loss_cls: 0.1488  loss_box_reg: 0.08983  loss_keypoint: 7.637  loss_rpn_cls: 0.1669  loss_rpn_loc: 0.07525  time: 0.1655  data_time: 0.0020  lr: 0.00017982  max_mem: 1387M
+[04/21 10:08:06] d2.utils.events INFO:  eta: 3:52:55  iter: 379  total_loss: 7.995  loss_cls: 0.1025  loss_box_reg: 0.06403  loss_keypoint: 7.666  loss_rpn_cls: 0.1062  loss_rpn_loc: 0.02769  time: 0.1656  data_time: 0.0022  lr: 0.00018981  max_mem: 1387M
+[04/21 10:08:09] d2.utils.events INFO:  eta: 3:53:29  iter: 399  total_loss: 8.305  loss_cls: 0.1368  loss_box_reg: 0.09728  loss_keypoint: 7.598  loss_rpn_cls: 0.1695  loss_rpn_loc: 0.06978  time: 0.1660  data_time: 0.0021  lr: 0.0001998  max_mem: 1387M
+[04/21 10:08:12] d2.utils.events INFO:  eta: 3:53:33  iter: 419  total_loss: 8.144  loss_cls: 0.1572  loss_box_reg: 0.07608  loss_keypoint: 7.73  loss_rpn_cls: 0.1669  loss_rpn_loc: 0.04802  time: 0.1658  data_time: 0.0020  lr: 0.00020979  max_mem: 1387M
+[04/21 10:08:16] d2.utils.events INFO:  eta: 3:55:31  iter: 439  total_loss: 8.102  loss_cls: 0.1434  loss_box_reg: 0.09102  loss_keypoint: 7.604  loss_rpn_cls: 0.1472  loss_rpn_loc: 0.05274  time: 0.1662  data_time: 0.0020  lr: 0.00021978  max_mem: 1406M
+[04/21 10:08:19] d2.utils.events INFO:  eta: 3:56:04  iter: 459  total_loss: 8.138  loss_cls: 0.1145  loss_box_reg: 0.06995  loss_keypoint: 7.667  loss_rpn_cls: 0.1345  loss_rpn_loc: 0.02805  time: 0.1661  data_time: 0.0021  lr: 0.00022977  max_mem: 1406M
+[04/21 10:08:23] d2.utils.events INFO:  eta: 3:56:52  iter: 479  total_loss: 8.277  loss_cls: 0.1626  loss_box_reg: 0.08612  loss_keypoint: 7.609  loss_rpn_cls: 0.1739  loss_rpn_loc: 0.06619  time: 0.1665  data_time: 0.0021  lr: 0.00023976  max_mem: 1406M
+[04/21 10:08:26] d2.utils.events INFO:  eta: 3:56:40  iter: 499  total_loss: 8.037  loss_cls: 0.1214  loss_box_reg: 0.06572  loss_keypoint: 7.59  loss_rpn_cls: 0.1607  loss_rpn_loc: 0.05596  time: 0.1662  data_time: 0.0020  lr: 0.00024975  max_mem: 1406M
+[04/21 10:08:30] d2.utils.events INFO:  eta: 3:57:19  iter: 519  total_loss: 8.064  loss_cls: 0.1615  loss_box_reg: 0.1027  loss_keypoint: 7.632  loss_rpn_cls: 0.111  loss_rpn_loc: 0.03699  time: 0.1672  data_time: 0.0021  lr: 0.00025974  max_mem: 1406M
+[04/21 10:08:33] d2.utils.events INFO:  eta: 3:58:15  iter: 539  total_loss: 8.17  loss_cls: 0.1576  loss_box_reg: 0.1135  loss_keypoint: 7.557  loss_rpn_cls: 0.1081  loss_rpn_loc: 0.05519  time: 0.1675  data_time: 0.0021  lr: 0.00026973  max_mem: 1406M
+[04/21 10:08:36] d2.utils.events INFO:  eta: 3:57:32  iter: 559  total_loss: 8.123  loss_cls: 0.1256  loss_box_reg: 0.07156  loss_keypoint: 7.702  loss_rpn_cls: 0.183  loss_rpn_loc: 0.06965  time: 0.1671  data_time: 0.0021  lr: 0.00027972  max_mem: 1406M
+[04/21 10:08:40] d2.utils.events INFO:  eta: 3:58:09  iter: 579  total_loss: 8.217  loss_cls: 0.1892  loss_box_reg: 0.1026  loss_keypoint: 7.629  loss_rpn_cls: 0.1082  loss_rpn_loc: 0.02948  time: 0.1679  data_time: 0.0024  lr: 0.00028971  max_mem: 1431M
+[04/21 10:08:44] d2.utils.events INFO:  eta: 3:58:25  iter: 599  total_loss: 8.083  loss_cls: 0.1398  loss_box_reg: 0.07795  loss_keypoint: 7.639  loss_rpn_cls: 0.129  loss_rpn_loc: 0.02822  time: 0.1679  data_time: 0.0022  lr: 0.0002997  max_mem: 1431M
+[04/21 10:08:47] d2.utils.events INFO:  eta: 3:59:01  iter: 619  total_loss: 7.963  loss_cls: 0.1473  loss_box_reg: 0.09418  loss_keypoint: 7.524  loss_rpn_cls: 0.1116  loss_rpn_loc: 0.02681  time: 0.1681  data_time: 0.0021  lr: 0.00030969  max_mem: 1431M
+[04/21 10:08:51] d2.utils.events INFO:  eta: 3:59:27  iter: 639  total_loss: 8.081  loss_cls: 0.2058  loss_box_reg: 0.1336  loss_keypoint: 7.491  loss_rpn_cls: 0.09529  loss_rpn_loc: 0.05431  time: 0.1686  data_time: 0.0020  lr: 0.00031968  max_mem: 1431M
+[04/21 10:08:54] d2.utils.events INFO:  eta: 3:59:47  iter: 659  total_loss: 7.962  loss_cls: 0.1343  loss_box_reg: 0.08533  loss_keypoint: 7.552  loss_rpn_cls: 0.1044  loss_rpn_loc: 0.05409  time: 0.1689  data_time: 0.0020  lr: 0.00032967  max_mem: 1431M
+[04/21 10:08:58] d2.utils.events INFO:  eta: 4:00:28  iter: 679  total_loss: 7.986  loss_cls: 0.1404  loss_box_reg: 0.09593  loss_keypoint: 7.446  loss_rpn_cls: 0.1101  loss_rpn_loc: 0.03768  time: 0.1693  data_time: 0.0021  lr: 0.00033966  max_mem: 1431M
+[04/21 10:09:01] d2.utils.events INFO:  eta: 3:59:53  iter: 699  total_loss: 8.128  loss_cls: 0.1265  loss_box_reg: 0.07  loss_keypoint: 7.531  loss_rpn_cls: 0.2139  loss_rpn_loc: 0.06627  time: 0.1690  data_time: 0.0023  lr: 0.00034965  max_mem: 1431M
+[04/21 10:09:05] d2.utils.events INFO:  eta: 3:59:27  iter: 719  total_loss: 8.14  loss_cls: 0.194  loss_box_reg: 0.08029  loss_keypoint: 7.656  loss_rpn_cls: 0.1455  loss_rpn_loc: 0.06907  time: 0.1690  data_time: 0.0020  lr: 0.00035964  max_mem: 1431M
+[04/21 10:09:08] d2.utils.events INFO:  eta: 3:59:24  iter: 739  total_loss: 8.004  loss_cls: 0.1702  loss_box_reg: 0.104  loss_keypoint: 7.361  loss_rpn_cls: 0.1773  loss_rpn_loc: 0.06724  time: 0.1691  data_time: 0.0023  lr: 0.00036963  max_mem: 1431M
+[04/21 10:09:12] d2.utils.events INFO:  eta: 3:59:31  iter: 759  total_loss: 7.912  loss_cls: 0.1649  loss_box_reg: 0.1074  loss_keypoint: 7.317  loss_rpn_cls: 0.1235  loss_rpn_loc: 0.0577  time: 0.1693  data_time: 0.0023  lr: 0.00037962  max_mem: 1431M
+[04/21 10:09:15] d2.utils.events INFO:  eta: 3:59:28  iter: 779  total_loss: 7.655  loss_cls: 0.1185  loss_box_reg: 0.08972  loss_keypoint: 7.273  loss_rpn_cls: 0.127  loss_rpn_loc: 0.0318  time: 0.1692  data_time: 0.0022  lr: 0.00038961  max_mem: 1431M
+[04/21 10:09:18] d2.utils.events INFO:  eta: 4:00:08  iter: 799  total_loss: 8.002  loss_cls: 0.1507  loss_box_reg: 0.1059  loss_keypoint: 7.434  loss_rpn_cls: 0.1249  loss_rpn_loc: 0.06614  time: 0.1694  data_time: 0.0024  lr: 0.0003996  max_mem: 1431M
+[04/21 10:09:22] d2.utils.events INFO:  eta: 3:59:34  iter: 819  total_loss: 7.772  loss_cls: 0.116  loss_box_reg: 0.08437  loss_keypoint: 7.477  loss_rpn_cls: 0.0746  loss_rpn_loc: 0.01386  time: 0.1693  data_time: 0.0023  lr: 0.00040959  max_mem: 1431M
+[04/21 10:09:25] d2.utils.events INFO:  eta: 3:59:31  iter: 839  total_loss: 8.011  loss_cls: 0.133  loss_box_reg: 0.07801  loss_keypoint: 7.432  loss_rpn_cls: 0.1578  loss_rpn_loc: 0.05984  time: 0.1691  data_time: 0.0021  lr: 0.00041958  max_mem: 1431M
+[04/21 10:09:29] d2.utils.events INFO:  eta: 3:59:40  iter: 859  total_loss: 7.981  loss_cls: 0.2061  loss_box_reg: 0.1169  loss_keypoint: 7.435  loss_rpn_cls: 0.1287  loss_rpn_loc: 0.05121  time: 0.1697  data_time: 0.0023  lr: 0.00042957  max_mem: 1431M
+[04/21 10:09:32] d2.utils.events INFO:  eta: 3:59:40  iter: 879  total_loss: 7.669  loss_cls: 0.1303  loss_box_reg: 0.1104  loss_keypoint: 7.155  loss_rpn_cls: 0.08452  loss_rpn_loc: 0.04153  time: 0.1696  data_time: 0.0020  lr: 0.00043956  max_mem: 1431M
+[04/21 10:09:35] d2.utils.events INFO:  eta: 3:59:37  iter: 899  total_loss: 7.966  loss_cls: 0.1456  loss_box_reg: 0.08878  loss_keypoint: 7.413  loss_rpn_cls: 0.1577  loss_rpn_loc: 0.08586  time: 0.1694  data_time: 0.0024  lr: 0.00044955  max_mem: 1431M
+[04/21 10:09:39] d2.utils.events INFO:  eta: 4:00:23  iter: 919  total_loss: 8.039  loss_cls: 0.1856  loss_box_reg: 0.1341  loss_keypoint: 7.439  loss_rpn_cls: 0.1236  loss_rpn_loc: 0.03993  time: 0.1699  data_time: 0.0020  lr: 0.00045954  max_mem: 1431M
+[04/21 10:09:43] d2.utils.events INFO:  eta: 4:00:19  iter: 939  total_loss: 8.037  loss_cls: 0.1385  loss_box_reg: 0.1058  loss_keypoint: 7.32  loss_rpn_cls: 0.2387  loss_rpn_loc: 0.05305  time: 0.1699  data_time: 0.0021  lr: 0.00046953  max_mem: 1431M
+[04/21 10:09:46] d2.utils.events INFO:  eta: 4:00:26  iter: 959  total_loss: 7.837  loss_cls: 0.1667  loss_box_reg: 0.118  loss_keypoint: 7.307  loss_rpn_cls: 0.1187  loss_rpn_loc: 0.05506  time: 0.1702  data_time: 0.0021  lr: 0.00047952  max_mem: 1431M
+[04/21 10:09:50] d2.utils.events INFO:  eta: 4:00:13  iter: 979  total_loss: 7.798  loss_cls: 0.1075  loss_box_reg: 0.08697  loss_keypoint: 7.289  loss_rpn_cls: 0.2374  loss_rpn_loc: 0.04042  time: 0.1700  data_time: 0.0026  lr: 0.00048951  max_mem: 1431M
+[04/21 10:09:53] d2.utils.events INFO:  eta: 4:00:25  iter: 999  total_loss: 7.81  loss_cls: 0.1138  loss_box_reg: 0.09899  loss_keypoint: 7.25  loss_rpn_cls: 0.07339  loss_rpn_loc: 0.02055  time: 0.1703  data_time: 0.0025  lr: 0.0004995  max_mem: 1431M
+[04/21 10:09:57] d2.utils.events INFO:  eta: 4:01:06  iter: 1019  total_loss: 7.967  loss_cls: 0.1466  loss_box_reg: 0.1198  loss_keypoint: 7.479  loss_rpn_cls: 0.1386  loss_rpn_loc: 0.03119  time: 0.1707  data_time: 0.0024  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:00] d2.utils.events INFO:  eta: 4:01:25  iter: 1039  total_loss: 7.999  loss_cls: 0.1365  loss_box_reg: 0.09076  loss_keypoint: 7.44  loss_rpn_cls: 0.1336  loss_rpn_loc: 0.05926  time: 0.1705  data_time: 0.0023  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:04] d2.utils.events INFO:  eta: 4:02:19  iter: 1059  total_loss: 7.827  loss_cls: 0.1568  loss_box_reg: 0.1208  loss_keypoint: 7.312  loss_rpn_cls: 0.1304  loss_rpn_loc: 0.05442  time: 0.1707  data_time: 0.0022  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:08] d2.utils.events INFO:  eta: 4:02:39  iter: 1079  total_loss: 7.854  loss_cls: 0.174  loss_box_reg: 0.1296  loss_keypoint: 7.225  loss_rpn_cls: 0.1062  loss_rpn_loc: 0.07368  time: 0.1714  data_time: 0.0020  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:12] d2.utils.events INFO:  eta: 4:03:34  iter: 1099  total_loss: 7.771  loss_cls: 0.16  loss_box_reg: 0.09857  loss_keypoint: 7.228  loss_rpn_cls: 0.1107  loss_rpn_loc: 0.03242  time: 0.1717  data_time: 0.0019  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:16] d2.utils.events INFO:  eta: 4:04:05  iter: 1119  total_loss: 7.735  loss_cls: 0.1582  loss_box_reg: 0.1284  loss_keypoint: 7.236  loss_rpn_cls: 0.09999  loss_rpn_loc: 0.03864  time: 0.1718  data_time: 0.0020  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:19] d2.utils.events INFO:  eta: 4:04:49  iter: 1139  total_loss: 7.9  loss_cls: 0.1855  loss_box_reg: 0.138  loss_keypoint: 7.452  loss_rpn_cls: 0.08328  loss_rpn_loc: 0.04188  time: 0.1720  data_time: 0.0020  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:23] d2.utils.events INFO:  eta: 4:04:53  iter: 1159  total_loss: 7.848  loss_cls: 0.1694  loss_box_reg: 0.1206  loss_keypoint: 7.246  loss_rpn_cls: 0.1265  loss_rpn_loc: 0.06789  time: 0.1722  data_time: 0.0019  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:27] d2.utils.events INFO:  eta: 4:04:56  iter: 1179  total_loss: 7.922  loss_cls: 0.1956  loss_box_reg: 0.1384  loss_keypoint: 7.285  loss_rpn_cls: 0.1504  loss_rpn_loc: 0.05015  time: 0.1724  data_time: 0.0022  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:30] d2.utils.events INFO:  eta: 4:05:26  iter: 1199  total_loss: 7.61  loss_cls: 0.1635  loss_box_reg: 0.1256  loss_keypoint: 7.122  loss_rpn_cls: 0.09043  loss_rpn_loc: 0.03998  time: 0.1726  data_time: 0.0020  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:34] d2.utils.events INFO:  eta: 4:05:16  iter: 1219  total_loss: 7.9  loss_cls: 0.179  loss_box_reg: 0.1336  loss_keypoint: 7.305  loss_rpn_cls: 0.1005  loss_rpn_loc: 0.03852  time: 0.1727  data_time: 0.0023  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:37] d2.utils.events INFO:  eta: 4:05:01  iter: 1239  total_loss: 7.633  loss_cls: 0.1422  loss_box_reg: 0.111  loss_keypoint: 7.347  loss_rpn_cls: 0.08228  loss_rpn_loc: 0.02043  time: 0.1726  data_time: 0.0021  lr: 0.0005  max_mem: 1431M
+[04/21 10:10:41] d2.utils.events INFO:  eta: 4:04:58  iter: 1259  total_loss: 7.778  loss_cls: 0.1701  loss_box_reg: 0.111  loss_keypoint: 7.136  loss_rpn_cls: 0.08808  loss_rpn_loc: 0.04133  time: 0.1731  data_time: 0.0020  lr: 0.0005  max_mem: 1470M
+[04/21 10:10:45] d2.utils.events INFO:  eta: 4:04:55  iter: 1279  total_loss: 7.763  loss_cls: 0.1819  loss_box_reg: 0.1322  loss_keypoint: 6.981  loss_rpn_cls: 0.1306  loss_rpn_loc: 0.05285  time: 0.1730  data_time: 0.0020  lr: 0.0005  max_mem: 1470M
+[04/21 10:10:48] d2.utils.events INFO:  eta: 4:05:15  iter: 1299  total_loss: 7.763  loss_cls: 0.1332  loss_box_reg: 0.1258  loss_keypoint: 7.398  loss_rpn_cls: 0.1037  loss_rpn_loc: 0.02854  time: 0.1731  data_time: 0.0023  lr: 0.0005  max_mem: 1470M
+[04/21 10:10:52] d2.utils.events INFO:  eta: 4:05:51  iter: 1319  total_loss: 7.742  loss_cls: 0.1514  loss_box_reg: 0.1515  loss_keypoint: 7.242  loss_rpn_cls: 0.1082  loss_rpn_loc: 0.03712  time: 0.1734  data_time: 0.0024  lr: 0.0005  max_mem: 1470M
+[04/21 10:10:56] d2.utils.events INFO:  eta: 4:05:44  iter: 1339  total_loss: 7.822  loss_cls: 0.1588  loss_box_reg: 0.1282  loss_keypoint: 7.145  loss_rpn_cls: 0.134  loss_rpn_loc: 0.06647  time: 0.1734  data_time: 0.0023  lr: 0.0005  max_mem: 1470M
+[04/21 10:10:59] d2.utils.events INFO:  eta: 4:05:59  iter: 1359  total_loss: 7.767  loss_cls: 0.1816  loss_box_reg: 0.1241  loss_keypoint: 7.155  loss_rpn_cls: 0.1316  loss_rpn_loc: 0.07857  time: 0.1738  data_time: 0.0024  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:03] d2.utils.events INFO:  eta: 4:06:11  iter: 1379  total_loss: 7.689  loss_cls: 0.1478  loss_box_reg: 0.09765  loss_keypoint: 7.113  loss_rpn_cls: 0.1261  loss_rpn_loc: 0.04427  time: 0.1737  data_time: 0.0024  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:06] d2.utils.events INFO:  eta: 4:05:42  iter: 1399  total_loss: 7.632  loss_cls: 0.1144  loss_box_reg: 0.085  loss_keypoint: 7.045  loss_rpn_cls: 0.09377  loss_rpn_loc: 0.02572  time: 0.1735  data_time: 0.0023  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:09] d2.utils.events INFO:  eta: 4:05:39  iter: 1419  total_loss: 7.608  loss_cls: 0.1533  loss_box_reg: 0.09909  loss_keypoint: 7.104  loss_rpn_cls: 0.171  loss_rpn_loc: 0.04247  time: 0.1734  data_time: 0.0022  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:13] d2.utils.events INFO:  eta: 4:05:52  iter: 1439  total_loss: 7.745  loss_cls: 0.1675  loss_box_reg: 0.1454  loss_keypoint: 7.134  loss_rpn_cls: 0.1138  loss_rpn_loc: 0.05127  time: 0.1735  data_time: 0.0024  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:17] d2.utils.events INFO:  eta: 4:06:38  iter: 1459  total_loss: 7.715  loss_cls: 0.1917  loss_box_reg: 0.1984  loss_keypoint: 6.805  loss_rpn_cls: 0.09055  loss_rpn_loc: 0.059  time: 0.1741  data_time: 0.0023  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:21] d2.utils.events INFO:  eta: 4:06:52  iter: 1479  total_loss: 7.694  loss_cls: 0.14  loss_box_reg: 0.1241  loss_keypoint: 6.939  loss_rpn_cls: 0.1064  loss_rpn_loc: 0.03427  time: 0.1743  data_time: 0.0022  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:25] d2.utils.events INFO:  eta: 4:07:14  iter: 1499  total_loss: 7.756  loss_cls: 0.1828  loss_box_reg: 0.1345  loss_keypoint: 7.225  loss_rpn_cls: 0.1316  loss_rpn_loc: 0.06082  time: 0.1744  data_time: 0.0022  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:29] d2.utils.events INFO:  eta: 4:07:14  iter: 1519  total_loss: 7.766  loss_cls: 0.2411  loss_box_reg: 0.1568  loss_keypoint: 7.093  loss_rpn_cls: 0.1008  loss_rpn_loc: 0.045  time: 0.1747  data_time: 0.0021  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:33] d2.utils.events INFO:  eta: 4:07:11  iter: 1539  total_loss: 7.541  loss_cls: 0.1781  loss_box_reg: 0.1315  loss_keypoint: 6.975  loss_rpn_cls: 0.1002  loss_rpn_loc: 0.03948  time: 0.1749  data_time: 0.0021  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:36] d2.utils.events INFO:  eta: 4:08:09  iter: 1559  total_loss: 7.515  loss_cls: 0.1515  loss_box_reg: 0.1305  loss_keypoint: 7.012  loss_rpn_cls: 0.07681  loss_rpn_loc: 0.03309  time: 0.1751  data_time: 0.0022  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:40] d2.utils.events INFO:  eta: 4:07:04  iter: 1579  total_loss: 7.39  loss_cls: 0.1606  loss_box_reg: 0.1142  loss_keypoint: 6.971  loss_rpn_cls: 0.09835  loss_rpn_loc: 0.03651  time: 0.1750  data_time: 0.0022  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:44] d2.utils.events INFO:  eta: 4:07:51  iter: 1599  total_loss: 7.866  loss_cls: 0.1841  loss_box_reg: 0.1529  loss_keypoint: 7.145  loss_rpn_cls: 0.07963  loss_rpn_loc: 0.06195  time: 0.1752  data_time: 0.0020  lr: 0.0005  max_mem: 1470M
+[04/21 10:11:47] d2.utils.events INFO:  eta: 4:07:36  iter: 1619  total_loss: 7.612  loss_cls: 0.1619  loss_box_reg: 0.1097  loss_keypoint: 7.259  loss_rpn_cls: 0.1196  loss_rpn_loc: 0.04869  time: 0.1754  data_time: 0.0023  lr: 0.0005  max_mem: 1695M
+[04/21 10:11:51] d2.utils.events INFO:  eta: 4:07:28  iter: 1639  total_loss: 7.605  loss_cls: 0.1552  loss_box_reg: 0.1466  loss_keypoint: 7.012  loss_rpn_cls: 0.09318  loss_rpn_loc: 0.02279  time: 0.1754  data_time: 0.0020  lr: 0.0005  max_mem: 1797M
+[04/21 10:11:55] d2.utils.events INFO:  eta: 4:07:48  iter: 1659  total_loss: 7.608  loss_cls: 0.2023  loss_box_reg: 0.173  loss_keypoint: 6.961  loss_rpn_cls: 0.09718  loss_rpn_loc: 0.05075  time: 0.1758  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:11:59] d2.utils.events INFO:  eta: 4:07:55  iter: 1679  total_loss: 7.558  loss_cls: 0.1599  loss_box_reg: 0.1304  loss_keypoint: 6.997  loss_rpn_cls: 0.1006  loss_rpn_loc: 0.04517  time: 0.1760  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:03] d2.utils.events INFO:  eta: 4:08:32  iter: 1699  total_loss: 7.501  loss_cls: 0.1682  loss_box_reg: 0.1123  loss_keypoint: 7.119  loss_rpn_cls: 0.08028  loss_rpn_loc: 0.03082  time: 0.1762  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:06] d2.utils.events INFO:  eta: 4:08:34  iter: 1719  total_loss: 7.409  loss_cls: 0.1369  loss_box_reg: 0.1131  loss_keypoint: 7.02  loss_rpn_cls: 0.09161  loss_rpn_loc: 0.0337  time: 0.1761  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:10] d2.utils.events INFO:  eta: 4:08:50  iter: 1739  total_loss: 7.374  loss_cls: 0.138  loss_box_reg: 0.1018  loss_keypoint: 7.016  loss_rpn_cls: 0.1075  loss_rpn_loc: 0.03646  time: 0.1761  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:14] d2.utils.events INFO:  eta: 4:09:15  iter: 1759  total_loss: 7.719  loss_cls: 0.1496  loss_box_reg: 0.1541  loss_keypoint: 7.122  loss_rpn_cls: 0.0928  loss_rpn_loc: 0.04631  time: 0.1763  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:17] d2.utils.events INFO:  eta: 4:09:23  iter: 1779  total_loss: 7.529  loss_cls: 0.1903  loss_box_reg: 0.157  loss_keypoint: 7.004  loss_rpn_cls: 0.06853  loss_rpn_loc: 0.04047  time: 0.1762  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:21] d2.utils.events INFO:  eta: 4:09:26  iter: 1799  total_loss: 7.418  loss_cls: 0.1819  loss_box_reg: 0.1432  loss_keypoint: 6.816  loss_rpn_cls: 0.07936  loss_rpn_loc: 0.05849  time: 0.1763  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:24] d2.utils.events INFO:  eta: 4:09:16  iter: 1819  total_loss: 7.432  loss_cls: 0.09289  loss_box_reg: 0.07434  loss_keypoint: 6.944  loss_rpn_cls: 0.1098  loss_rpn_loc: 0.01598  time: 0.1762  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:28] d2.utils.events INFO:  eta: 4:09:26  iter: 1839  total_loss: 7.422  loss_cls: 0.1698  loss_box_reg: 0.1581  loss_keypoint: 6.933  loss_rpn_cls: 0.06495  loss_rpn_loc: 0.04333  time: 0.1762  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:31] d2.utils.events INFO:  eta: 4:09:29  iter: 1859  total_loss: 7.311  loss_cls: 0.1732  loss_box_reg: 0.1582  loss_keypoint: 6.795  loss_rpn_cls: 0.1027  loss_rpn_loc: 0.05281  time: 0.1764  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:35] d2.utils.events INFO:  eta: 4:09:39  iter: 1879  total_loss: 7.208  loss_cls: 0.188  loss_box_reg: 0.1603  loss_keypoint: 6.495  loss_rpn_cls: 0.07379  loss_rpn_loc: 0.04562  time: 0.1765  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:39] d2.utils.events INFO:  eta: 4:10:39  iter: 1899  total_loss: 7.361  loss_cls: 0.1578  loss_box_reg: 0.1657  loss_keypoint: 6.886  loss_rpn_cls: 0.06965  loss_rpn_loc: 0.04455  time: 0.1765  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:43] d2.utils.events INFO:  eta: 4:10:11  iter: 1919  total_loss: 7.404  loss_cls: 0.1846  loss_box_reg: 0.152  loss_keypoint: 6.945  loss_rpn_cls: 0.06512  loss_rpn_loc: 0.03943  time: 0.1767  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:47] d2.utils.events INFO:  eta: 4:10:44  iter: 1939  total_loss: 7.539  loss_cls: 0.1923  loss_box_reg: 0.1623  loss_keypoint: 7  loss_rpn_cls: 0.07283  loss_rpn_loc: 0.04263  time: 0.1770  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:51] d2.utils.events INFO:  eta: 4:10:36  iter: 1959  total_loss: 7.569  loss_cls: 0.1847  loss_box_reg: 0.1408  loss_keypoint: 6.967  loss_rpn_cls: 0.07144  loss_rpn_loc: 0.04314  time: 0.1771  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:54] d2.utils.events INFO:  eta: 4:11:03  iter: 1979  total_loss: 7.371  loss_cls: 0.1396  loss_box_reg: 0.1293  loss_keypoint: 6.9  loss_rpn_cls: 0.06252  loss_rpn_loc: 0.0355  time: 0.1772  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:12:58] d2.utils.events INFO:  eta: 4:11:24  iter: 1999  total_loss: 7.717  loss_cls: 0.1569  loss_box_reg: 0.1617  loss_keypoint: 7.04  loss_rpn_cls: 0.08246  loss_rpn_loc: 0.03048  time: 0.1773  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:02] d2.utils.events INFO:  eta: 4:11:13  iter: 2019  total_loss: 7.515  loss_cls: 0.1337  loss_box_reg: 0.1025  loss_keypoint: 6.965  loss_rpn_cls: 0.06589  loss_rpn_loc: 0.03511  time: 0.1773  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:06] d2.utils.events INFO:  eta: 4:12:09  iter: 2039  total_loss: 7.575  loss_cls: 0.1809  loss_box_reg: 0.1421  loss_keypoint: 6.912  loss_rpn_cls: 0.1024  loss_rpn_loc: 0.04753  time: 0.1775  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:10] d2.utils.events INFO:  eta: 4:11:58  iter: 2059  total_loss: 7.478  loss_cls: 0.1937  loss_box_reg: 0.1852  loss_keypoint: 6.926  loss_rpn_cls: 0.07017  loss_rpn_loc: 0.0298  time: 0.1778  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:14] d2.utils.events INFO:  eta: 4:11:52  iter: 2079  total_loss: 7.221  loss_cls: 0.1426  loss_box_reg: 0.1307  loss_keypoint: 6.891  loss_rpn_cls: 0.06103  loss_rpn_loc: 0.02518  time: 0.1779  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:18] d2.utils.events INFO:  eta: 4:11:51  iter: 2099  total_loss: 7.377  loss_cls: 0.1864  loss_box_reg: 0.1492  loss_keypoint: 6.804  loss_rpn_cls: 0.06704  loss_rpn_loc: 0.05606  time: 0.1781  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:21] d2.utils.events INFO:  eta: 4:11:55  iter: 2119  total_loss: 7.355  loss_cls: 0.1425  loss_box_reg: 0.1521  loss_keypoint: 6.935  loss_rpn_cls: 0.0586  loss_rpn_loc: 0.03528  time: 0.1782  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:25] d2.utils.events INFO:  eta: 4:11:59  iter: 2139  total_loss: 7.27  loss_cls: 0.1857  loss_box_reg: 0.1677  loss_keypoint: 6.851  loss_rpn_cls: 0.07151  loss_rpn_loc: 0.04549  time: 0.1783  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:29] d2.utils.events INFO:  eta: 4:12:14  iter: 2159  total_loss: 7.477  loss_cls: 0.1962  loss_box_reg: 0.1711  loss_keypoint: 6.909  loss_rpn_cls: 0.07224  loss_rpn_loc: 0.04845  time: 0.1786  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:33] d2.utils.events INFO:  eta: 4:12:21  iter: 2179  total_loss: 7.244  loss_cls: 0.1369  loss_box_reg: 0.1046  loss_keypoint: 6.83  loss_rpn_cls: 0.04186  loss_rpn_loc: 0.01832  time: 0.1787  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:37] d2.utils.events INFO:  eta: 4:12:38  iter: 2199  total_loss: 7.299  loss_cls: 0.1783  loss_box_reg: 0.1673  loss_keypoint: 6.675  loss_rpn_cls: 0.09999  loss_rpn_loc: 0.05881  time: 0.1788  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:41] d2.utils.events INFO:  eta: 4:13:25  iter: 2219  total_loss: 7.383  loss_cls: 0.14  loss_box_reg: 0.1329  loss_keypoint: 6.788  loss_rpn_cls: 0.06456  loss_rpn_loc: 0.03222  time: 0.1789  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:45] d2.utils.events INFO:  eta: 4:14:09  iter: 2239  total_loss: 7.107  loss_cls: 0.169  loss_box_reg: 0.1489  loss_keypoint: 6.695  loss_rpn_cls: 0.07752  loss_rpn_loc: 0.04324  time: 0.1790  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:49] d2.utils.events INFO:  eta: 4:14:24  iter: 2259  total_loss: 7.269  loss_cls: 0.1485  loss_box_reg: 0.1346  loss_keypoint: 6.67  loss_rpn_cls: 0.06203  loss_rpn_loc: 0.02691  time: 0.1792  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:52] d2.utils.events INFO:  eta: 4:14:48  iter: 2279  total_loss: 7.338  loss_cls: 0.1752  loss_box_reg: 0.1502  loss_keypoint: 6.845  loss_rpn_cls: 0.0647  loss_rpn_loc: 0.03156  time: 0.1793  data_time: 0.0020  lr: 0.0005  max_mem: 1797M
+[04/21 10:13:56] d2.utils.events INFO:  eta: 4:14:52  iter: 2299  total_loss: 7.341  loss_cls: 0.1684  loss_box_reg: 0.1396  loss_keypoint: 6.814  loss_rpn_cls: 0.1359  loss_rpn_loc: 0.02713  time: 0.1793  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:00] d2.utils.events INFO:  eta: 4:14:39  iter: 2319  total_loss: 7.105  loss_cls: 0.1464  loss_box_reg: 0.1114  loss_keypoint: 6.643  loss_rpn_cls: 0.07678  loss_rpn_loc: 0.04644  time: 0.1793  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:04] d2.utils.events INFO:  eta: 4:15:32  iter: 2339  total_loss: 7.169  loss_cls: 0.1629  loss_box_reg: 0.1577  loss_keypoint: 6.649  loss_rpn_cls: 0.07267  loss_rpn_loc: 0.02821  time: 0.1794  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:08] d2.utils.events INFO:  eta: 4:14:54  iter: 2359  total_loss: 7.283  loss_cls: 0.1593  loss_box_reg: 0.1252  loss_keypoint: 6.561  loss_rpn_cls: 0.1015  loss_rpn_loc: 0.04467  time: 0.1796  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:12] d2.utils.events INFO:  eta: 4:15:55  iter: 2379  total_loss: 7.429  loss_cls: 0.2098  loss_box_reg: 0.1767  loss_keypoint: 6.696  loss_rpn_cls: 0.0857  loss_rpn_loc: 0.05446  time: 0.1799  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:16] d2.utils.events INFO:  eta: 4:17:06  iter: 2399  total_loss: 7.486  loss_cls: 0.1789  loss_box_reg: 0.1615  loss_keypoint: 6.928  loss_rpn_cls: 0.07092  loss_rpn_loc: 0.04122  time: 0.1800  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:19] d2.utils.events INFO:  eta: 4:17:27  iter: 2419  total_loss: 7.176  loss_cls: 0.1536  loss_box_reg: 0.1326  loss_keypoint: 6.703  loss_rpn_cls: 0.08255  loss_rpn_loc: 0.03849  time: 0.1800  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:23] d2.utils.events INFO:  eta: 4:17:23  iter: 2439  total_loss: 7.303  loss_cls: 0.1472  loss_box_reg: 0.1292  loss_keypoint: 6.738  loss_rpn_cls: 0.102  loss_rpn_loc: 0.04835  time: 0.1802  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:27] d2.utils.events INFO:  eta: 4:16:42  iter: 2459  total_loss: 7.388  loss_cls: 0.1441  loss_box_reg: 0.1218  loss_keypoint: 6.824  loss_rpn_cls: 0.1119  loss_rpn_loc: 0.02995  time: 0.1802  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:31] d2.utils.events INFO:  eta: 4:17:47  iter: 2479  total_loss: 7.285  loss_cls: 0.186  loss_box_reg: 0.1558  loss_keypoint: 6.678  loss_rpn_cls: 0.07583  loss_rpn_loc: 0.05607  time: 0.1804  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:35] d2.utils.events INFO:  eta: 4:17:38  iter: 2499  total_loss: 7.415  loss_cls: 0.1418  loss_box_reg: 0.1219  loss_keypoint: 6.844  loss_rpn_cls: 0.08622  loss_rpn_loc: 0.03698  time: 0.1806  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:39] d2.utils.events INFO:  eta: 4:18:09  iter: 2519  total_loss: 7.215  loss_cls: 0.1663  loss_box_reg: 0.1595  loss_keypoint: 6.731  loss_rpn_cls: 0.07188  loss_rpn_loc: 0.04102  time: 0.1807  data_time: 0.0026  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:43] d2.utils.events INFO:  eta: 4:18:10  iter: 2539  total_loss: 7.305  loss_cls: 0.1808  loss_box_reg: 0.1516  loss_keypoint: 6.694  loss_rpn_cls: 0.05751  loss_rpn_loc: 0.03744  time: 0.1809  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:47] d2.utils.events INFO:  eta: 4:18:07  iter: 2559  total_loss: 7.214  loss_cls: 0.1979  loss_box_reg: 0.1577  loss_keypoint: 6.712  loss_rpn_cls: 0.07412  loss_rpn_loc: 0.04839  time: 0.1810  data_time: 0.0021  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:51] d2.utils.events INFO:  eta: 4:18:19  iter: 2579  total_loss: 6.925  loss_cls: 0.1436  loss_box_reg: 0.1314  loss_keypoint: 6.562  loss_rpn_cls: 0.08311  loss_rpn_loc: 0.0399  time: 0.1811  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:55] d2.utils.events INFO:  eta: 4:18:19  iter: 2599  total_loss: 7.124  loss_cls: 0.1899  loss_box_reg: 0.1438  loss_keypoint: 6.526  loss_rpn_cls: 0.08066  loss_rpn_loc: 0.05878  time: 0.1813  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:14:59] d2.utils.events INFO:  eta: 4:18:18  iter: 2619  total_loss: 6.936  loss_cls: 0.1285  loss_box_reg: 0.1231  loss_keypoint: 6.41  loss_rpn_cls: 0.04846  loss_rpn_loc: 0.03588  time: 0.1815  data_time: 0.0023  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:03] d2.utils.events INFO:  eta: 4:18:18  iter: 2639  total_loss: 6.981  loss_cls: 0.1314  loss_box_reg: 0.1137  loss_keypoint: 6.459  loss_rpn_cls: 0.05031  loss_rpn_loc: 0.02557  time: 0.1815  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:07] d2.utils.events INFO:  eta: 4:18:01  iter: 2659  total_loss: 7.209  loss_cls: 0.1456  loss_box_reg: 0.1355  loss_keypoint: 6.64  loss_rpn_cls: 0.05602  loss_rpn_loc: 0.03525  time: 0.1815  data_time: 0.0019  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:11] d2.utils.events INFO:  eta: 4:17:58  iter: 2679  total_loss: 7.031  loss_cls: 0.127  loss_box_reg: 0.1075  loss_keypoint: 6.565  loss_rpn_cls: 0.05611  loss_rpn_loc: 0.02608  time: 0.1817  data_time: 0.0020  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:15] d2.utils.events INFO:  eta: 4:17:38  iter: 2699  total_loss: 6.964  loss_cls: 0.1235  loss_box_reg: 0.1073  loss_keypoint: 6.655  loss_rpn_cls: 0.0688  loss_rpn_loc: 0.01899  time: 0.1817  data_time: 0.0019  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:19] d2.utils.events INFO:  eta: 4:18:41  iter: 2719  total_loss: 7.135  loss_cls: 0.1714  loss_box_reg: 0.1631  loss_keypoint: 6.579  loss_rpn_cls: 0.06327  loss_rpn_loc: 0.03788  time: 0.1820  data_time: 0.0020  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:23] d2.utils.events INFO:  eta: 4:18:38  iter: 2739  total_loss: 7.328  loss_cls: 0.1522  loss_box_reg: 0.1268  loss_keypoint: 6.663  loss_rpn_cls: 0.07652  loss_rpn_loc: 0.03595  time: 0.1821  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:27] d2.utils.events INFO:  eta: 4:18:34  iter: 2759  total_loss: 7.01  loss_cls: 0.1497  loss_box_reg: 0.1334  loss_keypoint: 6.521  loss_rpn_cls: 0.08033  loss_rpn_loc: 0.04709  time: 0.1822  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:31] d2.utils.events INFO:  eta: 4:18:37  iter: 2779  total_loss: 7.29  loss_cls: 0.162  loss_box_reg: 0.1667  loss_keypoint: 6.724  loss_rpn_cls: 0.07704  loss_rpn_loc: 0.03487  time: 0.1822  data_time: 0.0024  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:35] d2.utils.events INFO:  eta: 4:19:12  iter: 2799  total_loss: 7.366  loss_cls: 0.1788  loss_box_reg: 0.1564  loss_keypoint: 6.833  loss_rpn_cls: 0.05557  loss_rpn_loc: 0.02819  time: 0.1824  data_time: 0.0022  lr: 0.0005  max_mem: 1797M
+[04/21 10:15:39] d2.utils.events INFO:  eta: 4:21:43  iter: 2819  total_loss: 7.513  loss_cls: 0.1803  loss_box_reg: 0.1856  loss_keypoint: 6.751  loss_rpn_cls: 0.06467  loss_rpn_loc: 0.02884  time: 0.1827  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:15:43] d2.utils.events INFO:  eta: 4:21:40  iter: 2839  total_loss: 6.996  loss_cls: 0.1508  loss_box_reg: 0.153  loss_keypoint: 6.415  loss_rpn_cls: 0.07378  loss_rpn_loc: 0.04442  time: 0.1829  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:15:47] d2.utils.events INFO:  eta: 4:21:18  iter: 2859  total_loss: 7.295  loss_cls: 0.1075  loss_box_reg: 0.1171  loss_keypoint: 6.858  loss_rpn_cls: 0.08678  loss_rpn_loc: 0.04205  time: 0.1828  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:15:51] d2.utils.events INFO:  eta: 4:20:52  iter: 2879  total_loss: 6.628  loss_cls: 0.1511  loss_box_reg: 0.1349  loss_keypoint: 6.155  loss_rpn_cls: 0.07499  loss_rpn_loc: 0.02683  time: 0.1829  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:15:55] d2.utils.events INFO:  eta: 4:21:11  iter: 2899  total_loss: 7.207  loss_cls: 0.1964  loss_box_reg: 0.2049  loss_keypoint: 6.761  loss_rpn_cls: 0.07797  loss_rpn_loc: 0.0441  time: 0.1830  data_time: 0.0024  lr: 0.0005  max_mem: 1827M
+[04/21 10:15:58] d2.utils.events INFO:  eta: 4:21:19  iter: 2919  total_loss: 6.79  loss_cls: 0.1445  loss_box_reg: 0.1013  loss_keypoint: 6.377  loss_rpn_cls: 0.06394  loss_rpn_loc: 0.02959  time: 0.1830  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:02] d2.utils.events INFO:  eta: 4:21:04  iter: 2939  total_loss: 7.033  loss_cls: 0.1341  loss_box_reg: 0.1342  loss_keypoint: 6.497  loss_rpn_cls: 0.07897  loss_rpn_loc: 0.03836  time: 0.1831  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:07] d2.utils.events INFO:  eta: 4:21:15  iter: 2959  total_loss: 7.093  loss_cls: 0.1712  loss_box_reg: 0.2375  loss_keypoint: 6.595  loss_rpn_cls: 0.04785  loss_rpn_loc: 0.0423  time: 0.1833  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:11] d2.utils.events INFO:  eta: 4:20:57  iter: 2979  total_loss: 6.932  loss_cls: 0.1173  loss_box_reg: 0.1354  loss_keypoint: 6.502  loss_rpn_cls: 0.05697  loss_rpn_loc: 0.01473  time: 0.1834  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:15] d2.utils.events INFO:  eta: 4:20:07  iter: 2999  total_loss: 6.991  loss_cls: 0.1589  loss_box_reg: 0.1545  loss_keypoint: 6.434  loss_rpn_cls: 0.05476  loss_rpn_loc: 0.04105  time: 0.1836  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:18] d2.utils.events INFO:  eta: 4:19:37  iter: 3019  total_loss: 7.059  loss_cls: 0.1537  loss_box_reg: 0.14  loss_keypoint: 6.57  loss_rpn_cls: 0.06685  loss_rpn_loc: 0.05677  time: 0.1835  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:22] d2.utils.events INFO:  eta: 4:19:59  iter: 3039  total_loss: 6.897  loss_cls: 0.1948  loss_box_reg: 0.1958  loss_keypoint: 6.344  loss_rpn_cls: 0.08479  loss_rpn_loc: 0.04876  time: 0.1835  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:26] d2.utils.events INFO:  eta: 4:20:20  iter: 3059  total_loss: 6.95  loss_cls: 0.1891  loss_box_reg: 0.1814  loss_keypoint: 6.319  loss_rpn_cls: 0.1435  loss_rpn_loc: 0.06273  time: 0.1836  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:29] d2.utils.events INFO:  eta: 4:20:01  iter: 3079  total_loss: 7.057  loss_cls: 0.127  loss_box_reg: 0.121  loss_keypoint: 6.4  loss_rpn_cls: 0.06301  loss_rpn_loc: 0.03201  time: 0.1836  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:33] d2.utils.events INFO:  eta: 4:19:14  iter: 3099  total_loss: 6.859  loss_cls: 0.1632  loss_box_reg: 0.1349  loss_keypoint: 6.45  loss_rpn_cls: 0.1062  loss_rpn_loc: 0.03145  time: 0.1835  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:36] d2.utils.events INFO:  eta: 4:18:05  iter: 3119  total_loss: 7.141  loss_cls: 0.152  loss_box_reg: 0.107  loss_keypoint: 6.628  loss_rpn_cls: 0.07719  loss_rpn_loc: 0.02603  time: 0.1835  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:41] d2.utils.events INFO:  eta: 4:18:42  iter: 3139  total_loss: 7.353  loss_cls: 0.158  loss_box_reg: 0.1496  loss_keypoint: 6.646  loss_rpn_cls: 0.07287  loss_rpn_loc: 0.04153  time: 0.1837  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:45] d2.utils.events INFO:  eta: 4:19:03  iter: 3159  total_loss: 6.948  loss_cls: 0.2194  loss_box_reg: 0.1718  loss_keypoint: 6.448  loss_rpn_cls: 0.1048  loss_rpn_loc: 0.0642  time: 0.1838  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:49] d2.utils.events INFO:  eta: 4:19:27  iter: 3179  total_loss: 7.058  loss_cls: 0.1345  loss_box_reg: 0.1206  loss_keypoint: 6.767  loss_rpn_cls: 0.05678  loss_rpn_loc: 0.03216  time: 0.1839  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:52] d2.utils.events INFO:  eta: 4:18:56  iter: 3199  total_loss: 7.023  loss_cls: 0.1206  loss_box_reg: 0.1142  loss_keypoint: 6.442  loss_rpn_cls: 0.079  loss_rpn_loc: 0.03456  time: 0.1838  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:16:57] d2.utils.events INFO:  eta: 4:19:52  iter: 3219  total_loss: 6.801  loss_cls: 0.1825  loss_box_reg: 0.2004  loss_keypoint: 6.335  loss_rpn_cls: 0.06661  loss_rpn_loc: 0.04006  time: 0.1840  data_time: 0.0025  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:01] d2.utils.events INFO:  eta: 4:20:08  iter: 3239  total_loss: 7.16  loss_cls: 0.1762  loss_box_reg: 0.1866  loss_keypoint: 6.659  loss_rpn_cls: 0.08301  loss_rpn_loc: 0.04118  time: 0.1841  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:05] d2.utils.events INFO:  eta: 4:20:21  iter: 3259  total_loss: 7.104  loss_cls: 0.2119  loss_box_reg: 0.1628  loss_keypoint: 6.522  loss_rpn_cls: 0.06597  loss_rpn_loc: 0.05814  time: 0.1843  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:09] d2.utils.events INFO:  eta: 4:20:48  iter: 3279  total_loss: 7.046  loss_cls: 0.1682  loss_box_reg: 0.1719  loss_keypoint: 6.642  loss_rpn_cls: 0.06131  loss_rpn_loc: 0.02395  time: 0.1844  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:13] d2.utils.events INFO:  eta: 4:21:08  iter: 3299  total_loss: 7.181  loss_cls: 0.1737  loss_box_reg: 0.1811  loss_keypoint: 6.561  loss_rpn_cls: 0.07852  loss_rpn_loc: 0.04709  time: 0.1845  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:17] d2.utils.events INFO:  eta: 4:21:34  iter: 3319  total_loss: 6.97  loss_cls: 0.1517  loss_box_reg: 0.1306  loss_keypoint: 6.246  loss_rpn_cls: 0.04148  loss_rpn_loc: 0.03154  time: 0.1846  data_time: 0.0024  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:21] d2.utils.events INFO:  eta: 4:21:14  iter: 3339  total_loss: 7.222  loss_cls: 0.1583  loss_box_reg: 0.1368  loss_keypoint: 6.567  loss_rpn_cls: 0.07251  loss_rpn_loc: 0.04292  time: 0.1846  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:25] d2.utils.events INFO:  eta: 4:21:11  iter: 3359  total_loss: 6.787  loss_cls: 0.1258  loss_box_reg: 0.108  loss_keypoint: 6.283  loss_rpn_cls: 0.05361  loss_rpn_loc: 0.02214  time: 0.1846  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:29] d2.utils.events INFO:  eta: 4:21:07  iter: 3379  total_loss: 7.117  loss_cls: 0.2013  loss_box_reg: 0.2013  loss_keypoint: 6.417  loss_rpn_cls: 0.08602  loss_rpn_loc: 0.05068  time: 0.1848  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:33] d2.utils.events INFO:  eta: 4:20:41  iter: 3399  total_loss: 7.105  loss_cls: 0.1922  loss_box_reg: 0.1858  loss_keypoint: 6.483  loss_rpn_cls: 0.07322  loss_rpn_loc: 0.04908  time: 0.1849  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:37] d2.utils.events INFO:  eta: 4:20:38  iter: 3419  total_loss: 6.996  loss_cls: 0.1767  loss_box_reg: 0.1351  loss_keypoint: 6.417  loss_rpn_cls: 0.06814  loss_rpn_loc: 0.04908  time: 0.1850  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:41] d2.utils.events INFO:  eta: 4:20:56  iter: 3439  total_loss: 6.855  loss_cls: 0.1235  loss_box_reg: 0.1404  loss_keypoint: 6.322  loss_rpn_cls: 0.08351  loss_rpn_loc: 0.04526  time: 0.1851  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:45] d2.utils.events INFO:  eta: 4:20:04  iter: 3459  total_loss: 6.646  loss_cls: 0.1629  loss_box_reg: 0.1312  loss_keypoint: 6.301  loss_rpn_cls: 0.0665  loss_rpn_loc: 0.05153  time: 0.1852  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:49] d2.utils.events INFO:  eta: 4:20:01  iter: 3479  total_loss: 7.037  loss_cls: 0.1357  loss_box_reg: 0.1247  loss_keypoint: 6.356  loss_rpn_cls: 0.05249  loss_rpn_loc: 0.02592  time: 0.1853  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:53] d2.utils.events INFO:  eta: 4:20:46  iter: 3499  total_loss: 6.758  loss_cls: 0.1639  loss_box_reg: 0.1272  loss_keypoint: 6.188  loss_rpn_cls: 0.07837  loss_rpn_loc: 0.0344  time: 0.1854  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:17:57] d2.utils.events INFO:  eta: 4:20:05  iter: 3519  total_loss: 6.623  loss_cls: 0.1637  loss_box_reg: 0.1327  loss_keypoint: 6.115  loss_rpn_cls: 0.05997  loss_rpn_loc: 0.04219  time: 0.1854  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:00] fvcore.common.checkpoint INFO: Saving checkpoint to output/keypoint_r18_base_stable/model_0003534.pth
+[04/21 10:18:01] d2.utils.events INFO:  eta: 4:20:02  iter: 3539  total_loss: 7.08  loss_cls: 0.1303  loss_box_reg: 0.1171  loss_keypoint: 6.514  loss_rpn_cls: 0.09031  loss_rpn_loc: 0.05395  time: 0.1854  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:05] d2.utils.events INFO:  eta: 4:19:46  iter: 3559  total_loss: 6.654  loss_cls: 0.1306  loss_box_reg: 0.1067  loss_keypoint: 5.985  loss_rpn_cls: 0.06607  loss_rpn_loc: 0.03312  time: 0.1854  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:09] d2.utils.events INFO:  eta: 4:20:31  iter: 3579  total_loss: 7.348  loss_cls: 0.1832  loss_box_reg: 0.1476  loss_keypoint: 6.684  loss_rpn_cls: 0.05467  loss_rpn_loc: 0.04342  time: 0.1855  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:13] d2.utils.events INFO:  eta: 4:19:37  iter: 3599  total_loss: 6.789  loss_cls: 0.1118  loss_box_reg: 0.08593  loss_keypoint: 6.12  loss_rpn_cls: 0.06254  loss_rpn_loc: 0.02039  time: 0.1855  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:17] d2.utils.events INFO:  eta: 4:20:24  iter: 3619  total_loss: 7.018  loss_cls: 0.1711  loss_box_reg: 0.1607  loss_keypoint: 6.312  loss_rpn_cls: 0.08438  loss_rpn_loc: 0.05334  time: 0.1857  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:21] d2.utils.events INFO:  eta: 4:20:30  iter: 3639  total_loss: 6.86  loss_cls: 0.1388  loss_box_reg: 0.1463  loss_keypoint: 6.25  loss_rpn_cls: 0.05722  loss_rpn_loc: 0.03589  time: 0.1857  data_time: 0.0024  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:25] d2.utils.events INFO:  eta: 4:20:54  iter: 3659  total_loss: 6.977  loss_cls: 0.1544  loss_box_reg: 0.1684  loss_keypoint: 6.52  loss_rpn_cls: 0.05145  loss_rpn_loc: 0.04132  time: 0.1858  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:29] d2.utils.events INFO:  eta: 4:20:51  iter: 3679  total_loss: 6.935  loss_cls: 0.1726  loss_box_reg: 0.1719  loss_keypoint: 6.458  loss_rpn_cls: 0.1308  loss_rpn_loc: 0.07803  time: 0.1859  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:33] d2.utils.events INFO:  eta: 4:20:48  iter: 3699  total_loss: 6.376  loss_cls: 0.1299  loss_box_reg: 0.1315  loss_keypoint: 5.942  loss_rpn_cls: 0.06396  loss_rpn_loc: 0.02182  time: 0.1859  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:37] d2.utils.events INFO:  eta: 4:20:16  iter: 3719  total_loss: 6.509  loss_cls: 0.1201  loss_box_reg: 0.1265  loss_keypoint: 6.141  loss_rpn_cls: 0.04437  loss_rpn_loc: 0.02861  time: 0.1859  data_time: 0.0025  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:41] d2.utils.events INFO:  eta: 4:20:37  iter: 3739  total_loss: 7.092  loss_cls: 0.1862  loss_box_reg: 0.1958  loss_keypoint: 6.502  loss_rpn_cls: 0.04961  loss_rpn_loc: 0.03907  time: 0.1861  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:45] d2.utils.events INFO:  eta: 4:20:55  iter: 3759  total_loss: 6.888  loss_cls: 0.1298  loss_box_reg: 0.1152  loss_keypoint: 6.5  loss_rpn_cls: 0.03379  loss_rpn_loc: 0.01827  time: 0.1862  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:50] d2.utils.events INFO:  eta: 4:21:36  iter: 3779  total_loss: 7.012  loss_cls: 0.1834  loss_box_reg: 0.1493  loss_keypoint: 6.424  loss_rpn_cls: 0.06347  loss_rpn_loc: 0.04441  time: 0.1863  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:54] d2.utils.events INFO:  eta: 4:21:36  iter: 3799  total_loss: 7.156  loss_cls: 0.1774  loss_box_reg: 0.1529  loss_keypoint: 6.456  loss_rpn_cls: 0.07617  loss_rpn_loc: 0.03685  time: 0.1864  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:18:58] d2.utils.events INFO:  eta: 4:21:17  iter: 3819  total_loss: 6.741  loss_cls: 0.1396  loss_box_reg: 0.1316  loss_keypoint: 6.107  loss_rpn_cls: 0.0944  loss_rpn_loc: 0.03799  time: 0.1865  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:02] d2.utils.events INFO:  eta: 4:22:03  iter: 3839  total_loss: 6.88  loss_cls: 0.1592  loss_box_reg: 0.1672  loss_keypoint: 6.339  loss_rpn_cls: 0.07968  loss_rpn_loc: 0.04015  time: 0.1866  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:06] d2.utils.events INFO:  eta: 4:22:48  iter: 3859  total_loss: 6.504  loss_cls: 0.1598  loss_box_reg: 0.1474  loss_keypoint: 6.047  loss_rpn_cls: 0.07925  loss_rpn_loc: 0.05103  time: 0.1867  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:10] d2.utils.events INFO:  eta: 4:22:20  iter: 3879  total_loss: 6.458  loss_cls: 0.1195  loss_box_reg: 0.1022  loss_keypoint: 6.127  loss_rpn_cls: 0.05615  loss_rpn_loc: 0.02519  time: 0.1867  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:14] d2.utils.events INFO:  eta: 4:21:52  iter: 3899  total_loss: 6.554  loss_cls: 0.1205  loss_box_reg: 0.1314  loss_keypoint: 6.13  loss_rpn_cls: 0.04467  loss_rpn_loc: 0.02357  time: 0.1868  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:18] d2.utils.events INFO:  eta: 4:22:33  iter: 3919  total_loss: 7.002  loss_cls: 0.1931  loss_box_reg: 0.1601  loss_keypoint: 6.39  loss_rpn_cls: 0.07113  loss_rpn_loc: 0.03796  time: 0.1868  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:22] d2.utils.events INFO:  eta: 4:21:52  iter: 3939  total_loss: 6.896  loss_cls: 0.1738  loss_box_reg: 0.1808  loss_keypoint: 6.211  loss_rpn_cls: 0.05532  loss_rpn_loc: 0.03555  time: 0.1870  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:26] d2.utils.events INFO:  eta: 4:21:21  iter: 3959  total_loss: 6.984  loss_cls: 0.1708  loss_box_reg: 0.1824  loss_keypoint: 6.536  loss_rpn_cls: 0.0489  loss_rpn_loc: 0.03856  time: 0.1871  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:30] d2.utils.events INFO:  eta: 4:22:46  iter: 3979  total_loss: 6.863  loss_cls: 0.1703  loss_box_reg: 0.1698  loss_keypoint: 6.272  loss_rpn_cls: 0.05823  loss_rpn_loc: 0.04394  time: 0.1872  data_time: 0.0024  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:34] d2.utils.events INFO:  eta: 4:21:41  iter: 3999  total_loss: 7.17  loss_cls: 0.1518  loss_box_reg: 0.1295  loss_keypoint: 6.491  loss_rpn_cls: 0.04851  loss_rpn_loc: 0.03035  time: 0.1873  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:38] d2.utils.events INFO:  eta: 4:22:14  iter: 4019  total_loss: 6.647  loss_cls: 0.1261  loss_box_reg: 0.1297  loss_keypoint: 6.144  loss_rpn_cls: 0.08153  loss_rpn_loc: 0.05726  time: 0.1873  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:42] d2.utils.events INFO:  eta: 4:21:34  iter: 4039  total_loss: 6.896  loss_cls: 0.1473  loss_box_reg: 0.12  loss_keypoint: 6.368  loss_rpn_cls: 0.05722  loss_rpn_loc: 0.03101  time: 0.1873  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:47] d2.utils.events INFO:  eta: 4:20:48  iter: 4059  total_loss: 6.577  loss_cls: 0.1816  loss_box_reg: 0.1804  loss_keypoint: 6.148  loss_rpn_cls: 0.0374  loss_rpn_loc: 0.02807  time: 0.1875  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:50] d2.utils.events INFO:  eta: 4:21:06  iter: 4079  total_loss: 6.956  loss_cls: 0.1451  loss_box_reg: 0.1329  loss_keypoint: 6.521  loss_rpn_cls: 0.0564  loss_rpn_loc: 0.02942  time: 0.1875  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:54] d2.utils.events INFO:  eta: 4:21:43  iter: 4099  total_loss: 6.887  loss_cls: 0.1446  loss_box_reg: 0.1208  loss_keypoint: 6.441  loss_rpn_cls: 0.08012  loss_rpn_loc: 0.04045  time: 0.1875  data_time: 0.0024  lr: 0.0005  max_mem: 1827M
+[04/21 10:19:59] d2.utils.events INFO:  eta: 4:23:45  iter: 4119  total_loss: 6.638  loss_cls: 0.2016  loss_box_reg: 0.1928  loss_keypoint: 6.092  loss_rpn_cls: 0.04993  loss_rpn_loc: 0.04169  time: 0.1877  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:03] d2.utils.events INFO:  eta: 4:23:46  iter: 4139  total_loss: 7.192  loss_cls: 0.1847  loss_box_reg: 0.1847  loss_keypoint: 6.468  loss_rpn_cls: 0.07881  loss_rpn_loc: 0.0404  time: 0.1879  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:07] d2.utils.events INFO:  eta: 4:22:59  iter: 4159  total_loss: 6.929  loss_cls: 0.1112  loss_box_reg: 0.1067  loss_keypoint: 6.328  loss_rpn_cls: 0.05575  loss_rpn_loc: 0.04499  time: 0.1879  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:11] d2.utils.events INFO:  eta: 4:22:29  iter: 4179  total_loss: 6.714  loss_cls: 0.09038  loss_box_reg: 0.08573  loss_keypoint: 6.456  loss_rpn_cls: 0.05474  loss_rpn_loc: 0.03471  time: 0.1878  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:15] d2.utils.events INFO:  eta: 4:23:35  iter: 4199  total_loss: 6.658  loss_cls: 0.145  loss_box_reg: 0.1551  loss_keypoint: 6.253  loss_rpn_cls: 0.07018  loss_rpn_loc: 0.04387  time: 0.1879  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:18] d2.utils.events INFO:  eta: 4:21:37  iter: 4219  total_loss: 6.791  loss_cls: 0.1477  loss_box_reg: 0.1416  loss_keypoint: 6.244  loss_rpn_cls: 0.07074  loss_rpn_loc: 0.04214  time: 0.1879  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:23] d2.utils.events INFO:  eta: 4:21:33  iter: 4239  total_loss: 7.025  loss_cls: 0.1605  loss_box_reg: 0.1802  loss_keypoint: 6.225  loss_rpn_cls: 0.1384  loss_rpn_loc: 0.05179  time: 0.1880  data_time: 0.0019  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:27] d2.utils.events INFO:  eta: 4:22:53  iter: 4259  total_loss: 6.797  loss_cls: 0.193  loss_box_reg: 0.1856  loss_keypoint: 6.031  loss_rpn_cls: 0.08427  loss_rpn_loc: 0.0355  time: 0.1881  data_time: 0.0020  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:31] d2.utils.events INFO:  eta: 4:23:33  iter: 4279  total_loss: 6.807  loss_cls: 0.182  loss_box_reg: 0.1705  loss_keypoint: 6.086  loss_rpn_cls: 0.07176  loss_rpn_loc: 0.0387  time: 0.1882  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:35] d2.utils.events INFO:  eta: 4:23:17  iter: 4299  total_loss: 6.389  loss_cls: 0.1223  loss_box_reg: 0.1513  loss_keypoint: 6.033  loss_rpn_cls: 0.06742  loss_rpn_loc: 0.03934  time: 0.1882  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:39] d2.utils.events INFO:  eta: 4:23:27  iter: 4319  total_loss: 6.777  loss_cls: 0.1311  loss_box_reg: 0.1505  loss_keypoint: 6.385  loss_rpn_cls: 0.05654  loss_rpn_loc: 0.03189  time: 0.1883  data_time: 0.0024  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:43] d2.utils.events INFO:  eta: 4:23:09  iter: 4339  total_loss: 6.732  loss_cls: 0.157  loss_box_reg: 0.1369  loss_keypoint: 6.327  loss_rpn_cls: 0.06008  loss_rpn_loc: 0.04338  time: 0.1884  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:47] d2.utils.events INFO:  eta: 4:24:02  iter: 4359  total_loss: 6.395  loss_cls: 0.1559  loss_box_reg: 0.1514  loss_keypoint: 6.055  loss_rpn_cls: 0.04165  loss_rpn_loc: 0.03178  time: 0.1885  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:52] d2.utils.events INFO:  eta: 4:23:50  iter: 4379  total_loss: 6.658  loss_cls: 0.133  loss_box_reg: 0.1285  loss_keypoint: 6.158  loss_rpn_cls: 0.05507  loss_rpn_loc: 0.04382  time: 0.1886  data_time: 0.0025  lr: 0.0005  max_mem: 1827M
+[04/21 10:20:56] d2.utils.events INFO:  eta: 4:24:04  iter: 4399  total_loss: 6.81  loss_cls: 0.1721  loss_box_reg: 0.1834  loss_keypoint: 6.266  loss_rpn_cls: 0.07317  loss_rpn_loc: 0.03572  time: 0.1887  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:00] d2.utils.events INFO:  eta: 4:24:14  iter: 4419  total_loss: 7.016  loss_cls: 0.1499  loss_box_reg: 0.1559  loss_keypoint: 6.395  loss_rpn_cls: 0.06487  loss_rpn_loc: 0.04957  time: 0.1888  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:05] d2.utils.events INFO:  eta: 4:25:24  iter: 4439  total_loss: 6.936  loss_cls: 0.1772  loss_box_reg: 0.1753  loss_keypoint: 6.297  loss_rpn_cls: 0.05865  loss_rpn_loc: 0.03146  time: 0.1890  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:09] d2.utils.events INFO:  eta: 4:25:50  iter: 4459  total_loss: 6.693  loss_cls: 0.1896  loss_box_reg: 0.1676  loss_keypoint: 6.121  loss_rpn_cls: 0.04537  loss_rpn_loc: 0.04516  time: 0.1892  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:13] d2.utils.events INFO:  eta: 4:25:30  iter: 4479  total_loss: 6.5  loss_cls: 0.154  loss_box_reg: 0.1569  loss_keypoint: 6.123  loss_rpn_cls: 0.05075  loss_rpn_loc: 0.04417  time: 0.1892  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:17] d2.utils.events INFO:  eta: 4:25:22  iter: 4499  total_loss: 6.785  loss_cls: 0.1739  loss_box_reg: 0.162  loss_keypoint: 6.192  loss_rpn_cls: 0.06009  loss_rpn_loc: 0.04334  time: 0.1892  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:21] d2.utils.events INFO:  eta: 4:25:23  iter: 4519  total_loss: 6.736  loss_cls: 0.2081  loss_box_reg: 0.2068  loss_keypoint: 6.084  loss_rpn_cls: 0.09118  loss_rpn_loc: 0.06072  time: 0.1893  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:25] d2.utils.events INFO:  eta: 4:25:36  iter: 4539  total_loss: 6.464  loss_cls: 0.1706  loss_box_reg: 0.1618  loss_keypoint: 6.172  loss_rpn_cls: 0.06505  loss_rpn_loc: 0.04072  time: 0.1893  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:29] d2.utils.events INFO:  eta: 4:25:47  iter: 4559  total_loss: 6.565  loss_cls: 0.1844  loss_box_reg: 0.1596  loss_keypoint: 5.989  loss_rpn_cls: 0.05877  loss_rpn_loc: 0.04063  time: 0.1894  data_time: 0.0024  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:33] d2.utils.events INFO:  eta: 4:25:42  iter: 4579  total_loss: 6.514  loss_cls: 0.195  loss_box_reg: 0.1816  loss_keypoint: 5.896  loss_rpn_cls: 0.05321  loss_rpn_loc: 0.04265  time: 0.1894  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:38] d2.utils.events INFO:  eta: 4:26:20  iter: 4599  total_loss: 6.878  loss_cls: 0.134  loss_box_reg: 0.1449  loss_keypoint: 6.31  loss_rpn_cls: 0.04826  loss_rpn_loc: 0.02409  time: 0.1895  data_time: 0.0021  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:41] d2.utils.events INFO:  eta: 4:25:36  iter: 4619  total_loss: 6.593  loss_cls: 0.1411  loss_box_reg: 0.1265  loss_keypoint: 6.053  loss_rpn_cls: 0.0602  loss_rpn_loc: 0.06306  time: 0.1895  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:45] d2.utils.events INFO:  eta: 4:25:52  iter: 4639  total_loss: 6.544  loss_cls: 0.1261  loss_box_reg: 0.1516  loss_keypoint: 5.997  loss_rpn_cls: 0.05205  loss_rpn_loc: 0.0397  time: 0.1895  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:49] d2.utils.events INFO:  eta: 4:26:09  iter: 4659  total_loss: 6.678  loss_cls: 0.1899  loss_box_reg: 0.1997  loss_keypoint: 6.021  loss_rpn_cls: 0.05153  loss_rpn_loc: 0.03563  time: 0.1895  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:53] d2.utils.events INFO:  eta: 4:26:20  iter: 4679  total_loss: 6.631  loss_cls: 0.1708  loss_box_reg: 0.1443  loss_keypoint: 5.939  loss_rpn_cls: 0.07207  loss_rpn_loc: 0.03583  time: 0.1896  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:21:57] d2.utils.events INFO:  eta: 4:26:27  iter: 4699  total_loss: 6.526  loss_cls: 0.1159  loss_box_reg: 0.1406  loss_keypoint: 6.184  loss_rpn_cls: 0.04501  loss_rpn_loc: 0.02371  time: 0.1896  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:22:00] d2.utils.events INFO:  eta: 4:26:24  iter: 4719  total_loss: 6.976  loss_cls: 0.15  loss_box_reg: 0.1348  loss_keypoint: 6.437  loss_rpn_cls: 0.07765  loss_rpn_loc: 0.03208  time: 0.1896  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:22:05] d2.utils.events INFO:  eta: 4:26:08  iter: 4739  total_loss: 6.83  loss_cls: 0.1682  loss_box_reg: 0.154  loss_keypoint: 6.135  loss_rpn_cls: 0.07662  loss_rpn_loc: 0.04551  time: 0.1896  data_time: 0.0022  lr: 0.0005  max_mem: 1827M
+[04/21 10:22:08] d2.utils.events INFO:  eta: 4:25:44  iter: 4759  total_loss: 7.095  loss_cls: 0.177  loss_box_reg: 0.1435  loss_keypoint: 6.382  loss_rpn_cls: 0.08766  loss_rpn_loc: 0.06259  time: 0.1896  data_time: 0.0023  lr: 0.0005  max_mem: 1827M
+[04/21 10:22:13] d2.utils.events INFO:  eta: 4:25:41  iter: 4779  total_loss: 6.817  loss_cls: 0.1823  loss_box_reg: 0.1743  loss_keypoint: 6.351  loss_rpn_cls: 0.0645  loss_rpn_loc: 0.03268  time: 0.1898  data_time: 0.0020  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:17] d2.utils.events INFO:  eta: 4:25:17  iter: 4799  total_loss: 6.638  loss_cls: 0.1474  loss_box_reg: 0.1386  loss_keypoint: 6.173  loss_rpn_cls: 0.05188  loss_rpn_loc: 0.03058  time: 0.1899  data_time: 0.0021  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:21] d2.utils.events INFO:  eta: 4:24:20  iter: 4819  total_loss: 6.599  loss_cls: 0.1232  loss_box_reg: 0.08441  loss_keypoint: 6.203  loss_rpn_cls: 0.05528  loss_rpn_loc: 0.03042  time: 0.1898  data_time: 0.0023  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:25] d2.utils.events INFO:  eta: 4:24:02  iter: 4839  total_loss: 6.345  loss_cls: 0.142  loss_box_reg: 0.1631  loss_keypoint: 5.95  loss_rpn_cls: 0.0776  loss_rpn_loc: 0.02681  time: 0.1898  data_time: 0.0023  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:28] d2.utils.events INFO:  eta: 4:23:37  iter: 4859  total_loss: 6.567  loss_cls: 0.1542  loss_box_reg: 0.137  loss_keypoint: 6.042  loss_rpn_cls: 0.07138  loss_rpn_loc: 0.04422  time: 0.1898  data_time: 0.0021  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:33] d2.utils.events INFO:  eta: 4:24:32  iter: 4879  total_loss: 7.015  loss_cls: 0.2186  loss_box_reg: 0.1981  loss_keypoint: 6.327  loss_rpn_cls: 0.0757  loss_rpn_loc: 0.05432  time: 0.1900  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:37] d2.utils.events INFO:  eta: 4:24:12  iter: 4899  total_loss: 6.642  loss_cls: 0.1516  loss_box_reg: 0.13  loss_keypoint: 6.257  loss_rpn_cls: 0.06193  loss_rpn_loc: 0.02695  time: 0.1900  data_time: 0.0021  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:41] d2.utils.events INFO:  eta: 4:24:38  iter: 4919  total_loss: 6.75  loss_cls: 0.1576  loss_box_reg: 0.2001  loss_keypoint: 6.25  loss_rpn_cls: 0.07048  loss_rpn_loc: 0.03857  time: 0.1901  data_time: 0.0023  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:45] d2.utils.events INFO:  eta: 4:24:46  iter: 4939  total_loss: 6.677  loss_cls: 0.152  loss_box_reg: 0.1523  loss_keypoint: 6.281  loss_rpn_cls: 0.0422  loss_rpn_loc: 0.02724  time: 0.1901  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:49] d2.utils.events INFO:  eta: 4:25:08  iter: 4959  total_loss: 6.284  loss_cls: 0.1276  loss_box_reg: 0.1093  loss_keypoint: 5.93  loss_rpn_cls: 0.05746  loss_rpn_loc: 0.0353  time: 0.1902  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:54] d2.utils.events INFO:  eta: 4:25:10  iter: 4979  total_loss: 7.033  loss_cls: 0.2004  loss_box_reg: 0.212  loss_keypoint: 6.525  loss_rpn_cls: 0.05302  loss_rpn_loc: 0.03004  time: 0.1904  data_time: 0.0023  lr: 0.0005  max_mem: 1839M
+[04/21 10:22:58] d2.utils.events INFO:  eta: 4:25:10  iter: 4999  total_loss: 6.139  loss_cls: 0.1483  loss_box_reg: 0.1188  loss_keypoint: 5.752  loss_rpn_cls: 0.04392  loss_rpn_loc: 0.02534  time: 0.1904  data_time: 0.0024  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:02] d2.utils.events INFO:  eta: 4:25:31  iter: 5019  total_loss: 7.142  loss_cls: 0.1764  loss_box_reg: 0.1944  loss_keypoint: 6.572  loss_rpn_cls: 0.06379  loss_rpn_loc: 0.05398  time: 0.1905  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:07] d2.utils.events INFO:  eta: 4:26:03  iter: 5039  total_loss: 6.976  loss_cls: 0.2239  loss_box_reg: 0.2102  loss_keypoint: 6.298  loss_rpn_cls: 0.08675  loss_rpn_loc: 0.04697  time: 0.1906  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:10] d2.utils.events INFO:  eta: 4:25:21  iter: 5059  total_loss: 7.283  loss_cls: 0.1321  loss_box_reg: 0.1139  loss_keypoint: 6.449  loss_rpn_cls: 0.0717  loss_rpn_loc: 0.02749  time: 0.1906  data_time: 0.0023  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:15] d2.utils.events INFO:  eta: 4:25:56  iter: 5079  total_loss: 6.613  loss_cls: 0.1624  loss_box_reg: 0.1797  loss_keypoint: 5.867  loss_rpn_cls: 0.06605  loss_rpn_loc: 0.04693  time: 0.1907  data_time: 0.0021  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:19] d2.utils.events INFO:  eta: 4:26:46  iter: 5099  total_loss: 6.642  loss_cls: 0.1618  loss_box_reg: 0.1594  loss_keypoint: 6.197  loss_rpn_cls: 0.04133  loss_rpn_loc: 0.02678  time: 0.1908  data_time: 0.0021  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:23] d2.utils.events INFO:  eta: 4:25:48  iter: 5119  total_loss: 6.794  loss_cls: 0.1776  loss_box_reg: 0.1598  loss_keypoint: 6.242  loss_rpn_cls: 0.05735  loss_rpn_loc: 0.04308  time: 0.1909  data_time: 0.0024  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:27] d2.utils.events INFO:  eta: 4:25:15  iter: 5139  total_loss: 6.497  loss_cls: 0.1474  loss_box_reg: 0.1579  loss_keypoint: 6.116  loss_rpn_cls: 0.08409  loss_rpn_loc: 0.03824  time: 0.1909  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:31] d2.utils.events INFO:  eta: 4:25:41  iter: 5159  total_loss: 6.843  loss_cls: 0.1447  loss_box_reg: 0.1225  loss_keypoint: 6.178  loss_rpn_cls: 0.06828  loss_rpn_loc: 0.03405  time: 0.1909  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:35] d2.utils.events INFO:  eta: 4:25:18  iter: 5179  total_loss: 6.918  loss_cls: 0.1456  loss_box_reg: 0.1217  loss_keypoint: 6.384  loss_rpn_cls: 0.06087  loss_rpn_loc: 0.03726  time: 0.1909  data_time: 0.0023  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:39] d2.utils.events INFO:  eta: 4:25:51  iter: 5199  total_loss: 7.219  loss_cls: 0.1745  loss_box_reg: 0.2014  loss_keypoint: 6.755  loss_rpn_cls: 0.04766  loss_rpn_loc: 0.02815  time: 0.1910  data_time: 0.0024  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:43] d2.utils.events INFO:  eta: 4:25:47  iter: 5219  total_loss: 6.638  loss_cls: 0.151  loss_box_reg: 0.1363  loss_keypoint: 6.114  loss_rpn_cls: 0.06067  loss_rpn_loc: 0.01997  time: 0.1911  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:48] d2.utils.events INFO:  eta: 4:25:07  iter: 5239  total_loss: 6.55  loss_cls: 0.1425  loss_box_reg: 0.1395  loss_keypoint: 5.874  loss_rpn_cls: 0.07982  loss_rpn_loc: 0.0465  time: 0.1911  data_time: 0.0023  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:52] d2.utils.events INFO:  eta: 4:25:22  iter: 5259  total_loss: 6.493  loss_cls: 0.1919  loss_box_reg: 0.2021  loss_keypoint: 5.96  loss_rpn_cls: 0.09286  loss_rpn_loc: 0.07776  time: 0.1913  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:23:56] d2.utils.events INFO:  eta: 4:24:08  iter: 5279  total_loss: 6.56  loss_cls: 0.1322  loss_box_reg: 0.1157  loss_keypoint: 6.092  loss_rpn_cls: 0.0678  loss_rpn_loc: 0.0232  time: 0.1913  data_time: 0.0022  lr: 0.0005  max_mem: 1839M
+[04/21 10:24:01] d2.utils.events INFO:  eta: 4:24:23  iter: 5299  total_loss: 6.401  loss_cls: 0.1806  loss_box_reg: 0.1735  loss_keypoint: 5.856  loss_rpn_cls: 0.06288  loss_rpn_loc: 0.0396  time: 0.1915  data_time: 0.0023  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:05] d2.utils.events INFO:  eta: 4:25:38  iter: 5319  total_loss: 6.624  loss_cls: 0.156  loss_box_reg: 0.1734  loss_keypoint: 6.035  loss_rpn_cls: 0.08215  loss_rpn_loc: 0.04295  time: 0.1916  data_time: 0.0019  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:10] d2.utils.events INFO:  eta: 4:27:31  iter: 5339  total_loss: 6.478  loss_cls: 0.2237  loss_box_reg: 0.2265  loss_keypoint: 6.022  loss_rpn_cls: 0.04628  loss_rpn_loc: 0.03905  time: 0.1918  data_time: 0.0021  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:14] d2.utils.events INFO:  eta: 4:27:48  iter: 5359  total_loss: 6.879  loss_cls: 0.2003  loss_box_reg: 0.2154  loss_keypoint: 6.476  loss_rpn_cls: 0.07009  loss_rpn_loc: 0.03714  time: 0.1918  data_time: 0.0022  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:18] d2.utils.events INFO:  eta: 4:26:33  iter: 5379  total_loss: 6.056  loss_cls: 0.1078  loss_box_reg: 0.1093  loss_keypoint: 5.754  loss_rpn_cls: 0.04193  loss_rpn_loc: 0.01723  time: 0.1918  data_time: 0.0022  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:22] d2.utils.events INFO:  eta: 4:25:23  iter: 5399  total_loss: 6.66  loss_cls: 0.1655  loss_box_reg: 0.1703  loss_keypoint: 6.084  loss_rpn_cls: 0.09624  loss_rpn_loc: 0.05318  time: 0.1919  data_time: 0.0022  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:26] d2.utils.events INFO:  eta: 4:25:19  iter: 5419  total_loss: 6.318  loss_cls: 0.1336  loss_box_reg: 0.1543  loss_keypoint: 5.981  loss_rpn_cls: 0.05484  loss_rpn_loc: 0.02083  time: 0.1919  data_time: 0.0020  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:31] d2.utils.events INFO:  eta: 4:23:57  iter: 5439  total_loss: 6.734  loss_cls: 0.1512  loss_box_reg: 0.154  loss_keypoint: 6.129  loss_rpn_cls: 0.05581  loss_rpn_loc: 0.02931  time: 0.1920  data_time: 0.0022  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:34] d2.utils.events INFO:  eta: 4:23:01  iter: 5459  total_loss: 6.738  loss_cls: 0.1148  loss_box_reg: 0.1096  loss_keypoint: 6.051  loss_rpn_cls: 0.0718  loss_rpn_loc: 0.03272  time: 0.1920  data_time: 0.0021  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:39] d2.utils.events INFO:  eta: 4:23:39  iter: 5479  total_loss: 6.638  loss_cls: 0.1857  loss_box_reg: 0.2003  loss_keypoint: 6.137  loss_rpn_cls: 0.05271  loss_rpn_loc: 0.03262  time: 0.1922  data_time: 0.0023  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:44] d2.utils.events INFO:  eta: 4:24:18  iter: 5499  total_loss: 6.667  loss_cls: 0.2159  loss_box_reg: 0.2055  loss_keypoint: 6.187  loss_rpn_cls: 0.06657  loss_rpn_loc: 0.0492  time: 0.1923  data_time: 0.0024  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:48] d2.utils.events INFO:  eta: 4:24:14  iter: 5519  total_loss: 6.783  loss_cls: 0.1632  loss_box_reg: 0.1988  loss_keypoint: 6.222  loss_rpn_cls: 0.07731  loss_rpn_loc: 0.06011  time: 0.1924  data_time: 0.0021  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:52] d2.utils.events INFO:  eta: 4:24:47  iter: 5539  total_loss: 6.434  loss_cls: 0.1432  loss_box_reg: 0.1314  loss_keypoint: 6.108  loss_rpn_cls: 0.04676  loss_rpn_loc: 0.02464  time: 0.1925  data_time: 0.0021  lr: 0.0005  max_mem: 1846M
+[04/21 10:24:57] d2.utils.events INFO:  eta: 4:26:46  iter: 5559  total_loss: 6.957  loss_cls: 0.2006  loss_box_reg: 0.2271  loss_keypoint: 6.291  loss_rpn_cls: 0.05487  loss_rpn_loc: 0.04091  time: 0.1927  data_time: 0.0021  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:01] d2.utils.events INFO:  eta: 4:26:33  iter: 5579  total_loss: 6.434  loss_cls: 0.1477  loss_box_reg: 0.1353  loss_keypoint: 6.084  loss_rpn_cls: 0.05466  loss_rpn_loc: 0.0495  time: 0.1927  data_time: 0.0020  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:05] d2.utils.events INFO:  eta: 4:26:29  iter: 5599  total_loss: 5.938  loss_cls: 0.1442  loss_box_reg: 0.1389  loss_keypoint: 5.475  loss_rpn_cls: 0.03704  loss_rpn_loc: 0.02741  time: 0.1927  data_time: 0.0021  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:10] d2.utils.events INFO:  eta: 4:26:38  iter: 5619  total_loss: 6.528  loss_cls: 0.1697  loss_box_reg: 0.1578  loss_keypoint: 6.004  loss_rpn_cls: 0.06292  loss_rpn_loc: 0.04081  time: 0.1928  data_time: 0.0019  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:14] d2.utils.events INFO:  eta: 4:27:24  iter: 5639  total_loss: 6.502  loss_cls: 0.1937  loss_box_reg: 0.2533  loss_keypoint: 5.874  loss_rpn_cls: 0.06374  loss_rpn_loc: 0.03859  time: 0.1929  data_time: 0.0019  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:19] d2.utils.events INFO:  eta: 4:26:31  iter: 5659  total_loss: 7.163  loss_cls: 0.1468  loss_box_reg: 0.1489  loss_keypoint: 6.469  loss_rpn_cls: 0.1229  loss_rpn_loc: 0.03923  time: 0.1930  data_time: 0.0019  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:23] d2.utils.events INFO:  eta: 4:27:49  iter: 5679  total_loss: 6.718  loss_cls: 0.1979  loss_box_reg: 0.1846  loss_keypoint: 5.921  loss_rpn_cls: 0.1002  loss_rpn_loc: 0.04934  time: 0.1931  data_time: 0.0020  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:27] d2.utils.events INFO:  eta: 4:28:00  iter: 5699  total_loss: 6.599  loss_cls: 0.1571  loss_box_reg: 0.1621  loss_keypoint: 6.167  loss_rpn_cls: 0.05754  loss_rpn_loc: 0.03001  time: 0.1932  data_time: 0.0023  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:32] d2.utils.events INFO:  eta: 4:28:12  iter: 5719  total_loss: 6.774  loss_cls: 0.1398  loss_box_reg: 0.1547  loss_keypoint: 6.384  loss_rpn_cls: 0.04167  loss_rpn_loc: 0.02893  time: 0.1932  data_time: 0.0025  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:35] d2.utils.events INFO:  eta: 4:27:52  iter: 5739  total_loss: 6.947  loss_cls: 0.1484  loss_box_reg: 0.134  loss_keypoint: 6.294  loss_rpn_cls: 0.09721  loss_rpn_loc: 0.0232  time: 0.1932  data_time: 0.0024  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:40] d2.utils.events INFO:  eta: 4:29:09  iter: 5759  total_loss: 6.468  loss_cls: 0.1915  loss_box_reg: 0.2427  loss_keypoint: 5.904  loss_rpn_cls: 0.0957  loss_rpn_loc: 0.05737  time: 0.1933  data_time: 0.0021  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:44] d2.utils.events INFO:  eta: 4:27:45  iter: 5779  total_loss: 6.44  loss_cls: 0.1562  loss_box_reg: 0.1637  loss_keypoint: 5.931  loss_rpn_cls: 0.09811  loss_rpn_loc: 0.06847  time: 0.1934  data_time: 0.0022  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:48] d2.utils.events INFO:  eta: 4:27:30  iter: 5799  total_loss: 6.595  loss_cls: 0.1214  loss_box_reg: 0.1188  loss_keypoint: 6.069  loss_rpn_cls: 0.04105  loss_rpn_loc: 0.03165  time: 0.1934  data_time: 0.0022  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:53] d2.utils.events INFO:  eta: 4:28:58  iter: 5819  total_loss: 6.656  loss_cls: 0.177  loss_box_reg: 0.2222  loss_keypoint: 6.088  loss_rpn_cls: 0.04914  loss_rpn_loc: 0.04388  time: 0.1935  data_time: 0.0022  lr: 0.0005  max_mem: 1846M
+[04/21 10:25:57] d2.utils.events INFO:  eta: 4:28:21  iter: 5839  total_loss: 6.662  loss_cls: 0.194  loss_box_reg: 0.1692  loss_keypoint: 6.037  loss_rpn_cls: 0.05663  loss_rpn_loc: 0.03829  time: 0.1936  data_time: 0.0023  lr: 0.0005  max_mem: 1846M
+[04/21 10:26:02] d2.utils.events INFO:  eta: 4:29:35  iter: 5859  total_loss: 6.902  loss_cls: 0.2157  loss_box_reg: 0.2175  loss_keypoint: 6.119  loss_rpn_cls: 0.07865  loss_rpn_loc: 0.05892  time: 0.1938  data_time: 0.0023  lr: 0.0005  max_mem: 1846M
+[04/21 10:26:06] d2.utils.events INFO:  eta: 4:29:13  iter: 5879  total_loss: 6.517  loss_cls: 0.1425  loss_box_reg: 0.1605  loss_keypoint: 6.042  loss_rpn_cls: 0.05497  loss_rpn_loc: 0.03828  time: 0.1939  data_time: 0.0025  lr: 0.0005  max_mem: 1846M
+[04/21 10:26:11] d2.utils.events INFO:  eta: 4:31:27  iter: 5899  total_loss: 6.155  loss_cls: 0.1522  loss_box_reg: 0.1633  loss_keypoint: 5.775  loss_rpn_cls: 0.05636  loss_rpn_loc: 0.02817  time: 0.1940  data_time: 0.0023  lr: 0.0005  max_mem: 1846M
+[04/21 10:26:16] d2.utils.events INFO:  eta: 4:31:23  iter: 5919  total_loss: 6.707  loss_cls: 0.1988  loss_box_reg: 0.2249  loss_keypoint: 6.235  loss_rpn_cls: 0.06337  loss_rpn_loc: 0.05489  time: 0.1941  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:20] d2.utils.events INFO:  eta: 4:31:42  iter: 5939  total_loss: 6.355  loss_cls: 0.1102  loss_box_reg: 0.08519  loss_keypoint: 6.067  loss_rpn_cls: 0.05055  loss_rpn_loc: 0.02458  time: 0.1941  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:24] d2.utils.events INFO:  eta: 4:32:21  iter: 5959  total_loss: 6.526  loss_cls: 0.1448  loss_box_reg: 0.1406  loss_keypoint: 6.167  loss_rpn_cls: 0.03679  loss_rpn_loc: 0.02492  time: 0.1942  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:28] d2.utils.events INFO:  eta: 4:30:38  iter: 5979  total_loss: 6.368  loss_cls: 0.1132  loss_box_reg: 0.08704  loss_keypoint: 5.828  loss_rpn_cls: 0.06394  loss_rpn_loc: 0.03974  time: 0.1942  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:32] d2.utils.events INFO:  eta: 4:31:31  iter: 5999  total_loss: 6.693  loss_cls: 0.1856  loss_box_reg: 0.2102  loss_keypoint: 6.237  loss_rpn_cls: 0.06632  loss_rpn_loc: 0.04587  time: 0.1943  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:36] d2.utils.events INFO:  eta: 4:29:19  iter: 6019  total_loss: 6.271  loss_cls: 0.1618  loss_box_reg: 0.1378  loss_keypoint: 5.694  loss_rpn_cls: 0.087  loss_rpn_loc: 0.03743  time: 0.1943  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:40] d2.utils.events INFO:  eta: 4:30:27  iter: 6039  total_loss: 6.704  loss_cls: 0.2362  loss_box_reg: 0.2503  loss_keypoint: 6.094  loss_rpn_cls: 0.09626  loss_rpn_loc: 0.05842  time: 0.1944  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:45] d2.utils.events INFO:  eta: 4:31:46  iter: 6059  total_loss: 6.502  loss_cls: 0.1948  loss_box_reg: 0.22  loss_keypoint: 5.851  loss_rpn_cls: 0.05904  loss_rpn_loc: 0.052  time: 0.1945  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:49] d2.utils.events INFO:  eta: 4:30:50  iter: 6079  total_loss: 6.16  loss_cls: 0.1064  loss_box_reg: 0.1041  loss_keypoint: 5.774  loss_rpn_cls: 0.04946  loss_rpn_loc: 0.02146  time: 0.1945  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:54] d2.utils.events INFO:  eta: 4:30:15  iter: 6099  total_loss: 6.117  loss_cls: 0.1543  loss_box_reg: 0.17  loss_keypoint: 5.568  loss_rpn_cls: 0.05329  loss_rpn_loc: 0.05928  time: 0.1946  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:26:57] d2.utils.events INFO:  eta: 4:29:33  iter: 6119  total_loss: 6.33  loss_cls: 0.12  loss_box_reg: 0.129  loss_keypoint: 5.787  loss_rpn_cls: 0.0664  loss_rpn_loc: 0.02738  time: 0.1946  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:02] d2.utils.events INFO:  eta: 4:30:42  iter: 6139  total_loss: 6.281  loss_cls: 0.1702  loss_box_reg: 0.1752  loss_keypoint: 5.687  loss_rpn_cls: 0.0519  loss_rpn_loc: 0.02529  time: 0.1946  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:06] d2.utils.events INFO:  eta: 4:31:35  iter: 6159  total_loss: 6.66  loss_cls: 0.2094  loss_box_reg: 0.2268  loss_keypoint: 6.126  loss_rpn_cls: 0.05371  loss_rpn_loc: 0.04906  time: 0.1947  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:10] d2.utils.events INFO:  eta: 4:31:51  iter: 6179  total_loss: 6.402  loss_cls: 0.1406  loss_box_reg: 0.1275  loss_keypoint: 5.983  loss_rpn_cls: 0.03655  loss_rpn_loc: 0.0247  time: 0.1947  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:14] d2.utils.events INFO:  eta: 4:30:55  iter: 6199  total_loss: 6.461  loss_cls: 0.1535  loss_box_reg: 0.1222  loss_keypoint: 5.849  loss_rpn_cls: 0.0478  loss_rpn_loc: 0.04359  time: 0.1948  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:19] d2.utils.events INFO:  eta: 4:32:13  iter: 6219  total_loss: 6.118  loss_cls: 0.1435  loss_box_reg: 0.1236  loss_keypoint: 5.445  loss_rpn_cls: 0.03142  loss_rpn_loc: 0.01641  time: 0.1949  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:22] d2.utils.events INFO:  eta: 4:32:00  iter: 6239  total_loss: 6.359  loss_cls: 0.1363  loss_box_reg: 0.1437  loss_keypoint: 5.726  loss_rpn_cls: 0.08485  loss_rpn_loc: 0.03748  time: 0.1949  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:26] d2.utils.events INFO:  eta: 4:30:24  iter: 6259  total_loss: 6.33  loss_cls: 0.1179  loss_box_reg: 0.1338  loss_keypoint: 5.957  loss_rpn_cls: 0.07893  loss_rpn_loc: 0.0461  time: 0.1948  data_time: 0.0019  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:30] d2.utils.events INFO:  eta: 4:30:40  iter: 6279  total_loss: 6.708  loss_cls: 0.1259  loss_box_reg: 0.1091  loss_keypoint: 6.256  loss_rpn_cls: 0.04731  loss_rpn_loc: 0.02947  time: 0.1948  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:35] d2.utils.events INFO:  eta: 4:31:28  iter: 6299  total_loss: 6.438  loss_cls: 0.2026  loss_box_reg: 0.2112  loss_keypoint: 5.84  loss_rpn_cls: 0.06473  loss_rpn_loc: 0.03851  time: 0.1949  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:39] d2.utils.events INFO:  eta: 4:30:07  iter: 6319  total_loss: 6.817  loss_cls: 0.1775  loss_box_reg: 0.1701  loss_keypoint: 6.172  loss_rpn_cls: 0.07061  loss_rpn_loc: 0.05715  time: 0.1950  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:43] d2.utils.events INFO:  eta: 4:28:51  iter: 6339  total_loss: 6.301  loss_cls: 0.152  loss_box_reg: 0.1384  loss_keypoint: 5.96  loss_rpn_cls: 0.08381  loss_rpn_loc: 0.04767  time: 0.1950  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:47] d2.utils.events INFO:  eta: 4:27:25  iter: 6359  total_loss: 6.495  loss_cls: 0.1436  loss_box_reg: 0.1387  loss_keypoint: 6.017  loss_rpn_cls: 0.05145  loss_rpn_loc: 0.03149  time: 0.1951  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:51] d2.utils.events INFO:  eta: 4:28:08  iter: 6379  total_loss: 6.31  loss_cls: 0.1363  loss_box_reg: 0.1351  loss_keypoint: 5.718  loss_rpn_cls: 0.0586  loss_rpn_loc: 0.02842  time: 0.1951  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:55] d2.utils.events INFO:  eta: 4:27:06  iter: 6399  total_loss: 6.046  loss_cls: 0.1319  loss_box_reg: 0.1118  loss_keypoint: 5.699  loss_rpn_cls: 0.03561  loss_rpn_loc: 0.02099  time: 0.1951  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:27:59] d2.utils.events INFO:  eta: 4:26:54  iter: 6419  total_loss: 6.878  loss_cls: 0.1148  loss_box_reg: 0.1412  loss_keypoint: 6.535  loss_rpn_cls: 0.04518  loss_rpn_loc: 0.01918  time: 0.1952  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:04] d2.utils.events INFO:  eta: 4:27:57  iter: 6439  total_loss: 6.188  loss_cls: 0.1344  loss_box_reg: 0.1335  loss_keypoint: 5.76  loss_rpn_cls: 0.03269  loss_rpn_loc: 0.02315  time: 0.1952  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:08] d2.utils.events INFO:  eta: 4:29:30  iter: 6459  total_loss: 6.479  loss_cls: 0.1786  loss_box_reg: 0.1597  loss_keypoint: 6.136  loss_rpn_cls: 0.05009  loss_rpn_loc: 0.03637  time: 0.1953  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:12] d2.utils.events INFO:  eta: 4:28:56  iter: 6479  total_loss: 6.553  loss_cls: 0.19  loss_box_reg: 0.21  loss_keypoint: 6.013  loss_rpn_cls: 0.0437  loss_rpn_loc: 0.03473  time: 0.1953  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:17] d2.utils.events INFO:  eta: 4:27:45  iter: 6499  total_loss: 6.615  loss_cls: 0.1439  loss_box_reg: 0.1314  loss_keypoint: 5.906  loss_rpn_cls: 0.04216  loss_rpn_loc: 0.02861  time: 0.1954  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:22] d2.utils.events INFO:  eta: 4:28:49  iter: 6519  total_loss: 6.558  loss_cls: 0.2151  loss_box_reg: 0.2707  loss_keypoint: 5.929  loss_rpn_cls: 0.05623  loss_rpn_loc: 0.04469  time: 0.1956  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:26] d2.utils.events INFO:  eta: 4:29:15  iter: 6539  total_loss: 6.321  loss_cls: 0.1908  loss_box_reg: 0.2046  loss_keypoint: 5.867  loss_rpn_cls: 0.09713  loss_rpn_loc: 0.03364  time: 0.1957  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:31] d2.utils.events INFO:  eta: 4:26:57  iter: 6559  total_loss: 6.595  loss_cls: 0.1481  loss_box_reg: 0.154  loss_keypoint: 6.1  loss_rpn_cls: 0.06922  loss_rpn_loc: 0.03814  time: 0.1958  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:35] d2.utils.events INFO:  eta: 4:27:30  iter: 6579  total_loss: 6.428  loss_cls: 0.1285  loss_box_reg: 0.1193  loss_keypoint: 5.856  loss_rpn_cls: 0.05706  loss_rpn_loc: 0.04247  time: 0.1958  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:39] d2.utils.events INFO:  eta: 4:28:01  iter: 6599  total_loss: 6.286  loss_cls: 0.1732  loss_box_reg: 0.1837  loss_keypoint: 5.741  loss_rpn_cls: 0.05419  loss_rpn_loc: 0.04196  time: 0.1959  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:44] d2.utils.events INFO:  eta: 4:27:38  iter: 6619  total_loss: 6.61  loss_cls: 0.1633  loss_box_reg: 0.1513  loss_keypoint: 6.27  loss_rpn_cls: 0.07895  loss_rpn_loc: 0.0407  time: 0.1960  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:49] d2.utils.events INFO:  eta: 4:27:53  iter: 6639  total_loss: 6.601  loss_cls: 0.2109  loss_box_reg: 0.2008  loss_keypoint: 5.781  loss_rpn_cls: 0.08298  loss_rpn_loc: 0.06613  time: 0.1961  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:54] d2.utils.events INFO:  eta: 4:29:00  iter: 6659  total_loss: 6.923  loss_cls: 0.164  loss_box_reg: 0.1861  loss_keypoint: 6.256  loss_rpn_cls: 0.0832  loss_rpn_loc: 0.05593  time: 0.1962  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:28:58] d2.utils.events INFO:  eta: 4:28:49  iter: 6679  total_loss: 6.138  loss_cls: 0.1953  loss_box_reg: 0.1786  loss_keypoint: 5.476  loss_rpn_cls: 0.06075  loss_rpn_loc: 0.05768  time: 0.1964  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:03] d2.utils.events INFO:  eta: 4:28:53  iter: 6699  total_loss: 5.924  loss_cls: 0.1456  loss_box_reg: 0.1376  loss_keypoint: 5.485  loss_rpn_cls: 0.04907  loss_rpn_loc: 0.04907  time: 0.1964  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:07] d2.utils.events INFO:  eta: 4:28:31  iter: 6719  total_loss: 6.592  loss_cls: 0.1389  loss_box_reg: 0.1112  loss_keypoint: 5.761  loss_rpn_cls: 0.06074  loss_rpn_loc: 0.03025  time: 0.1964  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:11] d2.utils.events INFO:  eta: 4:27:57  iter: 6739  total_loss: 6.418  loss_cls: 0.1632  loss_box_reg: 0.1305  loss_keypoint: 6.034  loss_rpn_cls: 0.06795  loss_rpn_loc: 0.05068  time: 0.1964  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:16] d2.utils.events INFO:  eta: 4:28:41  iter: 6759  total_loss: 6.593  loss_cls: 0.1934  loss_box_reg: 0.2461  loss_keypoint: 5.898  loss_rpn_cls: 0.06844  loss_rpn_loc: 0.04727  time: 0.1966  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:20] d2.utils.events INFO:  eta: 4:28:37  iter: 6779  total_loss: 6.235  loss_cls: 0.1092  loss_box_reg: 0.0911  loss_keypoint: 5.822  loss_rpn_cls: 0.05838  loss_rpn_loc: 0.04883  time: 0.1966  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:24] d2.utils.events INFO:  eta: 4:30:08  iter: 6799  total_loss: 6.776  loss_cls: 0.1574  loss_box_reg: 0.1552  loss_keypoint: 6.096  loss_rpn_cls: 0.06257  loss_rpn_loc: 0.03748  time: 0.1966  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:29] d2.utils.events INFO:  eta: 4:29:56  iter: 6819  total_loss: 6.523  loss_cls: 0.1771  loss_box_reg: 0.1849  loss_keypoint: 5.978  loss_rpn_cls: 0.07779  loss_rpn_loc: 0.04593  time: 0.1967  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:34] d2.utils.events INFO:  eta: 4:31:04  iter: 6839  total_loss: 6.331  loss_cls: 0.1845  loss_box_reg: 0.1806  loss_keypoint: 5.816  loss_rpn_cls: 0.07172  loss_rpn_loc: 0.04439  time: 0.1969  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:37] d2.utils.events INFO:  eta: 4:29:56  iter: 6859  total_loss: 6.51  loss_cls: 0.1172  loss_box_reg: 0.1074  loss_keypoint: 6.217  loss_rpn_cls: 0.04961  loss_rpn_loc: 0.01478  time: 0.1969  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:42] d2.utils.events INFO:  eta: 4:28:11  iter: 6879  total_loss: 6.285  loss_cls: 0.1201  loss_box_reg: 0.1243  loss_keypoint: 5.792  loss_rpn_cls: 0.05015  loss_rpn_loc: 0.02051  time: 0.1969  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:46] d2.utils.events INFO:  eta: 4:27:56  iter: 6899  total_loss: 6.65  loss_cls: 0.136  loss_box_reg: 0.1362  loss_keypoint: 6.035  loss_rpn_cls: 0.05095  loss_rpn_loc: 0.02406  time: 0.1970  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:51] d2.utils.events INFO:  eta: 4:28:03  iter: 6919  total_loss: 6.511  loss_cls: 0.1483  loss_box_reg: 0.1624  loss_keypoint: 5.898  loss_rpn_cls: 0.05571  loss_rpn_loc: 0.02312  time: 0.1971  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:29:55] d2.utils.events INFO:  eta: 4:28:11  iter: 6939  total_loss: 6.161  loss_cls: 0.1824  loss_box_reg: 0.218  loss_keypoint: 5.48  loss_rpn_cls: 0.05447  loss_rpn_loc: 0.04192  time: 0.1972  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:00] d2.utils.events INFO:  eta: 4:28:23  iter: 6959  total_loss: 6.422  loss_cls: 0.196  loss_box_reg: 0.2302  loss_keypoint: 5.829  loss_rpn_cls: 0.06703  loss_rpn_loc: 0.05859  time: 0.1973  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:05] d2.utils.events INFO:  eta: 4:30:56  iter: 6979  total_loss: 6.347  loss_cls: 0.1652  loss_box_reg: 0.175  loss_keypoint: 5.765  loss_rpn_cls: 0.06764  loss_rpn_loc: 0.03715  time: 0.1975  data_time: 0.0026  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:10] d2.utils.events INFO:  eta: 4:31:50  iter: 6999  total_loss: 6.486  loss_cls: 0.175  loss_box_reg: 0.1819  loss_keypoint: 5.699  loss_rpn_cls: 0.05323  loss_rpn_loc: 0.04777  time: 0.1976  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:14] d2.utils.events INFO:  eta: 4:32:37  iter: 7019  total_loss: 5.948  loss_cls: 0.1097  loss_box_reg: 0.1226  loss_keypoint: 5.643  loss_rpn_cls: 0.04217  loss_rpn_loc: 0.03228  time: 0.1976  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:18] d2.utils.events INFO:  eta: 4:32:15  iter: 7039  total_loss: 6.047  loss_cls: 0.1176  loss_box_reg: 0.1177  loss_keypoint: 5.715  loss_rpn_cls: 0.05146  loss_rpn_loc: 0.02997  time: 0.1977  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:23] d2.utils.events INFO:  eta: 4:32:39  iter: 7059  total_loss: 6.02  loss_cls: 0.1528  loss_box_reg: 0.1547  loss_keypoint: 5.592  loss_rpn_cls: 0.05083  loss_rpn_loc: 0.03  time: 0.1977  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:25] fvcore.common.checkpoint INFO: Saving checkpoint to output/keypoint_r18_base_stable/model_0007069.pth
+[04/21 10:30:28] d2.utils.events INFO:  eta: 4:33:02  iter: 7079  total_loss: 6.303  loss_cls: 0.1358  loss_box_reg: 0.1277  loss_keypoint: 5.871  loss_rpn_cls: 0.02987  loss_rpn_loc: 0.02236  time: 0.1978  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:34] d2.utils.events INFO:  eta: 4:33:30  iter: 7099  total_loss: 6.425  loss_cls: 0.14  loss_box_reg: 0.1718  loss_keypoint: 5.767  loss_rpn_cls: 0.04092  loss_rpn_loc: 0.03963  time: 0.1980  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:38] d2.utils.events INFO:  eta: 4:34:55  iter: 7119  total_loss: 6.299  loss_cls: 0.1512  loss_box_reg: 0.177  loss_keypoint: 5.769  loss_rpn_cls: 0.06754  loss_rpn_loc: 0.04407  time: 0.1981  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:45] d2.utils.events INFO:  eta: 4:36:11  iter: 7139  total_loss: 6.643  loss_cls: 0.2091  loss_box_reg: 0.2118  loss_keypoint: 5.83  loss_rpn_cls: 0.05565  loss_rpn_loc: 0.04224  time: 0.1985  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:51] d2.utils.events INFO:  eta: 4:36:51  iter: 7159  total_loss: 6.606  loss_cls: 0.1797  loss_box_reg: 0.2271  loss_keypoint: 5.986  loss_rpn_cls: 0.0498  loss_rpn_loc: 0.05718  time: 0.1987  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:30:58] d2.utils.events INFO:  eta: 4:39:33  iter: 7179  total_loss: 6.782  loss_cls: 0.1861  loss_box_reg: 0.2185  loss_keypoint: 5.977  loss_rpn_cls: 0.06991  loss_rpn_loc: 0.04961  time: 0.1991  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:04] d2.utils.events INFO:  eta: 4:40:30  iter: 7199  total_loss: 6.67  loss_cls: 0.1012  loss_box_reg: 0.1009  loss_keypoint: 6.429  loss_rpn_cls: 0.04654  loss_rpn_loc: 0.02056  time: 0.1994  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:08] d2.utils.events INFO:  eta: 4:40:18  iter: 7219  total_loss: 6.304  loss_cls: 0.09426  loss_box_reg: 0.1056  loss_keypoint: 5.696  loss_rpn_cls: 0.04109  loss_rpn_loc: 0.01515  time: 0.1995  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:13] d2.utils.events INFO:  eta: 4:40:55  iter: 7239  total_loss: 6.355  loss_cls: 0.1932  loss_box_reg: 0.2543  loss_keypoint: 5.705  loss_rpn_cls: 0.07442  loss_rpn_loc: 0.05169  time: 0.1996  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:18] d2.utils.events INFO:  eta: 4:42:23  iter: 7259  total_loss: 6.42  loss_cls: 0.2078  loss_box_reg: 0.2243  loss_keypoint: 5.845  loss_rpn_cls: 0.06125  loss_rpn_loc: 0.04515  time: 0.1998  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:23] d2.utils.events INFO:  eta: 4:42:58  iter: 7279  total_loss: 6.495  loss_cls: 0.1569  loss_box_reg: 0.1518  loss_keypoint: 6.008  loss_rpn_cls: 0.0354  loss_rpn_loc: 0.02309  time: 0.1999  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:27] d2.utils.events INFO:  eta: 4:41:59  iter: 7299  total_loss: 6.418  loss_cls: 0.1724  loss_box_reg: 0.1806  loss_keypoint: 5.797  loss_rpn_cls: 0.04523  loss_rpn_loc: 0.0311  time: 0.1999  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:32] d2.utils.events INFO:  eta: 4:42:49  iter: 7319  total_loss: 6.332  loss_cls: 0.1648  loss_box_reg: 0.1811  loss_keypoint: 5.891  loss_rpn_cls: 0.07207  loss_rpn_loc: 0.04109  time: 0.2000  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:36] d2.utils.events INFO:  eta: 4:43:36  iter: 7339  total_loss: 6.152  loss_cls: 0.1267  loss_box_reg: 0.1205  loss_keypoint: 5.93  loss_rpn_cls: 0.08348  loss_rpn_loc: 0.05422  time: 0.2001  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:41] d2.utils.events INFO:  eta: 4:43:47  iter: 7359  total_loss: 6.408  loss_cls: 0.1568  loss_box_reg: 0.1647  loss_keypoint: 5.847  loss_rpn_cls: 0.05063  loss_rpn_loc: 0.03291  time: 0.2002  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:46] d2.utils.events INFO:  eta: 4:43:43  iter: 7379  total_loss: 6.704  loss_cls: 0.1729  loss_box_reg: 0.159  loss_keypoint: 6.021  loss_rpn_cls: 0.07219  loss_rpn_loc: 0.04723  time: 0.2002  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:51] d2.utils.events INFO:  eta: 4:44:41  iter: 7399  total_loss: 5.891  loss_cls: 0.165  loss_box_reg: 0.1821  loss_keypoint: 5.39  loss_rpn_cls: 0.04178  loss_rpn_loc: 0.02906  time: 0.2004  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:31:55] d2.utils.events INFO:  eta: 4:44:37  iter: 7419  total_loss: 6.56  loss_cls: 0.1517  loss_box_reg: 0.1773  loss_keypoint: 5.749  loss_rpn_cls: 0.0517  loss_rpn_loc: 0.02648  time: 0.2004  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:00] d2.utils.events INFO:  eta: 4:46:46  iter: 7439  total_loss: 6.128  loss_cls: 0.1726  loss_box_reg: 0.2109  loss_keypoint: 5.647  loss_rpn_cls: 0.05502  loss_rpn_loc: 0.04789  time: 0.2006  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:05] d2.utils.events INFO:  eta: 4:47:00  iter: 7459  total_loss: 6.27  loss_cls: 0.1386  loss_box_reg: 0.1273  loss_keypoint: 5.753  loss_rpn_cls: 0.04976  loss_rpn_loc: 0.02904  time: 0.2006  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:09] d2.utils.events INFO:  eta: 4:48:05  iter: 7479  total_loss: 6.224  loss_cls: 0.1338  loss_box_reg: 0.1446  loss_keypoint: 5.875  loss_rpn_cls: 0.05918  loss_rpn_loc: 0.03683  time: 0.2007  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:14] d2.utils.events INFO:  eta: 4:48:20  iter: 7499  total_loss: 6.415  loss_cls: 0.1499  loss_box_reg: 0.1583  loss_keypoint: 6.079  loss_rpn_cls: 0.03351  loss_rpn_loc: 0.03174  time: 0.2007  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:18] d2.utils.events INFO:  eta: 4:46:53  iter: 7519  total_loss: 6.412  loss_cls: 0.1821  loss_box_reg: 0.162  loss_keypoint: 5.802  loss_rpn_cls: 0.05816  loss_rpn_loc: 0.04233  time: 0.2008  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:23] d2.utils.events INFO:  eta: 4:46:48  iter: 7539  total_loss: 6.656  loss_cls: 0.132  loss_box_reg: 0.1466  loss_keypoint: 6.201  loss_rpn_cls: 0.0474  loss_rpn_loc: 0.03566  time: 0.2009  data_time: 0.0026  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:28] d2.utils.events INFO:  eta: 4:48:11  iter: 7559  total_loss: 6.124  loss_cls: 0.158  loss_box_reg: 0.1794  loss_keypoint: 5.543  loss_rpn_cls: 0.0593  loss_rpn_loc: 0.04732  time: 0.2010  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:32] d2.utils.events INFO:  eta: 4:47:44  iter: 7579  total_loss: 6.272  loss_cls: 0.1383  loss_box_reg: 0.1122  loss_keypoint: 5.594  loss_rpn_cls: 0.0529  loss_rpn_loc: 0.02125  time: 0.2010  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:37] d2.utils.events INFO:  eta: 4:47:59  iter: 7599  total_loss: 6.609  loss_cls: 0.1862  loss_box_reg: 0.2133  loss_keypoint: 6.017  loss_rpn_cls: 0.07634  loss_rpn_loc: 0.06276  time: 0.2011  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:43] d2.utils.events INFO:  eta: 4:49:25  iter: 7619  total_loss: 6.425  loss_cls: 0.1026  loss_box_reg: 0.09951  loss_keypoint: 6.042  loss_rpn_cls: 0.04083  loss_rpn_loc: 0.02031  time: 0.2014  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:47] d2.utils.events INFO:  eta: 4:48:19  iter: 7639  total_loss: 5.803  loss_cls: 0.1357  loss_box_reg: 0.1407  loss_keypoint: 5.249  loss_rpn_cls: 0.05001  loss_rpn_loc: 0.04111  time: 0.2014  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:51] d2.utils.events INFO:  eta: 4:47:50  iter: 7659  total_loss: 6.456  loss_cls: 0.1746  loss_box_reg: 0.1595  loss_keypoint: 5.95  loss_rpn_cls: 0.08278  loss_rpn_loc: 0.03943  time: 0.2015  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:32:58] d2.utils.events INFO:  eta: 4:48:10  iter: 7679  total_loss: 6.129  loss_cls: 0.1278  loss_box_reg: 0.1305  loss_keypoint: 5.584  loss_rpn_cls: 0.03728  loss_rpn_loc: 0.02793  time: 0.2018  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:02] d2.utils.events INFO:  eta: 4:48:29  iter: 7699  total_loss: 6.3  loss_cls: 0.134  loss_box_reg: 0.1397  loss_keypoint: 5.917  loss_rpn_cls: 0.05194  loss_rpn_loc: 0.04076  time: 0.2019  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:07] d2.utils.events INFO:  eta: 4:49:43  iter: 7719  total_loss: 6.291  loss_cls: 0.2006  loss_box_reg: 0.2244  loss_keypoint: 5.633  loss_rpn_cls: 0.04504  loss_rpn_loc: 0.06134  time: 0.2020  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:12] d2.utils.events INFO:  eta: 4:49:45  iter: 7739  total_loss: 6.02  loss_cls: 0.1495  loss_box_reg: 0.1798  loss_keypoint: 5.648  loss_rpn_cls: 0.04729  loss_rpn_loc: 0.03012  time: 0.2021  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:16] d2.utils.events INFO:  eta: 4:49:22  iter: 7759  total_loss: 6.313  loss_cls: 0.1212  loss_box_reg: 0.1135  loss_keypoint: 5.822  loss_rpn_cls: 0.03152  loss_rpn_loc: 0.01844  time: 0.2021  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:21] d2.utils.events INFO:  eta: 4:49:38  iter: 7779  total_loss: 6.607  loss_cls: 0.1843  loss_box_reg: 0.1757  loss_keypoint: 5.742  loss_rpn_cls: 0.04744  loss_rpn_loc: 0.03279  time: 0.2022  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:26] d2.utils.events INFO:  eta: 4:50:04  iter: 7799  total_loss: 6.213  loss_cls: 0.2058  loss_box_reg: 0.2224  loss_keypoint: 5.551  loss_rpn_cls: 0.05174  loss_rpn_loc: 0.04156  time: 0.2023  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:31] d2.utils.events INFO:  eta: 4:49:54  iter: 7819  total_loss: 6.343  loss_cls: 0.1462  loss_box_reg: 0.1364  loss_keypoint: 5.86  loss_rpn_cls: 0.0364  loss_rpn_loc: 0.02102  time: 0.2024  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:35] d2.utils.events INFO:  eta: 4:49:25  iter: 7839  total_loss: 6.374  loss_cls: 0.1317  loss_box_reg: 0.1397  loss_keypoint: 6.023  loss_rpn_cls: 0.03732  loss_rpn_loc: 0.02953  time: 0.2024  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:40] d2.utils.events INFO:  eta: 4:51:45  iter: 7859  total_loss: 6.361  loss_cls: 0.2073  loss_box_reg: 0.2172  loss_keypoint: 5.763  loss_rpn_cls: 0.05808  loss_rpn_loc: 0.05256  time: 0.2025  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:45] d2.utils.events INFO:  eta: 4:54:04  iter: 7879  total_loss: 6.287  loss_cls: 0.2153  loss_box_reg: 0.2353  loss_keypoint: 5.699  loss_rpn_cls: 0.04743  loss_rpn_loc: 0.04301  time: 0.2027  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:50] d2.utils.events INFO:  eta: 4:53:31  iter: 7899  total_loss: 6.508  loss_cls: 0.1961  loss_box_reg: 0.2075  loss_keypoint: 5.92  loss_rpn_cls: 0.04757  loss_rpn_loc: 0.04689  time: 0.2028  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:33:55] d2.utils.events INFO:  eta: 4:54:16  iter: 7919  total_loss: 6.209  loss_cls: 0.1493  loss_box_reg: 0.165  loss_keypoint: 5.71  loss_rpn_cls: 0.0583  loss_rpn_loc: 0.03382  time: 0.2029  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:00] d2.utils.events INFO:  eta: 4:55:33  iter: 7939  total_loss: 6.262  loss_cls: 0.2428  loss_box_reg: 0.2794  loss_keypoint: 5.744  loss_rpn_cls: 0.08962  loss_rpn_loc: 0.0524  time: 0.2031  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:04] d2.utils.events INFO:  eta: 4:52:54  iter: 7959  total_loss: 6.091  loss_cls: 0.1305  loss_box_reg: 0.1329  loss_keypoint: 5.738  loss_rpn_cls: 0.04376  loss_rpn_loc: 0.02485  time: 0.2030  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:09] d2.utils.events INFO:  eta: 4:51:37  iter: 7979  total_loss: 6.582  loss_cls: 0.1728  loss_box_reg: 0.1656  loss_keypoint: 6.009  loss_rpn_cls: 0.0731  loss_rpn_loc: 0.05171  time: 0.2031  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:14] d2.utils.events INFO:  eta: 4:52:08  iter: 7999  total_loss: 6.434  loss_cls: 0.174  loss_box_reg: 0.2011  loss_keypoint: 5.716  loss_rpn_cls: 0.05648  loss_rpn_loc: 0.05385  time: 0.2032  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:19] d2.utils.events INFO:  eta: 4:54:05  iter: 8019  total_loss: 6.376  loss_cls: 0.1841  loss_box_reg: 0.2012  loss_keypoint: 5.826  loss_rpn_cls: 0.05384  loss_rpn_loc: 0.04555  time: 0.2034  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:24] d2.utils.events INFO:  eta: 4:54:53  iter: 8039  total_loss: 6.227  loss_cls: 0.1382  loss_box_reg: 0.1256  loss_keypoint: 5.581  loss_rpn_cls: 0.04302  loss_rpn_loc: 0.03172  time: 0.2035  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:29] d2.utils.events INFO:  eta: 4:54:48  iter: 8059  total_loss: 6.204  loss_cls: 0.1524  loss_box_reg: 0.1617  loss_keypoint: 5.6  loss_rpn_cls: 0.05423  loss_rpn_loc: 0.02794  time: 0.2035  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:33] d2.utils.events INFO:  eta: 4:54:53  iter: 8079  total_loss: 6.627  loss_cls: 0.1316  loss_box_reg: 0.1262  loss_keypoint: 5.896  loss_rpn_cls: 0.04942  loss_rpn_loc: 0.03459  time: 0.2036  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:38] d2.utils.events INFO:  eta: 4:54:58  iter: 8099  total_loss: 6.592  loss_cls: 0.185  loss_box_reg: 0.1877  loss_keypoint: 6.24  loss_rpn_cls: 0.04645  loss_rpn_loc: 0.0415  time: 0.2037  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:43] d2.utils.events INFO:  eta: 4:54:54  iter: 8119  total_loss: 6.264  loss_cls: 0.1575  loss_box_reg: 0.1487  loss_keypoint: 5.83  loss_rpn_cls: 0.04123  loss_rpn_loc: 0.03921  time: 0.2038  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:48] d2.utils.events INFO:  eta: 4:54:05  iter: 8139  total_loss: 6.463  loss_cls: 0.2152  loss_box_reg: 0.1886  loss_keypoint: 5.82  loss_rpn_cls: 0.05995  loss_rpn_loc: 0.04919  time: 0.2039  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:54] d2.utils.events INFO:  eta: 4:52:54  iter: 8159  total_loss: 6.121  loss_cls: 0.1547  loss_box_reg: 0.1733  loss_keypoint: 5.527  loss_rpn_cls: 0.04491  loss_rpn_loc: 0.03995  time: 0.2041  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:34:59] d2.utils.events INFO:  eta: 4:52:31  iter: 8179  total_loss: 6.509  loss_cls: 0.1921  loss_box_reg: 0.2158  loss_keypoint: 5.956  loss_rpn_cls: 0.07543  loss_rpn_loc: 0.05194  time: 0.2042  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:04] d2.utils.events INFO:  eta: 4:52:34  iter: 8199  total_loss: 6.446  loss_cls: 0.1671  loss_box_reg: 0.2032  loss_keypoint: 5.803  loss_rpn_cls: 0.04524  loss_rpn_loc: 0.03173  time: 0.2044  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:08] d2.utils.events INFO:  eta: 4:52:29  iter: 8219  total_loss: 6.266  loss_cls: 0.1407  loss_box_reg: 0.1115  loss_keypoint: 5.868  loss_rpn_cls: 0.03151  loss_rpn_loc: 0.02389  time: 0.2044  data_time: 0.0018  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:14] d2.utils.events INFO:  eta: 4:52:57  iter: 8239  total_loss: 5.978  loss_cls: 0.2014  loss_box_reg: 0.2028  loss_keypoint: 5.51  loss_rpn_cls: 0.04478  loss_rpn_loc: 0.05213  time: 0.2045  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:18] d2.utils.events INFO:  eta: 4:53:19  iter: 8259  total_loss: 6.598  loss_cls: 0.1675  loss_box_reg: 0.1797  loss_keypoint: 6.01  loss_rpn_cls: 0.04772  loss_rpn_loc: 0.03922  time: 0.2046  data_time: 0.0019  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:23] d2.utils.events INFO:  eta: 4:53:35  iter: 8279  total_loss: 6.635  loss_cls: 0.1546  loss_box_reg: 0.1474  loss_keypoint: 6.157  loss_rpn_cls: 0.05419  loss_rpn_loc: 0.03295  time: 0.2047  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:28] d2.utils.events INFO:  eta: 4:53:11  iter: 8299  total_loss: 6.318  loss_cls: 0.1647  loss_box_reg: 0.14  loss_keypoint: 5.887  loss_rpn_cls: 0.05304  loss_rpn_loc: 0.04917  time: 0.2048  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:32] d2.utils.events INFO:  eta: 4:53:06  iter: 8319  total_loss: 6.146  loss_cls: 0.1518  loss_box_reg: 0.1346  loss_keypoint: 5.772  loss_rpn_cls: 0.05498  loss_rpn_loc: 0.03611  time: 0.2048  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:37] d2.utils.events INFO:  eta: 4:53:53  iter: 8339  total_loss: 5.963  loss_cls: 0.1346  loss_box_reg: 0.1569  loss_keypoint: 5.616  loss_rpn_cls: 0.03976  loss_rpn_loc: 0.03116  time: 0.2049  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:43] d2.utils.events INFO:  eta: 4:54:16  iter: 8359  total_loss: 5.952  loss_cls: 0.1705  loss_box_reg: 0.156  loss_keypoint: 5.549  loss_rpn_cls: 0.06274  loss_rpn_loc: 0.04601  time: 0.2051  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:47] d2.utils.events INFO:  eta: 4:54:24  iter: 8379  total_loss: 6.167  loss_cls: 0.127  loss_box_reg: 0.1431  loss_keypoint: 5.759  loss_rpn_cls: 0.05751  loss_rpn_loc: 0.01968  time: 0.2051  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:52] d2.utils.events INFO:  eta: 4:54:00  iter: 8399  total_loss: 6.106  loss_cls: 0.1204  loss_box_reg: 0.1408  loss_keypoint: 5.638  loss_rpn_cls: 0.03615  loss_rpn_loc: 0.02601  time: 0.2052  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:35:57] d2.utils.events INFO:  eta: 4:54:15  iter: 8419  total_loss: 6.136  loss_cls: 0.1409  loss_box_reg: 0.1576  loss_keypoint: 5.737  loss_rpn_cls: 0.0355  loss_rpn_loc: 0.02503  time: 0.2053  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:02] d2.utils.events INFO:  eta: 4:53:19  iter: 8439  total_loss: 6.197  loss_cls: 0.1487  loss_box_reg: 0.1668  loss_keypoint: 5.651  loss_rpn_cls: 0.04303  loss_rpn_loc: 0.03037  time: 0.2054  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:07] d2.utils.events INFO:  eta: 4:53:54  iter: 8459  total_loss: 5.819  loss_cls: 0.1613  loss_box_reg: 0.1773  loss_keypoint: 5.335  loss_rpn_cls: 0.04934  loss_rpn_loc: 0.03685  time: 0.2055  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:12] d2.utils.events INFO:  eta: 4:53:05  iter: 8479  total_loss: 6.315  loss_cls: 0.1481  loss_box_reg: 0.1741  loss_keypoint: 5.553  loss_rpn_cls: 0.04653  loss_rpn_loc: 0.04909  time: 0.2056  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:17] d2.utils.events INFO:  eta: 4:54:07  iter: 8499  total_loss: 6.392  loss_cls: 0.1541  loss_box_reg: 0.1746  loss_keypoint: 5.893  loss_rpn_cls: 0.05247  loss_rpn_loc: 0.03418  time: 0.2058  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:22] d2.utils.events INFO:  eta: 4:54:58  iter: 8519  total_loss: 6.015  loss_cls: 0.1457  loss_box_reg: 0.1617  loss_keypoint: 5.483  loss_rpn_cls: 0.04493  loss_rpn_loc: 0.034  time: 0.2059  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:28] d2.utils.events INFO:  eta: 4:54:54  iter: 8539  total_loss: 6.523  loss_cls: 0.1801  loss_box_reg: 0.1703  loss_keypoint: 5.93  loss_rpn_cls: 0.06483  loss_rpn_loc: 0.03664  time: 0.2060  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:33] d2.utils.events INFO:  eta: 4:55:00  iter: 8559  total_loss: 6.403  loss_cls: 0.1609  loss_box_reg: 0.1696  loss_keypoint: 5.943  loss_rpn_cls: 0.05406  loss_rpn_loc: 0.03142  time: 0.2061  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:37] d2.utils.events INFO:  eta: 4:56:14  iter: 8579  total_loss: 6.232  loss_cls: 0.1417  loss_box_reg: 0.146  loss_keypoint: 5.899  loss_rpn_cls: 0.04634  loss_rpn_loc: 0.03088  time: 0.2062  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:42] d2.utils.events INFO:  eta: 4:55:18  iter: 8599  total_loss: 6.184  loss_cls: 0.1735  loss_box_reg: 0.1537  loss_keypoint: 5.678  loss_rpn_cls: 0.04165  loss_rpn_loc: 0.02992  time: 0.2063  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:47] d2.utils.events INFO:  eta: 4:54:47  iter: 8619  total_loss: 6.403  loss_cls: 0.1678  loss_box_reg: 0.1924  loss_keypoint: 5.893  loss_rpn_cls: 0.05874  loss_rpn_loc: 0.04875  time: 0.2064  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:52] d2.utils.events INFO:  eta: 4:56:32  iter: 8639  total_loss: 6.235  loss_cls: 0.147  loss_box_reg: 0.1759  loss_keypoint: 5.799  loss_rpn_cls: 0.0732  loss_rpn_loc: 0.05179  time: 0.2064  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:36:56] d2.utils.events INFO:  eta: 4:55:05  iter: 8659  total_loss: 6.215  loss_cls: 0.1624  loss_box_reg: 0.1557  loss_keypoint: 5.781  loss_rpn_cls: 0.07987  loss_rpn_loc: 0.05021  time: 0.2064  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:01] d2.utils.events INFO:  eta: 4:56:23  iter: 8679  total_loss: 6.046  loss_cls: 0.1568  loss_box_reg: 0.16  loss_keypoint: 5.628  loss_rpn_cls: 0.03393  loss_rpn_loc: 0.02285  time: 0.2065  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:06] d2.utils.events INFO:  eta: 4:56:29  iter: 8699  total_loss: 6.461  loss_cls: 0.1558  loss_box_reg: 0.1492  loss_keypoint: 5.786  loss_rpn_cls: 0.04258  loss_rpn_loc: 0.02208  time: 0.2066  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:10] d2.utils.events INFO:  eta: 4:54:28  iter: 8719  total_loss: 6.698  loss_cls: 0.1624  loss_box_reg: 0.1813  loss_keypoint: 6.09  loss_rpn_cls: 0.04909  loss_rpn_loc: 0.02667  time: 0.2066  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:15] d2.utils.events INFO:  eta: 4:54:24  iter: 8739  total_loss: 5.923  loss_cls: 0.1275  loss_box_reg: 0.1472  loss_keypoint: 5.551  loss_rpn_cls: 0.04409  loss_rpn_loc: 0.03026  time: 0.2067  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:20] d2.utils.events INFO:  eta: 4:56:16  iter: 8759  total_loss: 5.934  loss_cls: 0.1392  loss_box_reg: 0.1213  loss_keypoint: 5.317  loss_rpn_cls: 0.0543  loss_rpn_loc: 0.03835  time: 0.2067  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:24] d2.utils.events INFO:  eta: 4:55:30  iter: 8779  total_loss: 5.834  loss_cls: 0.1274  loss_box_reg: 0.1452  loss_keypoint: 5.467  loss_rpn_cls: 0.04222  loss_rpn_loc: 0.02316  time: 0.2068  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:29] d2.utils.events INFO:  eta: 4:55:26  iter: 8799  total_loss: 6.044  loss_cls: 0.1383  loss_box_reg: 0.1659  loss_keypoint: 5.633  loss_rpn_cls: 0.03969  loss_rpn_loc: 0.02934  time: 0.2069  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:34] d2.utils.events INFO:  eta: 4:57:01  iter: 8819  total_loss: 6.481  loss_cls: 0.1864  loss_box_reg: 0.2014  loss_keypoint: 5.808  loss_rpn_cls: 0.06433  loss_rpn_loc: 0.03917  time: 0.2070  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:39] d2.utils.events INFO:  eta: 4:56:58  iter: 8839  total_loss: 5.899  loss_cls: 0.1628  loss_box_reg: 0.174  loss_keypoint: 5.435  loss_rpn_cls: 0.05132  loss_rpn_loc: 0.03319  time: 0.2071  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:44] d2.utils.events INFO:  eta: 4:55:13  iter: 8859  total_loss: 6.356  loss_cls: 0.1735  loss_box_reg: 0.1422  loss_keypoint: 5.778  loss_rpn_cls: 0.03571  loss_rpn_loc: 0.02661  time: 0.2071  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:48] d2.utils.events INFO:  eta: 4:53:03  iter: 8879  total_loss: 6.092  loss_cls: 0.164  loss_box_reg: 0.2097  loss_keypoint: 5.492  loss_rpn_cls: 0.04374  loss_rpn_loc: 0.0378  time: 0.2072  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:53] d2.utils.events INFO:  eta: 4:52:31  iter: 8899  total_loss: 6.129  loss_cls: 0.132  loss_box_reg: 0.1209  loss_keypoint: 5.783  loss_rpn_cls: 0.06896  loss_rpn_loc: 0.0237  time: 0.2072  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:37:58] d2.utils.events INFO:  eta: 4:52:36  iter: 8919  total_loss: 6.757  loss_cls: 0.1985  loss_box_reg: 0.1884  loss_keypoint: 6.07  loss_rpn_cls: 0.0675  loss_rpn_loc: 0.05588  time: 0.2073  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:03] d2.utils.events INFO:  eta: 4:52:01  iter: 8939  total_loss: 6.225  loss_cls: 0.2068  loss_box_reg: 0.1972  loss_keypoint: 5.583  loss_rpn_cls: 0.1081  loss_rpn_loc: 0.05782  time: 0.2074  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:08] d2.utils.events INFO:  eta: 4:55:32  iter: 8959  total_loss: 6.412  loss_cls: 0.2188  loss_box_reg: 0.2591  loss_keypoint: 5.813  loss_rpn_cls: 0.05089  loss_rpn_loc: 0.0479  time: 0.2076  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:13] d2.utils.events INFO:  eta: 4:55:18  iter: 8979  total_loss: 6.21  loss_cls: 0.1267  loss_box_reg: 0.1257  loss_keypoint: 5.824  loss_rpn_cls: 0.04005  loss_rpn_loc: 0.01951  time: 0.2076  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:18] d2.utils.events INFO:  eta: 4:56:41  iter: 8999  total_loss: 5.9  loss_cls: 0.1575  loss_box_reg: 0.1852  loss_keypoint: 5.274  loss_rpn_cls: 0.04108  loss_rpn_loc: 0.04356  time: 0.2077  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:23] d2.utils.events INFO:  eta: 4:56:19  iter: 9019  total_loss: 5.896  loss_cls: 0.148  loss_box_reg: 0.1846  loss_keypoint: 5.575  loss_rpn_cls: 0.03645  loss_rpn_loc: 0.02784  time: 0.2078  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:28] d2.utils.events INFO:  eta: 4:55:05  iter: 9039  total_loss: 6.467  loss_cls: 0.1514  loss_box_reg: 0.1501  loss_keypoint: 5.922  loss_rpn_cls: 0.05734  loss_rpn_loc: 0.03091  time: 0.2078  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:32] d2.utils.events INFO:  eta: 4:55:00  iter: 9059  total_loss: 6.367  loss_cls: 0.1511  loss_box_reg: 0.1833  loss_keypoint: 5.716  loss_rpn_cls: 0.06422  loss_rpn_loc: 0.04206  time: 0.2079  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:37] d2.utils.events INFO:  eta: 4:55:06  iter: 9079  total_loss: 6.383  loss_cls: 0.1671  loss_box_reg: 0.1597  loss_keypoint: 5.598  loss_rpn_cls: 0.06021  loss_rpn_loc: 0.04627  time: 0.2080  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:42] d2.utils.events INFO:  eta: 4:54:36  iter: 9099  total_loss: 6.273  loss_cls: 0.1411  loss_box_reg: 0.1128  loss_keypoint: 5.958  loss_rpn_cls: 0.03724  loss_rpn_loc: 0.01631  time: 0.2080  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:46] d2.utils.events INFO:  eta: 4:53:32  iter: 9119  total_loss: 6.039  loss_cls: 0.09214  loss_box_reg: 0.0954  loss_keypoint: 5.829  loss_rpn_cls: 0.03288  loss_rpn_loc: 0.01803  time: 0.2080  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:50] d2.utils.events INFO:  eta: 4:51:24  iter: 9139  total_loss: 5.795  loss_cls: 0.1108  loss_box_reg: 0.1184  loss_keypoint: 5.509  loss_rpn_cls: 0.02808  loss_rpn_loc: 0.03078  time: 0.2080  data_time: 0.0028  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:54] d2.utils.events INFO:  eta: 4:50:15  iter: 9159  total_loss: 5.68  loss_cls: 0.1211  loss_box_reg: 0.1406  loss_keypoint: 5.397  loss_rpn_cls: 0.04114  loss_rpn_loc: 0.01921  time: 0.2080  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:38:59] d2.utils.events INFO:  eta: 4:49:16  iter: 9179  total_loss: 6.118  loss_cls: 0.2039  loss_box_reg: 0.2019  loss_keypoint: 5.594  loss_rpn_cls: 0.05593  loss_rpn_loc: 0.03622  time: 0.2081  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:05] d2.utils.events INFO:  eta: 4:50:00  iter: 9199  total_loss: 6.251  loss_cls: 0.2283  loss_box_reg: 0.2518  loss_keypoint: 5.593  loss_rpn_cls: 0.08203  loss_rpn_loc: 0.04623  time: 0.2083  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:11] d2.utils.events INFO:  eta: 4:51:04  iter: 9219  total_loss: 5.782  loss_cls: 0.1604  loss_box_reg: 0.1427  loss_keypoint: 5.488  loss_rpn_cls: 0.04576  loss_rpn_loc: 0.03595  time: 0.2085  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:18] d2.utils.events INFO:  eta: 4:49:48  iter: 9239  total_loss: 6.245  loss_cls: 0.1485  loss_box_reg: 0.1683  loss_keypoint: 5.863  loss_rpn_cls: 0.03942  loss_rpn_loc: 0.0264  time: 0.2087  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:22] d2.utils.events INFO:  eta: 4:48:46  iter: 9259  total_loss: 6.279  loss_cls: 0.166  loss_box_reg: 0.1757  loss_keypoint: 5.646  loss_rpn_cls: 0.05304  loss_rpn_loc: 0.04664  time: 0.2088  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:29] d2.utils.events INFO:  eta: 4:49:40  iter: 9279  total_loss: 5.691  loss_cls: 0.1112  loss_box_reg: 0.1309  loss_keypoint: 5.302  loss_rpn_cls: 0.05999  loss_rpn_loc: 0.04317  time: 0.2090  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:33] d2.utils.events INFO:  eta: 4:51:08  iter: 9299  total_loss: 5.866  loss_cls: 0.218  loss_box_reg: 0.2178  loss_keypoint: 5.306  loss_rpn_cls: 0.0962  loss_rpn_loc: 0.07307  time: 0.2091  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:38] d2.utils.events INFO:  eta: 4:51:04  iter: 9319  total_loss: 6.055  loss_cls: 0.1622  loss_box_reg: 0.181  loss_keypoint: 5.426  loss_rpn_cls: 0.04576  loss_rpn_loc: 0.03682  time: 0.2092  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:43] d2.utils.events INFO:  eta: 4:49:55  iter: 9339  total_loss: 6.408  loss_cls: 0.2028  loss_box_reg: 0.2337  loss_keypoint: 5.845  loss_rpn_cls: 0.06246  loss_rpn_loc: 0.05521  time: 0.2092  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:47] d2.utils.events INFO:  eta: 4:47:58  iter: 9359  total_loss: 6.239  loss_cls: 0.1233  loss_box_reg: 0.1129  loss_keypoint: 5.873  loss_rpn_cls: 0.05069  loss_rpn_loc: 0.02229  time: 0.2092  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:52] d2.utils.events INFO:  eta: 4:47:54  iter: 9379  total_loss: 5.906  loss_cls: 0.1623  loss_box_reg: 0.1862  loss_keypoint: 5.479  loss_rpn_cls: 0.02612  loss_rpn_loc: 0.02965  time: 0.2093  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:39:56] d2.utils.events INFO:  eta: 4:46:58  iter: 9399  total_loss: 5.923  loss_cls: 0.173  loss_box_reg: 0.1798  loss_keypoint: 5.456  loss_rpn_cls: 0.04878  loss_rpn_loc: 0.04435  time: 0.2093  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:01] d2.utils.events INFO:  eta: 4:46:43  iter: 9419  total_loss: 6.084  loss_cls: 0.1271  loss_box_reg: 0.1501  loss_keypoint: 5.526  loss_rpn_cls: 0.05964  loss_rpn_loc: 0.02674  time: 0.2093  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:06] d2.utils.events INFO:  eta: 4:47:41  iter: 9439  total_loss: 5.697  loss_cls: 0.1037  loss_box_reg: 0.1197  loss_keypoint: 5.394  loss_rpn_cls: 0.03092  loss_rpn_loc: 0.02292  time: 0.2094  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:11] d2.utils.events INFO:  eta: 4:46:22  iter: 9459  total_loss: 6.216  loss_cls: 0.1838  loss_box_reg: 0.1828  loss_keypoint: 5.674  loss_rpn_cls: 0.05668  loss_rpn_loc: 0.03643  time: 0.2095  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:16] d2.utils.events INFO:  eta: 4:46:30  iter: 9479  total_loss: 6.001  loss_cls: 0.1584  loss_box_reg: 0.1687  loss_keypoint: 5.377  loss_rpn_cls: 0.04259  loss_rpn_loc: 0.04921  time: 0.2096  data_time: 0.0019  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:20] d2.utils.events INFO:  eta: 4:46:13  iter: 9499  total_loss: 5.941  loss_cls: 0.1515  loss_box_reg: 0.1811  loss_keypoint: 5.308  loss_rpn_cls: 0.06215  loss_rpn_loc: 0.04788  time: 0.2096  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:25] d2.utils.events INFO:  eta: 4:45:10  iter: 9519  total_loss: 6.375  loss_cls: 0.1366  loss_box_reg: 0.1412  loss_keypoint: 5.923  loss_rpn_cls: 0.04168  loss_rpn_loc: 0.02774  time: 0.2096  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:29] d2.utils.events INFO:  eta: 4:43:37  iter: 9539  total_loss: 6.247  loss_cls: 0.1001  loss_box_reg: 0.09817  loss_keypoint: 5.784  loss_rpn_cls: 0.05559  loss_rpn_loc: 0.02787  time: 0.2096  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:33] d2.utils.events INFO:  eta: 4:43:22  iter: 9559  total_loss: 6.482  loss_cls: 0.1603  loss_box_reg: 0.1348  loss_keypoint: 5.948  loss_rpn_cls: 0.05227  loss_rpn_loc: 0.03054  time: 0.2096  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:38] d2.utils.events INFO:  eta: 4:43:28  iter: 9579  total_loss: 6.372  loss_cls: 0.1269  loss_box_reg: 0.141  loss_keypoint: 6.067  loss_rpn_cls: 0.03062  loss_rpn_loc: 0.03142  time: 0.2097  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:42] d2.utils.events INFO:  eta: 4:42:33  iter: 9599  total_loss: 5.905  loss_cls: 0.09807  loss_box_reg: 0.09337  loss_keypoint: 5.419  loss_rpn_cls: 0.06613  loss_rpn_loc: 0.0352  time: 0.2097  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:47] d2.utils.events INFO:  eta: 4:42:59  iter: 9619  total_loss: 6.184  loss_cls: 0.1577  loss_box_reg: 0.1563  loss_keypoint: 5.559  loss_rpn_cls: 0.05097  loss_rpn_loc: 0.04799  time: 0.2098  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:51] d2.utils.events INFO:  eta: 4:41:50  iter: 9639  total_loss: 6.077  loss_cls: 0.12  loss_box_reg: 0.1248  loss_keypoint: 5.54  loss_rpn_cls: 0.05928  loss_rpn_loc: 0.0387  time: 0.2097  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:40:56] d2.utils.events INFO:  eta: 4:43:00  iter: 9659  total_loss: 6.146  loss_cls: 0.1222  loss_box_reg: 0.1325  loss_keypoint: 5.654  loss_rpn_cls: 0.06011  loss_rpn_loc: 0.03638  time: 0.2098  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:01] d2.utils.events INFO:  eta: 4:42:17  iter: 9679  total_loss: 5.847  loss_cls: 0.1771  loss_box_reg: 0.1989  loss_keypoint: 5.421  loss_rpn_cls: 0.04266  loss_rpn_loc: 0.03053  time: 0.2099  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:05] d2.utils.events INFO:  eta: 4:43:06  iter: 9699  total_loss: 6.657  loss_cls: 0.1974  loss_box_reg: 0.1967  loss_keypoint: 5.636  loss_rpn_cls: 0.1093  loss_rpn_loc: 0.06199  time: 0.2099  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:09] d2.utils.events INFO:  eta: 4:42:48  iter: 9719  total_loss: 6.272  loss_cls: 0.1124  loss_box_reg: 0.1149  loss_keypoint: 5.943  loss_rpn_cls: 0.03219  loss_rpn_loc: 0.0144  time: 0.2099  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:14] d2.utils.events INFO:  eta: 4:42:55  iter: 9739  total_loss: 5.984  loss_cls: 0.1219  loss_box_reg: 0.1048  loss_keypoint: 5.631  loss_rpn_cls: 0.04437  loss_rpn_loc: 0.02615  time: 0.2099  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:19] d2.utils.events INFO:  eta: 4:43:29  iter: 9759  total_loss: 6.426  loss_cls: 0.2135  loss_box_reg: 0.2495  loss_keypoint: 5.723  loss_rpn_cls: 0.05136  loss_rpn_loc: 0.05443  time: 0.2101  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:24] d2.utils.events INFO:  eta: 4:43:24  iter: 9779  total_loss: 6.475  loss_cls: 0.1749  loss_box_reg: 0.1574  loss_keypoint: 5.838  loss_rpn_cls: 0.03895  loss_rpn_loc: 0.02553  time: 0.2101  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:29] d2.utils.events INFO:  eta: 4:43:13  iter: 9799  total_loss: 6.527  loss_cls: 0.1155  loss_box_reg: 0.1014  loss_keypoint: 5.992  loss_rpn_cls: 0.05587  loss_rpn_loc: 0.01625  time: 0.2102  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:33] d2.utils.events INFO:  eta: 4:42:40  iter: 9819  total_loss: 6.429  loss_cls: 0.1584  loss_box_reg: 0.1566  loss_keypoint: 5.774  loss_rpn_cls: 0.04579  loss_rpn_loc: 0.03527  time: 0.2102  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:38] d2.utils.events INFO:  eta: 4:42:34  iter: 9839  total_loss: 6.502  loss_cls: 0.1446  loss_box_reg: 0.1494  loss_keypoint: 5.966  loss_rpn_cls: 0.05547  loss_rpn_loc: 0.03468  time: 0.2103  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:43] d2.utils.events INFO:  eta: 4:42:39  iter: 9859  total_loss: 6.393  loss_cls: 0.1453  loss_box_reg: 0.1753  loss_keypoint: 5.88  loss_rpn_cls: 0.05337  loss_rpn_loc: 0.04424  time: 0.2103  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:49] d2.utils.events INFO:  eta: 4:43:11  iter: 9879  total_loss: 5.871  loss_cls: 0.1657  loss_box_reg: 0.2209  loss_keypoint: 5.354  loss_rpn_cls: 0.03874  loss_rpn_loc: 0.05136  time: 0.2105  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:53] d2.utils.events INFO:  eta: 4:43:30  iter: 9899  total_loss: 6.054  loss_cls: 0.1632  loss_box_reg: 0.1743  loss_keypoint: 5.383  loss_rpn_cls: 0.05204  loss_rpn_loc: 0.03422  time: 0.2105  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:41:58] d2.utils.events INFO:  eta: 4:43:24  iter: 9919  total_loss: 6.55  loss_cls: 0.1937  loss_box_reg: 0.2049  loss_keypoint: 6.079  loss_rpn_cls: 0.05769  loss_rpn_loc: 0.05948  time: 0.2106  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:04] d2.utils.events INFO:  eta: 4:42:58  iter: 9939  total_loss: 6.159  loss_cls: 0.1707  loss_box_reg: 0.2015  loss_keypoint: 5.46  loss_rpn_cls: 0.04591  loss_rpn_loc: 0.04252  time: 0.2107  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:08] d2.utils.events INFO:  eta: 4:42:18  iter: 9959  total_loss: 6.345  loss_cls: 0.1849  loss_box_reg: 0.2119  loss_keypoint: 5.693  loss_rpn_cls: 0.06318  loss_rpn_loc: 0.04179  time: 0.2108  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:13] d2.utils.events INFO:  eta: 4:42:35  iter: 9979  total_loss: 5.869  loss_cls: 0.1535  loss_box_reg: 0.1575  loss_keypoint: 5.335  loss_rpn_cls: 0.05118  loss_rpn_loc: 0.03437  time: 0.2108  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:18] d2.utils.events INFO:  eta: 4:41:10  iter: 9999  total_loss: 6.323  loss_cls: 0.1712  loss_box_reg: 0.1736  loss_keypoint: 5.716  loss_rpn_cls: 0.05139  loss_rpn_loc: 0.02956  time: 0.2109  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:23] d2.utils.events INFO:  eta: 4:40:25  iter: 10019  total_loss: 6.238  loss_cls: 0.1309  loss_box_reg: 0.1167  loss_keypoint: 5.928  loss_rpn_cls: 0.03726  loss_rpn_loc: 0.01496  time: 0.2109  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:28] d2.utils.events INFO:  eta: 4:41:54  iter: 10039  total_loss: 6.001  loss_cls: 0.1896  loss_box_reg: 0.1949  loss_keypoint: 5.451  loss_rpn_cls: 0.04121  loss_rpn_loc: 0.0551  time: 0.2110  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:32] d2.utils.events INFO:  eta: 4:41:36  iter: 10059  total_loss: 5.992  loss_cls: 0.1359  loss_box_reg: 0.1385  loss_keypoint: 5.449  loss_rpn_cls: 0.0592  loss_rpn_loc: 0.05538  time: 0.2110  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:37] d2.utils.events INFO:  eta: 4:40:19  iter: 10079  total_loss: 5.939  loss_cls: 0.1182  loss_box_reg: 0.1116  loss_keypoint: 5.629  loss_rpn_cls: 0.03461  loss_rpn_loc: 0.01573  time: 0.2110  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:42] d2.utils.events INFO:  eta: 4:41:36  iter: 10099  total_loss: 6.085  loss_cls: 0.2125  loss_box_reg: 0.1948  loss_keypoint: 5.562  loss_rpn_cls: 0.04963  loss_rpn_loc: 0.0502  time: 0.2111  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:46] d2.utils.events INFO:  eta: 4:41:44  iter: 10119  total_loss: 6.116  loss_cls: 0.09749  loss_box_reg: 0.1167  loss_keypoint: 5.771  loss_rpn_cls: 0.03788  loss_rpn_loc: 0.02184  time: 0.2111  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:51] d2.utils.events INFO:  eta: 4:42:45  iter: 10139  total_loss: 5.94  loss_cls: 0.1896  loss_box_reg: 0.1712  loss_keypoint: 5.431  loss_rpn_cls: 0.05727  loss_rpn_loc: 0.04357  time: 0.2112  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:42:56] d2.utils.events INFO:  eta: 4:44:12  iter: 10159  total_loss: 6.235  loss_cls: 0.1664  loss_box_reg: 0.177  loss_keypoint: 5.631  loss_rpn_cls: 0.0509  loss_rpn_loc: 0.05315  time: 0.2113  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:01] d2.utils.events INFO:  eta: 4:43:15  iter: 10179  total_loss: 5.869  loss_cls: 0.1497  loss_box_reg: 0.1757  loss_keypoint: 5.132  loss_rpn_cls: 0.06082  loss_rpn_loc: 0.03692  time: 0.2113  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:06] d2.utils.events INFO:  eta: 4:41:55  iter: 10199  total_loss: 6.045  loss_cls: 0.189  loss_box_reg: 0.2093  loss_keypoint: 5.632  loss_rpn_cls: 0.05664  loss_rpn_loc: 0.04543  time: 0.2114  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:11] d2.utils.events INFO:  eta: 4:41:44  iter: 10219  total_loss: 5.866  loss_cls: 0.08865  loss_box_reg: 0.09368  loss_keypoint: 5.298  loss_rpn_cls: 0.03722  loss_rpn_loc: 0.04718  time: 0.2115  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:16] d2.utils.events INFO:  eta: 4:42:02  iter: 10239  total_loss: 5.868  loss_cls: 0.1766  loss_box_reg: 0.2173  loss_keypoint: 5.317  loss_rpn_cls: 0.04  loss_rpn_loc: 0.03651  time: 0.2116  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:22] d2.utils.events INFO:  eta: 4:44:30  iter: 10259  total_loss: 6.054  loss_cls: 0.2354  loss_box_reg: 0.284  loss_keypoint: 5.435  loss_rpn_cls: 0.06585  loss_rpn_loc: 0.05462  time: 0.2118  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:27] d2.utils.events INFO:  eta: 4:45:03  iter: 10279  total_loss: 6.184  loss_cls: 0.1559  loss_box_reg: 0.1718  loss_keypoint: 5.665  loss_rpn_cls: 0.03177  loss_rpn_loc: 0.02414  time: 0.2118  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:32] d2.utils.events INFO:  eta: 4:45:08  iter: 10299  total_loss: 6.394  loss_cls: 0.2523  loss_box_reg: 0.2661  loss_keypoint: 5.738  loss_rpn_cls: 0.06185  loss_rpn_loc: 0.04322  time: 0.2119  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:37] d2.utils.events INFO:  eta: 4:45:10  iter: 10319  total_loss: 5.732  loss_cls: 0.1147  loss_box_reg: 0.1168  loss_keypoint: 5.391  loss_rpn_cls: 0.02638  loss_rpn_loc: 0.02928  time: 0.2120  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:41] d2.utils.events INFO:  eta: 4:44:39  iter: 10339  total_loss: 6.444  loss_cls: 0.1246  loss_box_reg: 0.1343  loss_keypoint: 5.83  loss_rpn_cls: 0.03363  loss_rpn_loc: 0.02181  time: 0.2120  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:47] d2.utils.events INFO:  eta: 4:46:11  iter: 10359  total_loss: 6.303  loss_cls: 0.1968  loss_box_reg: 0.2387  loss_keypoint: 5.781  loss_rpn_cls: 0.0569  loss_rpn_loc: 0.04313  time: 0.2121  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:52] d2.utils.events INFO:  eta: 4:46:54  iter: 10379  total_loss: 5.983  loss_cls: 0.2059  loss_box_reg: 0.2017  loss_keypoint: 5.355  loss_rpn_cls: 0.07107  loss_rpn_loc: 0.0621  time: 0.2122  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:43:57] d2.utils.events INFO:  eta: 4:47:07  iter: 10399  total_loss: 6.317  loss_cls: 0.1735  loss_box_reg: 0.181  loss_keypoint: 5.842  loss_rpn_cls: 0.05931  loss_rpn_loc: 0.04397  time: 0.2122  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:01] d2.utils.events INFO:  eta: 4:47:15  iter: 10419  total_loss: 6.394  loss_cls: 0.1161  loss_box_reg: 0.1503  loss_keypoint: 5.845  loss_rpn_cls: 0.03648  loss_rpn_loc: 0.0203  time: 0.2122  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:06] d2.utils.events INFO:  eta: 4:47:11  iter: 10439  total_loss: 6.219  loss_cls: 0.1689  loss_box_reg: 0.1832  loss_keypoint: 5.634  loss_rpn_cls: 0.03751  loss_rpn_loc: 0.04391  time: 0.2123  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:11] d2.utils.events INFO:  eta: 4:48:07  iter: 10459  total_loss: 5.654  loss_cls: 0.1286  loss_box_reg: 0.1259  loss_keypoint: 5.328  loss_rpn_cls: 0.03854  loss_rpn_loc: 0.03267  time: 0.2123  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:15] d2.utils.events INFO:  eta: 4:48:09  iter: 10479  total_loss: 6.151  loss_cls: 0.1404  loss_box_reg: 0.1652  loss_keypoint: 5.687  loss_rpn_cls: 0.06408  loss_rpn_loc: 0.03607  time: 0.2124  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:20] d2.utils.events INFO:  eta: 4:48:04  iter: 10499  total_loss: 6.005  loss_cls: 0.1426  loss_box_reg: 0.1457  loss_keypoint: 5.479  loss_rpn_cls: 0.04619  loss_rpn_loc: 0.02688  time: 0.2125  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:25] d2.utils.events INFO:  eta: 4:48:55  iter: 10519  total_loss: 6.567  loss_cls: 0.1658  loss_box_reg: 0.1998  loss_keypoint: 5.867  loss_rpn_cls: 0.06566  loss_rpn_loc: 0.04126  time: 0.2125  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:29] d2.utils.events INFO:  eta: 4:49:49  iter: 10539  total_loss: 6.655  loss_cls: 0.1635  loss_box_reg: 0.1504  loss_keypoint: 5.92  loss_rpn_cls: 0.05938  loss_rpn_loc: 0.03892  time: 0.2125  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:35] d2.utils.events INFO:  eta: 4:49:51  iter: 10559  total_loss: 6.151  loss_cls: 0.1467  loss_box_reg: 0.1809  loss_keypoint: 5.682  loss_rpn_cls: 0.04847  loss_rpn_loc: 0.03203  time: 0.2126  data_time: 0.0025  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:39] d2.utils.events INFO:  eta: 4:49:16  iter: 10579  total_loss: 6.027  loss_cls: 0.09653  loss_box_reg: 0.09108  loss_keypoint: 5.688  loss_rpn_cls: 0.04272  loss_rpn_loc: 0.03052  time: 0.2126  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:44] d2.utils.events INFO:  eta: 4:49:56  iter: 10599  total_loss: 6.04  loss_cls: 0.169  loss_box_reg: 0.1763  loss_keypoint: 5.594  loss_rpn_cls: 0.03016  loss_rpn_loc: 0.03232  time: 0.2126  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:45] fvcore.common.checkpoint INFO: Saving checkpoint to output/keypoint_r18_base_stable/model_0010604.pth
+[04/21 10:44:49] d2.utils.events INFO:  eta: 4:49:38  iter: 10619  total_loss: 6.534  loss_cls: 0.1356  loss_box_reg: 0.1579  loss_keypoint: 5.972  loss_rpn_cls: 0.03745  loss_rpn_loc: 0.03068  time: 0.2127  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:53] d2.utils.events INFO:  eta: 4:49:48  iter: 10639  total_loss: 5.958  loss_cls: 0.09556  loss_box_reg: 0.1158  loss_keypoint: 5.526  loss_rpn_cls: 0.04256  loss_rpn_loc: 0.02367  time: 0.2126  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:44:57] d2.utils.events INFO:  eta: 4:49:30  iter: 10659  total_loss: 6.472  loss_cls: 0.1348  loss_box_reg: 0.1462  loss_keypoint: 5.957  loss_rpn_cls: 0.0453  loss_rpn_loc: 0.02864  time: 0.2127  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:02] d2.utils.events INFO:  eta: 4:49:24  iter: 10679  total_loss: 6.384  loss_cls: 0.1809  loss_box_reg: 0.1954  loss_keypoint: 5.724  loss_rpn_cls: 0.0602  loss_rpn_loc: 0.04642  time: 0.2127  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:07] d2.utils.events INFO:  eta: 4:49:34  iter: 10699  total_loss: 6.393  loss_cls: 0.2037  loss_box_reg: 0.2139  loss_keypoint: 5.683  loss_rpn_cls: 0.07586  loss_rpn_loc: 0.05492  time: 0.2128  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:12] d2.utils.events INFO:  eta: 4:51:10  iter: 10719  total_loss: 5.99  loss_cls: 0.1924  loss_box_reg: 0.206  loss_keypoint: 5.398  loss_rpn_cls: 0.05931  loss_rpn_loc: 0.03855  time: 0.2129  data_time: 0.0019  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:17] d2.utils.events INFO:  eta: 4:51:06  iter: 10739  total_loss: 6.086  loss_cls: 0.2209  loss_box_reg: 0.224  loss_keypoint: 5.64  loss_rpn_cls: 0.06915  loss_rpn_loc: 0.06849  time: 0.2129  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:23] d2.utils.events INFO:  eta: 4:49:56  iter: 10759  total_loss: 5.964  loss_cls: 0.1412  loss_box_reg: 0.1764  loss_keypoint: 5.272  loss_rpn_cls: 0.04  loss_rpn_loc: 0.02862  time: 0.2130  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:27] d2.utils.events INFO:  eta: 4:49:55  iter: 10779  total_loss: 5.814  loss_cls: 0.1413  loss_box_reg: 0.117  loss_keypoint: 5.448  loss_rpn_cls: 0.04684  loss_rpn_loc: 0.03529  time: 0.2130  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:32] d2.utils.events INFO:  eta: 4:49:48  iter: 10799  total_loss: 5.813  loss_cls: 0.1312  loss_box_reg: 0.1524  loss_keypoint: 5.488  loss_rpn_cls: 0.03095  loss_rpn_loc: 0.01772  time: 0.2131  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:37] d2.utils.events INFO:  eta: 4:49:47  iter: 10819  total_loss: 6.126  loss_cls: 0.1652  loss_box_reg: 0.1964  loss_keypoint: 5.637  loss_rpn_cls: 0.03317  loss_rpn_loc: 0.03959  time: 0.2131  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:41] d2.utils.events INFO:  eta: 4:49:04  iter: 10839  total_loss: 5.667  loss_cls: 0.1155  loss_box_reg: 0.1145  loss_keypoint: 5.429  loss_rpn_cls: 0.0319  loss_rpn_loc: 0.0227  time: 0.2131  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:46] d2.utils.events INFO:  eta: 4:49:19  iter: 10859  total_loss: 6.222  loss_cls: 0.1733  loss_box_reg: 0.1708  loss_keypoint: 5.608  loss_rpn_cls: 0.04263  loss_rpn_loc: 0.03228  time: 0.2132  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:51] d2.utils.events INFO:  eta: 4:48:12  iter: 10879  total_loss: 6.021  loss_cls: 0.1124  loss_box_reg: 0.1099  loss_keypoint: 5.678  loss_rpn_cls: 0.02566  loss_rpn_loc: 0.01764  time: 0.2133  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:55] d2.utils.events INFO:  eta: 4:47:52  iter: 10899  total_loss: 5.701  loss_cls: 0.2134  loss_box_reg: 0.1874  loss_keypoint: 5.391  loss_rpn_cls: 0.06511  loss_rpn_loc: 0.04706  time: 0.2133  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:45:59] d2.utils.events INFO:  eta: 4:45:29  iter: 10919  total_loss: 5.708  loss_cls: 0.09686  loss_box_reg: 0.09453  loss_keypoint: 5.366  loss_rpn_cls: 0.03425  loss_rpn_loc: 0.03104  time: 0.2133  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:04] d2.utils.events INFO:  eta: 4:45:01  iter: 10939  total_loss: 5.961  loss_cls: 0.1416  loss_box_reg: 0.1252  loss_keypoint: 5.406  loss_rpn_cls: 0.05875  loss_rpn_loc: 0.03565  time: 0.2133  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:09] d2.utils.events INFO:  eta: 4:44:36  iter: 10959  total_loss: 6.006  loss_cls: 0.1544  loss_box_reg: 0.1486  loss_keypoint: 5.638  loss_rpn_cls: 0.0388  loss_rpn_loc: 0.02043  time: 0.2133  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:13] d2.utils.events INFO:  eta: 4:43:45  iter: 10979  total_loss: 5.932  loss_cls: 0.08984  loss_box_reg: 0.09165  loss_keypoint: 5.559  loss_rpn_cls: 0.02907  loss_rpn_loc: 0.01451  time: 0.2133  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:17] d2.utils.events INFO:  eta: 4:41:53  iter: 10999  total_loss: 5.726  loss_cls: 0.1324  loss_box_reg: 0.09867  loss_keypoint: 5.216  loss_rpn_cls: 0.06869  loss_rpn_loc: 0.04468  time: 0.2133  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:21] d2.utils.events INFO:  eta: 4:41:49  iter: 11019  total_loss: 5.8  loss_cls: 0.1118  loss_box_reg: 0.1387  loss_keypoint: 5.437  loss_rpn_cls: 0.03447  loss_rpn_loc: 0.02378  time: 0.2133  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:26] d2.utils.events INFO:  eta: 4:41:41  iter: 11039  total_loss: 6.26  loss_cls: 0.1569  loss_box_reg: 0.1566  loss_keypoint: 5.508  loss_rpn_cls: 0.04613  loss_rpn_loc: 0.06409  time: 0.2133  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:30] d2.utils.events INFO:  eta: 4:41:12  iter: 11059  total_loss: 6.006  loss_cls: 0.1071  loss_box_reg: 0.06867  loss_keypoint: 5.585  loss_rpn_cls: 0.05125  loss_rpn_loc: 0.03198  time: 0.2134  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:35] d2.utils.events INFO:  eta: 4:41:44  iter: 11079  total_loss: 6.135  loss_cls: 0.1688  loss_box_reg: 0.1641  loss_keypoint: 5.844  loss_rpn_cls: 0.04015  loss_rpn_loc: 0.02074  time: 0.2134  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:41] d2.utils.events INFO:  eta: 4:43:19  iter: 11099  total_loss: 5.979  loss_cls: 0.2118  loss_box_reg: 0.2662  loss_keypoint: 5.321  loss_rpn_cls: 0.05131  loss_rpn_loc: 0.05143  time: 0.2135  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:46] d2.utils.events INFO:  eta: 4:43:59  iter: 11119  total_loss: 6.237  loss_cls: 0.1979  loss_box_reg: 0.2195  loss_keypoint: 5.736  loss_rpn_cls: 0.06584  loss_rpn_loc: 0.05604  time: 0.2136  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:50] d2.utils.events INFO:  eta: 4:43:30  iter: 11139  total_loss: 5.935  loss_cls: 0.1461  loss_box_reg: 0.1634  loss_keypoint: 5.48  loss_rpn_cls: 0.04331  loss_rpn_loc: 0.02646  time: 0.2136  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:46:55] d2.utils.events INFO:  eta: 4:43:25  iter: 11159  total_loss: 5.817  loss_cls: 0.1502  loss_box_reg: 0.1611  loss_keypoint: 5.485  loss_rpn_cls: 0.04139  loss_rpn_loc: 0.02804  time: 0.2137  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:00] d2.utils.events INFO:  eta: 4:43:34  iter: 11179  total_loss: 6.35  loss_cls: 0.142  loss_box_reg: 0.178  loss_keypoint: 5.724  loss_rpn_cls: 0.04075  loss_rpn_loc: 0.03028  time: 0.2137  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:04] d2.utils.events INFO:  eta: 4:43:05  iter: 11199  total_loss: 6.072  loss_cls: 0.1647  loss_box_reg: 0.1702  loss_keypoint: 5.496  loss_rpn_cls: 0.05135  loss_rpn_loc: 0.03809  time: 0.2137  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:09] d2.utils.events INFO:  eta: 4:43:19  iter: 11219  total_loss: 5.922  loss_cls: 0.1734  loss_box_reg: 0.188  loss_keypoint: 5.363  loss_rpn_cls: 0.03873  loss_rpn_loc: 0.03419  time: 0.2138  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:14] d2.utils.events INFO:  eta: 4:42:39  iter: 11239  total_loss: 6.22  loss_cls: 0.1447  loss_box_reg: 0.1255  loss_keypoint: 5.768  loss_rpn_cls: 0.03558  loss_rpn_loc: 0.0241  time: 0.2138  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:18] d2.utils.events INFO:  eta: 4:38:42  iter: 11259  total_loss: 5.599  loss_cls: 0.1259  loss_box_reg: 0.1394  loss_keypoint: 5.345  loss_rpn_cls: 0.0391  loss_rpn_loc: 0.0312  time: 0.2138  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:23] d2.utils.events INFO:  eta: 4:37:10  iter: 11279  total_loss: 5.963  loss_cls: 0.128  loss_box_reg: 0.1152  loss_keypoint: 5.655  loss_rpn_cls: 0.04667  loss_rpn_loc: 0.0273  time: 0.2138  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:28] d2.utils.events INFO:  eta: 4:36:54  iter: 11299  total_loss: 5.86  loss_cls: 0.1158  loss_box_reg: 0.1538  loss_keypoint: 5.452  loss_rpn_cls: 0.03176  loss_rpn_loc: 0.04068  time: 0.2139  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:33] d2.utils.events INFO:  eta: 4:36:43  iter: 11319  total_loss: 6.157  loss_cls: 0.1587  loss_box_reg: 0.1607  loss_keypoint: 5.692  loss_rpn_cls: 0.07571  loss_rpn_loc: 0.0381  time: 0.2140  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:37] d2.utils.events INFO:  eta: 4:37:15  iter: 11339  total_loss: 6.308  loss_cls: 0.1429  loss_box_reg: 0.1229  loss_keypoint: 5.839  loss_rpn_cls: 0.03733  loss_rpn_loc: 0.02701  time: 0.2140  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:42] d2.utils.events INFO:  eta: 4:36:46  iter: 11359  total_loss: 6.431  loss_cls: 0.1788  loss_box_reg: 0.1818  loss_keypoint: 5.749  loss_rpn_cls: 0.04557  loss_rpn_loc: 0.05071  time: 0.2141  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:47] d2.utils.events INFO:  eta: 4:35:40  iter: 11379  total_loss: 5.969  loss_cls: 0.158  loss_box_reg: 0.1737  loss_keypoint: 5.523  loss_rpn_cls: 0.04295  loss_rpn_loc: 0.03912  time: 0.2141  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:52] d2.utils.events INFO:  eta: 4:36:07  iter: 11399  total_loss: 6.067  loss_cls: 0.1553  loss_box_reg: 0.173  loss_keypoint: 5.54  loss_rpn_cls: 0.03983  loss_rpn_loc: 0.03748  time: 0.2142  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:47:57] d2.utils.events INFO:  eta: 4:36:00  iter: 11419  total_loss: 5.738  loss_cls: 0.1427  loss_box_reg: 0.1448  loss_keypoint: 5.228  loss_rpn_cls: 0.03936  loss_rpn_loc: 0.0375  time: 0.2142  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:01] d2.utils.events INFO:  eta: 4:35:43  iter: 11439  total_loss: 5.622  loss_cls: 0.1497  loss_box_reg: 0.1732  loss_keypoint: 4.968  loss_rpn_cls: 0.04744  loss_rpn_loc: 0.04173  time: 0.2142  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:06] d2.utils.events INFO:  eta: 4:34:44  iter: 11459  total_loss: 6.258  loss_cls: 0.1469  loss_box_reg: 0.1292  loss_keypoint: 5.806  loss_rpn_cls: 0.07143  loss_rpn_loc: 0.05166  time: 0.2142  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:11] d2.utils.events INFO:  eta: 4:34:55  iter: 11479  total_loss: 5.898  loss_cls: 0.1899  loss_box_reg: 0.1948  loss_keypoint: 5.343  loss_rpn_cls: 0.07128  loss_rpn_loc: 0.04954  time: 0.2143  data_time: 0.0024  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:16] d2.utils.events INFO:  eta: 4:35:07  iter: 11499  total_loss: 6.325  loss_cls: 0.1765  loss_box_reg: 0.1794  loss_keypoint: 5.696  loss_rpn_cls: 0.05492  loss_rpn_loc: 0.04781  time: 0.2144  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:20] d2.utils.events INFO:  eta: 4:34:46  iter: 11519  total_loss: 5.686  loss_cls: 0.116  loss_box_reg: 0.1458  loss_keypoint: 5.189  loss_rpn_cls: 0.02624  loss_rpn_loc: 0.01982  time: 0.2144  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:25] d2.utils.events INFO:  eta: 4:34:42  iter: 11539  total_loss: 6.064  loss_cls: 0.1255  loss_box_reg: 0.1122  loss_keypoint: 5.642  loss_rpn_cls: 0.03039  loss_rpn_loc: 0.0212  time: 0.2144  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:29] d2.utils.events INFO:  eta: 4:35:14  iter: 11559  total_loss: 5.655  loss_cls: 0.1357  loss_box_reg: 0.1561  loss_keypoint: 5.24  loss_rpn_cls: 0.03014  loss_rpn_loc: 0.02958  time: 0.2144  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:34] d2.utils.events INFO:  eta: 4:35:30  iter: 11579  total_loss: 5.76  loss_cls: 0.1345  loss_box_reg: 0.1376  loss_keypoint: 5.425  loss_rpn_cls: 0.0741  loss_rpn_loc: 0.05048  time: 0.2144  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:39] d2.utils.events INFO:  eta: 4:34:14  iter: 11599  total_loss: 6.115  loss_cls: 0.1359  loss_box_reg: 0.1333  loss_keypoint: 5.692  loss_rpn_cls: 0.05511  loss_rpn_loc: 0.03228  time: 0.2145  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:44] d2.utils.events INFO:  eta: 4:33:58  iter: 11619  total_loss: 6.156  loss_cls: 0.1682  loss_box_reg: 0.1824  loss_keypoint: 5.475  loss_rpn_cls: 0.05319  loss_rpn_loc: 0.04315  time: 0.2145  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:49] d2.utils.events INFO:  eta: 4:34:57  iter: 11639  total_loss: 6.073  loss_cls: 0.1752  loss_box_reg: 0.1808  loss_keypoint: 5.581  loss_rpn_cls: 0.06081  loss_rpn_loc: 0.03704  time: 0.2146  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:53] d2.utils.events INFO:  eta: 4:35:31  iter: 11659  total_loss: 6.166  loss_cls: 0.1578  loss_box_reg: 0.1689  loss_keypoint: 5.778  loss_rpn_cls: 0.05671  loss_rpn_loc: 0.0462  time: 0.2146  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:48:58] d2.utils.events INFO:  eta: 4:35:02  iter: 11679  total_loss: 6.062  loss_cls: 0.147  loss_box_reg: 0.1353  loss_keypoint: 5.395  loss_rpn_cls: 0.05855  loss_rpn_loc: 0.031  time: 0.2146  data_time: 0.0021  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:03] d2.utils.events INFO:  eta: 4:34:33  iter: 11699  total_loss: 6.161  loss_cls: 0.1543  loss_box_reg: 0.1292  loss_keypoint: 5.715  loss_rpn_cls: 0.05335  loss_rpn_loc: 0.04343  time: 0.2147  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:07] d2.utils.events INFO:  eta: 4:34:04  iter: 11719  total_loss: 5.68  loss_cls: 0.1528  loss_box_reg: 0.1754  loss_keypoint: 5.257  loss_rpn_cls: 0.07539  loss_rpn_loc: 0.05473  time: 0.2147  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:13] d2.utils.events INFO:  eta: 4:34:24  iter: 11739  total_loss: 6.152  loss_cls: 0.1678  loss_box_reg: 0.1719  loss_keypoint: 5.452  loss_rpn_cls: 0.06577  loss_rpn_loc: 0.04192  time: 0.2148  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:18] d2.utils.events INFO:  eta: 4:34:57  iter: 11759  total_loss: 6.143  loss_cls: 0.144  loss_box_reg: 0.1216  loss_keypoint: 5.756  loss_rpn_cls: 0.04345  loss_rpn_loc: 0.03145  time: 0.2149  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:23] d2.utils.events INFO:  eta: 4:36:04  iter: 11779  total_loss: 5.72  loss_cls: 0.1683  loss_box_reg: 0.1838  loss_keypoint: 5.239  loss_rpn_cls: 0.03442  loss_rpn_loc: 0.04591  time: 0.2150  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:28] d2.utils.events INFO:  eta: 4:36:40  iter: 11799  total_loss: 6.186  loss_cls: 0.1281  loss_box_reg: 0.145  loss_keypoint: 5.832  loss_rpn_cls: 0.04052  loss_rpn_loc: 0.018  time: 0.2150  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:32] d2.utils.events INFO:  eta: 4:35:34  iter: 11819  total_loss: 5.602  loss_cls: 0.09468  loss_box_reg: 0.1178  loss_keypoint: 5.319  loss_rpn_cls: 0.0333  loss_rpn_loc: 0.02915  time: 0.2150  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:37] d2.utils.events INFO:  eta: 4:35:57  iter: 11839  total_loss: 5.898  loss_cls: 0.1144  loss_box_reg: 0.132  loss_keypoint: 5.41  loss_rpn_cls: 0.04909  loss_rpn_loc: 0.02785  time: 0.2150  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:41] d2.utils.events INFO:  eta: 4:35:26  iter: 11859  total_loss: 6.044  loss_cls: 0.1418  loss_box_reg: 0.1662  loss_keypoint: 5.604  loss_rpn_cls: 0.06233  loss_rpn_loc: 0.04281  time: 0.2150  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:46] d2.utils.events INFO:  eta: 4:36:16  iter: 11879  total_loss: 6.055  loss_cls: 0.1582  loss_box_reg: 0.2045  loss_keypoint: 5.503  loss_rpn_cls: 0.05381  loss_rpn_loc: 0.04265  time: 0.2151  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:51] d2.utils.events INFO:  eta: 4:36:21  iter: 11899  total_loss: 5.844  loss_cls: 0.1471  loss_box_reg: 0.1734  loss_keypoint: 5.453  loss_rpn_cls: 0.0305  loss_rpn_loc: 0.01687  time: 0.2151  data_time: 0.0023  lr: 0.0005  max_mem: 1881M
+[04/21 10:49:56] d2.utils.events INFO:  eta: 4:38:33  iter: 11919  total_loss: 5.859  loss_cls: 0.1592  loss_box_reg: 0.1834  loss_keypoint: 5.348  loss_rpn_cls: 0.03208  loss_rpn_loc: 0.03607  time: 0.2152  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:50:00] d2.utils.events INFO:  eta: 4:38:44  iter: 11939  total_loss: 6.112  loss_cls: 0.1272  loss_box_reg: 0.1104  loss_keypoint: 5.572  loss_rpn_cls: 0.05214  loss_rpn_loc: 0.02369  time: 0.2152  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:50:05] d2.utils.events INFO:  eta: 4:38:48  iter: 11959  total_loss: 6.01  loss_cls: 0.1607  loss_box_reg: 0.1771  loss_keypoint: 5.467  loss_rpn_cls: 0.04522  loss_rpn_loc: 0.04064  time: 0.2152  data_time: 0.0022  lr: 0.0005  max_mem: 1881M
+[04/21 10:50:09] d2.utils.events INFO:  eta: 4:39:11  iter: 11979  total_loss: 6.214  loss_cls: 0.1083  loss_box_reg: 0.1237  loss_keypoint: 5.552  loss_rpn_cls: 0.08442  loss_rpn_loc: 0.04835  time: 0.2152  data_time: 0.0020  lr: 0.0005  max_mem: 1881M
+[04/21 10:50:14] d2.utils.events INFO:  eta: 4:40:07  iter: 11999  total_loss: 5.992  loss_cls: 0.2049  loss_box_reg: 0.1843  loss_keypoint: 5.716  loss_rpn_cls: 0.03725  loss_rpn_loc: 0.04733  time: 0.2152  data_time: 0.0019  lr: 0.0005  max_mem: 1881M
+[04/21 10:50:19] d2.utils.events INFO:  eta: 4:40:04  iter: 12019  total_loss: 5.754  loss_cls: 0.1427  loss_box_reg: 0.1956  loss_keypoint: 5.292  loss_rpn_cls: 0.04822  loss_rpn_loc: 0.02737  time: 0.2153  data_time: 0.0019  lr: 0.0005  max_mem: 1881M
