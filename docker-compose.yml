@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  lth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lth-objrec
+    container_name: lth-run
+    runtime: nvidia          # requires nvidia-container-toolkit
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    shm_size: "8gb"          # DataLoader workers need large shared memory
+    volumes:
+      # Mount the repo live so edits on Windows reflect inside the container
+      - .:/workspace
+      # Mount your VOC data directory (edit the left side to your actual path)
+      - ./data:/workspace/data
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    command: /bin/bash

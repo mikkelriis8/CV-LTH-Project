@@ -1,0 +1,37 @@
+# ── Datasets — mounted as volumes at runtime, never baked into the image ──────
+prune_coco/datasets/
+prune_voc/data/
+
+# ── Any other data folders that might exist ───────────────────────────────────
+**/train2017/
+**/val2017/
+**/test2017/
+**/annotations/
+**/VOCdevkit/
+**/ImageSets/
+**/*.jpg
+**/*.jpeg
+**/*.png
+**/*.json
+
+# ── Python / build artifacts — not needed in image ────────────────────────────
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/*.egg-info/
+**/build/
+**/dist/
+**/.eggs/
+
+# ── Windows artifacts ─────────────────────────────────────────────────────────
+**/*.pdb
+**/*.exp
+**/*.lib
+**/*.dll
+Thumbs.db
+desktop.ini
+
+# ── Git history ───────────────────────────────────────────────────────────────
+.git/
+.gitignore
