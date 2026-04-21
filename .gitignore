@@ -229,6 +229,7 @@ prune_imagenet/run_lth.sh
 *.png
 *.json
 *.diff
+*.zip
 
 # compilation and distribution
 _ext
