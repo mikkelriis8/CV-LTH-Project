@@ -264,3 +264,6 @@ detectron2.egg-info/
 /models
 /temp
 
+
+# Custom
+prune_voc/fix_numpy_deprecations.py
