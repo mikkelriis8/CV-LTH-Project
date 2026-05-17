@@ -273,3 +273,6 @@ prune_voc/*.sh
 *.pdf
 *.sh
 /scripts
+
+!setup/modified_files/
+!setup/modified_files/lib/
