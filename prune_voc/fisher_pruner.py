@@ -12,9 +12,9 @@ class FisherPruner(MagnitudePruner):
         self.class_weighted = class_weighted
 
         self._fisher_scores = {}
-        self._online_accum = {}
-        self._online_n = 0
-        self._online_active = False
+        self._fisher_accum = {}
+        self._fisher_n = 0
+        self._fisher_active = False
         
         self._class_counts  = defaultdict(float)
 
@@ -34,23 +34,23 @@ class FisherPruner(MagnitudePruner):
                 self.mask[name] = torch.ones_like(param.data)
                 self.n_mask_dims += param.numel()
 
-    def start_online_accum(self, model):
+    def start_fisher_accum(self, model):
         inner = self._inner(model)
-        self._online_accum = {}
+        self._fisher_accum = {}
         for name, param in inner.named_parameters():
             if name in self.mask and param.requires_grad:
-                self._online_accum[name] = torch.zeros_like(param.data)
-        self._online_n = 0
-        self._online_active = True
+                self._fisher_accum[name] = torch.zeros_like(param.data)
+        self._fisher_n = 0
+        self._fisher_active = True
         self._class_counts.clear()
         
         if self.class_weighted:
-            print(f"[FisherPruner] Class-Weighted Online accumulation started.")
+            print(f"[Fisher Stabilization Toolkit] Class-Weighted accumulation started.")
         else:
-            print(f"[FisherPruner] Standard Online accumulation started.")
+            print(f"[Fisher Stabilization Toolkit] Standard accumulation started.")
 
-    def step_online_accum(self, model, class_labels=None):
-        if not self._online_active:
+    def step_fisher_accum(self, model, class_labels=None):
+        if not self._fisher_active:
             return
             
         boost_factor = 1.0
@@ -71,22 +71,22 @@ class FisherPruner(MagnitudePruner):
         inner = self._inner(model)
         with torch.no_grad():
             for name, param in inner.named_parameters():
-                if name in self._online_accum and param.grad is not None:
-                    self._online_accum[name].add_(param.grad.data.pow(2) * boost_factor)
-        self._online_n += 1
+                if name in self._fisher_accum and param.grad is not None:
+                    self._fisher_accum[name].add_(param.grad.data.pow(2) * boost_factor)
+        self._fisher_n += 1
 
-    def finalize_online_accum(self):
-        if not self._online_active or self._online_n == 0:
+    def finalize_fisher_accum(self):
+        if not self._fisher_active or self._fisher_n == 0:
             return
 
         fisher = {}
-        for name, accum in self._online_accum.items():
-            fisher[name] = accum / self._online_n
+        for name, accum in self._fisher_accum.items():
+            fisher[name] = accum / self._fisher_n
 
         self.set_fisher_scores(fisher)
-        self._online_accum = {}
-        self._online_active = False
-        print(f"[FisherPruner] Finalized scores balanced over {self._online_n} steps.")
+        self._fisher_accum = {}
+        self._fisher_active = False
+        print(f"[Fisher Stabilization Toolkit] Finalized scores balanced over {self._fisher_n} steps.")
 
     def set_fisher_scores(self, fisher_scores: dict):
         self._fisher_scores = fisher_scores
@@ -133,7 +133,7 @@ class FisherPruner(MagnitudePruner):
                 _, layer_sorted_idx = torch.sort(layer_scores, descending=True)
 
                 layer_mask[layer_sorted_idx[:n_keep_layer]] = 1.0
-                print(f"[Fisher-KL] Anti-Collapse triggered for {name}. Revived {n_keep_layer} weights.")
+                print(f"[Fisher Stabilization Toolkit] Anti-Collapse triggered for {name}. Revived {n_keep_layer} weights.")
 
             self.mask[name] = layer_mask.reshape(importance_dict[name].shape)
             offset += n
@@ -156,4 +156,4 @@ class FisherPruner(MagnitudePruner):
             if name in self.mask:
                 n_params += param.numel()
                 n_zeros  += int((param.data == 0).sum().item())
-        return f"[Fisher-KL] Effective Sparsity: {n_zeros * 100.0 / max(1, n_params):.4f}%"
+        return f"[Fisher Stabilization Toolkit] Effective Sparsity: {n_zeros * 100.0 / max(1, n_params):.4f}%"

@@ -52,7 +52,7 @@ def parse_args():
     parser.add_argument('--resume_dir', type=str, default='')
     parser.add_argument('--class_weighted', action='store_true')
     parser.add_argument('--fisher_batches', default=200, type=int)
-    parser.add_argument('--no_fisher_online', action='store_true')
+    parser.add_argument('--no_fisher_toolkit', action='store_true')
     parser.add_argument('--fisher_cls_only', action='store_true', default=True)
     parser.add_argument('--no_fisher_cls_only', dest='fisher_cls_only', action='store_false')
     parser.add_argument('--s', dest='session', default=1, type=int)
@@ -85,7 +85,7 @@ class sampler(Sampler):
 
 if __name__ == '__main__':
     args = parse_args()
-    fisher_online = not args.no_fisher_online
+    fisher_toolkit = not args.no_fisher_toolkit
 
     if args.dataset == 'pascal_voc':
         args.imdb_name = 'voc_2007_trainval'
@@ -125,8 +125,8 @@ if __name__ == '__main__':
         if args.keep_percentage != 1.0:
             raise Exception('--nr 1 means no pruning but --kp != 1.0. Use --nr 2.')
 
-    if fisher_online:
-        fisher_mode_str = "online last-epoch accumulation"
+    if fisher_toolkit:
+        fisher_mode_str = "toolkit last-epoch accumulation"
     else:
         fisher_mode_str = f"post-hoc calibration ({args.fisher_batches} batches, cls_only={args.fisher_cls_only})"
         
@@ -152,8 +152,8 @@ if __name__ == '__main__':
     )
     if args.layerwise:
         output_dir += '_layerwise'
-    if fisher_online:
-        output_dir += '_online'
+    if fisher_toolkit:
+        output_dir += '_toolkit'
 
     checkpoint_step = int(train_size / args.batch_size) - 1
 
@@ -280,10 +280,10 @@ if __name__ == '__main__':
 
             fasterRCNN = fisher_pruner.generate_new_mask(fasterRCNN, cur_round)
 
-            if fisher_online and fisher_pruner._fisher_scores:
-                print(f"\n[Round {cur_round + 1}] Using online Fisher scores (accumulated during last epoch of Round 0).")
+            if fisher_toolkit and fisher_pruner._fisher_scores:
+                print(f"\n[Round {cur_round + 1}] Using Fisher Stabilization Toolkit scores (accumulated during last epoch of Round 0).")
             else:
-                print(f"\n[Round {cur_round + 1}] Online Fisher not available — running post-hoc calibration ({args.fisher_batches} batches, cls_only={args.fisher_cls_only})...")
+                print(f"\n[Round {cur_round + 1}] Fisher Stabilization Toolkit not available — running post-hoc calibration ({args.fisher_batches} batches, cls_only={args.fisher_cls_only})...")
                 fisher_scores = fisher_pruner.compute_fisher_scores(model=fasterRCNN, dataloader=dataloader, n_batches=args.fisher_batches, cuda=args.cuda, cls_only=args.fisher_cls_only)
                 fisher_pruner.set_fisher_scores(fisher_scores)
             if args.layerwise:
@@ -305,9 +305,9 @@ if __name__ == '__main__':
                 adjust_learning_rate(optimizer, args.lr_decay_gamma)
                 lr *= args.lr_decay_gamma
 
-            if (run_lth and fisher_online and epoch == args.max_epochs):
-                print(f"\n[Round 1] Starting online Fisher accumulation (epoch {epoch} of {args.max_epochs}, ~{iters_per_epoch} batches)...")
-                fisher_pruner.start_online_accum(fasterRCNN)
+            if (run_lth and fisher_toolkit and epoch == args.max_epochs):
+                print(f"\n[Round 1] Starting Fisher Stabilization Toolkit accumulation (epoch {epoch} of {args.max_epochs}, ~{iters_per_epoch} batches)...")
+                fisher_pruner.start_fisher_accum(fasterRCNN)
 
             data_iter = iter(dataloader)
 
@@ -352,10 +352,10 @@ if __name__ == '__main__':
                 optimizer.zero_grad()
                 loss.backward()
                 
-                if (run_lth and fisher_online and epoch == args.max_epochs):
+                if (run_lth and fisher_toolkit and epoch == args.max_epochs):
                     gt_boxes_np = gt_boxes[0, :num_boxes[0]].cpu().numpy()
                     gt_classes = gt_boxes_np[:, 4]
-                    fisher_pruner.step_online_accum(fasterRCNN, class_labels=gt_classes)
+                    fisher_pruner.step_fisher_accum(fasterRCNN, class_labels=gt_classes)
 
                 if run_lth and cur_round >= 1:
                     clip_grad_norm_(fasterRCNN.parameters(), max_norm=10.0)
@@ -385,11 +385,11 @@ if __name__ == '__main__':
 
                     round_tag = cur_round + 1
                     
-                    online_tag = ""
-                    if run_lth and fisher_online:
-                        online_tag = " [Fisher-accum]"
+                    toolkit_tag = ""
+                    if run_lth and fisher_toolkit:
+                        toolkit_tag = " [Fisher Stabilization Toolkit]"
 
-                    print(f"[Fisher-v2][round {round_tag}][s{args.session}][ep {epoch:2d}][it {step:4d}/{iters_per_epoch}]{online_tag} loss: {loss_temp:.4f}  lr: {lr:.2e}")
+                    print(f"[Fisher Stabilization Toolkit][round {round_tag}][s{args.session}][ep {epoch:2d}][it {step:4d}/{iters_per_epoch}]{toolkit_tag} loss: {loss_temp:.4f}  lr: {lr:.2e}")
                     print(f"\t\tfg/bg=({fg_cnt}/{bg_cnt}) rpn_cls:{l_rpn_cls:.4f} rpn_box:{l_rpn_box:.4f} rcnn_cls:{l_rcnn_cls:.4f} rcnn_box:{l_rcnn_box:.4f}")
 
                     if args.use_tfboard:
@@ -402,9 +402,9 @@ if __name__ == '__main__':
                         )
                     loss_temp = 0
 
-            if (run_lth and fisher_online and epoch == args.max_epochs):
-                print(f"\n[Round 1] Last epoch done — finalising online Fisher scores...")
-                fisher_pruner.finalize_online_accum()
+            if (run_lth and fisher_toolkit and epoch == args.max_epochs):
+                print(f"\n[Round 1] Last epoch done — finalising Fisher scores...")
+                fisher_pruner.finalize_fisher_accum()
                 print("[Round 1] Fisher scores ready. Round 2 pruning will use these instead of post-hoc calibration.")
 
             if epoch == args.max_epochs:
