@@ -272,3 +272,4 @@ prune_voc/fix_numpy_deprecations.py
 prune_voc/*.sh
 *.pdf
 *.sh
+/scripts
