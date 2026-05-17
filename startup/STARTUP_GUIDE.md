@@ -13,6 +13,12 @@ From the project root, run:
 python startup/startup_docker.py
 ```
 
+Run the following:
+```bash
+export PYTHONPATH=$PYTHONPATH:/workspace/prune_voc/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/conda/lib/python3.8/site-packages/torch/lib
+```
+
 You then must compile the CUDA extensions within the container to map them to your volume:
 ```bash
 cd prune_voc/lib

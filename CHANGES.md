@@ -14,7 +14,7 @@ All core mechanics developed for the project are self-contained here:
 - **[fisher_kl_fine.py](prune_voc/fisher_kl_fine.py)** — Main finetuning script with teacher model setup, checkpoint loading, Fisher estimation, student model creation, and KL loss integration. Functions: `estimate_detection_fisher()`, `zero_model_gradients()`, `reverse_kl_gradients()`, `build_teacher_from_model()`, `inner_model()`, `load_checkpoint_into_model()`.
 - **[lth_fine.py](prune_voc/lth_fine.py)** — Added Fisher buffer management and Fisher-based mask generation. New functions: `create_fisher_buffers()`, `reset_fisher()`, `update_fisher_from_grads()`, `normalize_fisher()`, `fisher_score()`, `generate_new_mask()`.
 - **[faster_rcnn_fine.py](prune_voc/faster_rcnn_fine.py)** — Faster R-CNN extended with `forward_with_rois()` to support KL distillation using external region proposals.
-- **[fisher_kl_maskpruning.py](prune_voc/fisher_kl_maskpruning__1_.py)** — Main mask pruning script; added teacher model setup, Fisher estimation, provisional student, reverse KL mask scoring, and mask application. Functions: `estimate_kl_mask_score()`, `distill_kl_logits()`, `make_provisional_fisher_student()`.
+- **[fisher_kl_maskpruning.py](prune_voc/fisher_kl_maskpruning.py)** — Main mask pruning script; added teacher model setup, Fisher estimation, provisional student, reverse KL mask scoring, and mask application. Functions: `estimate_kl_mask_score()`, `distill_kl_logits()`, `make_provisional_fisher_student()`.
 
 
 # Modified Files
