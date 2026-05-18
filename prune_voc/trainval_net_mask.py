@@ -1,8 +1,3 @@
-# --------------------------------------------------------
-# Pytorch multi-GPU Faster R-CNN
-# Licensed under The MIT License [see LICENSE for details]
-# Written by Jiasen Lu, Jianwei Yang, based on code from Ross Girshick
-# --------------------------------------------------------
 """
 Group 7 
 FISHER + Kullback Leibler MASK code 
@@ -43,8 +38,8 @@ from model.utils.config import cfg, cfg_from_file, cfg_from_list, get_output_dir
 from model.utils.net_utils import weights_normal_init, save_net, load_net, \
       adjust_learning_rate, warmup_learning_rate, save_checkpoint, clip_gradient
 
-from model.faster_rcnn.resnet import resnet
-from model.faster_rcnn.lth import lth
+from model.faster_rcnn.resnet_mask import resnet
+from model.faster_rcnn.lth_mask import lth
 
 def parse_args():
   """
