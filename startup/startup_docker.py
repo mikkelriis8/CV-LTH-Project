@@ -9,22 +9,32 @@ def run_command(command):
         sys.exit(1)
 
 def main():
-    print("[INFO] Cleaning up old containers...")
-    subprocess.run("docker-compose down", shell=True, capture_output=True)
+    instance = input("Instance name (e.g. exp1): ").strip()
 
-    print("[INFO] Starting Docker Compose (detached)...")
-    run_command("docker-compose up -d")
+    if not instance:
+        print("[ERROR] Instance name required")
+        sys.exit(1)
 
-    print("[INFO] Attaching to container session...")
+    print(f"[INFO] Starting instance '{instance}'...")
 
-    print("[INFO] Docker container is running. To leave the session, type 'exit'")
+    run_command(f"docker compose -p {instance} up -d")
+
+    print("[INFO] Attaching to container...")
     
-    subprocess.run("docker exec -it lth-run /bin/bash", shell=True)
+    print("[INFO] Docker container is running. To leave the session, type 'exit'")
 
-    stop = input("Stop container and free resources? (y/n): ").lower()
-    if stop == 'y':
-        run_command("docker-compose down")
-        print("[INFO] Environment stopped.")
+    container_name = f"{instance}-lth-1"
+
+    subprocess.run(
+        f"docker exec -it {container_name} /bin/bash",
+        shell=True
+    )
+
+    print(f"[INFO] Stopping instance '{instance}'...")
+
+    run_command(f"docker compose -p {instance} down")
+
+    print("[INFO] Environment stopped.")
 
 if __name__ == "__main__":
     main()
